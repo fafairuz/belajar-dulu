@@ -3,17 +3,27 @@ import { api, mesejRalat, type Balasan, type Kemajuan, type Pelajaran, type Reko
 
 type Bahagian = 'nota' | 'latihan' | 'karangan';
 type Mesej = { dari: 'murid' | 'tutor'; teks: string; sumber?: 'ai' | 'contoh' };
-const selesai = (r?: RekodSoalan) => !!r && (r.betul || r.ditunjuk);
+const selesai = (r?: RekodSoalan) => !!r?.betul;
 
 function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
   p: Pelajaran; kemas: (id: string, k: Kemajuan) => void; soalanKe: number; setSoalanKe: (n: number) => void;
 }) {
   const [jawapan, setJawapan] = useState('');
-  const [maklum, setMaklum] = useState<{ mesej: string; betul: boolean; ditunjuk: boolean } | null>(null);
+  const [maklum, setMaklum] = useState<{ mesej: string; betul: boolean } | null>(null);
   const [sibuk, setSibuk] = useState(false);
   const [ralat, setRalat] = useState('');
   const s: Soalan = p.soalan[soalanKe];
   const rekod = p.kemajuan.soalan[s.id];
+  const rehatHingga = rekod && !rekod.betul ? rekod.rehatHingga : 0;
+  const [, segar] = useState(0);
+  useEffect(() => {
+    const baki = rehatHingga - Date.now();
+    if (baki <= 0) return;
+    const t = setTimeout(() => { setMaklum(null); segar((n) => n + 1); }, baki + 200);
+    return () => clearTimeout(t);
+  }, [rehatHingga]);
+  const rehat = rehatHingga > Date.now();
+  const tutup = selesai(rekod) || rehat;
   const semuaSiap = p.soalan.every((x) => selesai(p.kemajuan.soalan[x.id]));
 
   const pergi = (n: number) => { setSoalanKe(n); setJawapan(''); setMaklum(null); setRalat(''); };
@@ -22,7 +32,7 @@ function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
     if (!jawapan.trim() || sibuk) return;
     setSibuk(true); setRalat('');
     try {
-      const r = await api<RekodSoalan & { mesej: string; kemajuan: Kemajuan }>('jawab', { pelajaran: p.id, soalan: s.id, jawapan });
+      const r = await api<{ betul: boolean; mesej: string; kemajuan: Kemajuan }>('jawab', { pelajaran: p.id, soalan: s.id, jawapan });
       setMaklum(r);
       kemas(p.id, r.kemajuan);
     } catch (x) { setRalat(mesejRalat(x)); } finally { setSibuk(false); }
@@ -37,10 +47,10 @@ function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
       <nav className="nombor" aria-label="Soalan">
         {p.soalan.map((x, i) => {
           const r = p.kemajuan.soalan[x.id];
-          const status = r?.betul ? 'betul' : r?.ditunjuk ? 'ditunjuk' : '';
+          const status = r?.betul ? 'betul' : r && r.rehatHingga > Date.now() ? 'rehat' : '';
           return (
             <button key={x.id} type="button" className={status} aria-current={i === soalanKe ? 'step' : undefined} onClick={() => pergi(i)}
-              aria-label={`Soalan ${i + 1}${status === 'betul' ? ', betul' : status ? ', jawapan ditunjukkan' : ''}`}>{i + 1}</button>
+              aria-label={`Soalan ${i + 1}${status === 'betul' ? ', betul' : status ? ', sedang berehat' : ''}`}>{i + 1}</button>
           );
         })}
       </nav>
@@ -50,33 +60,38 @@ function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
           <div className="pilihan" role="radiogroup" aria-labelledby="teks-soalan">
             {s.pilihan!.map((x) => (
               <label key={x}>
-                <input type="radio" name={s.id} value={x} checked={jawapan === x} disabled={selesai(rekod)} onChange={() => { setJawapan(x); setMaklum(null); }} />
+                <input type="radio" name={s.id} value={x} checked={jawapan === x} disabled={tutup} onChange={() => { setJawapan(x); setMaklum(null); }} />
                 <span>{x}</span>
               </label>
             ))}
           </div>
         ) : (
           <input className="jawapan" aria-labelledby="teks-soalan" value={jawapan} maxLength={300} autoComplete="off" spellCheck={false}
-            placeholder="Tulis jawapan" disabled={selesai(rekod)} onChange={(e) => { setJawapan(e.target.value); setMaklum(null); }} />
+            placeholder="Tulis jawapan" disabled={tutup} onChange={(e) => { setJawapan(e.target.value); setMaklum(null); }} />
         )}
         <div role="status">
           {maklum && (
             <p className={`maklum ${maklum.betul ? 'betul' : 'belum'}`}>
-              <strong>{maklum.betul ? 'Betul!' : maklum.ditunjuk ? 'Ini jawapannya.' : 'Belum tepat.'}</strong> {maklum.mesej}
+              <strong>{maklum.betul ? 'Betul!' : 'Belum tepat.'}</strong> {maklum.mesej}
             </p>
           )}
-          {!maklum && selesai(rekod) && <p className="maklum">{rekod!.betul ? 'Soalan ini sudah dijawab dengan betul.' : 'Jawapan soalan ini sudah ditunjukkan.'}</p>}
+          {!maklum && selesai(rekod) && <p className="maklum">Soalan ini sudah dijawab dengan betul.</p>}
+          {rehat && (
+            <p className="maklum">
+              Soalan ini dibuka semula pada pukul {new Date(rehatHingga).toLocaleTimeString('ms-MY', { hour: 'numeric', minute: '2-digit' })}. Baca semula nota atau buat soalan lain dahulu.
+            </p>
+          )}
         </div>
         {ralat && <p className="ralat" role="alert">{ralat}</p>}
         <div className="tindakan">
-          {!selesai(rekod) && <button className="utama-btn" disabled={!jawapan.trim() || sibuk}>{sibuk ? 'Menyemak…' : 'Semak jawapan'}</button>}
-          {selesai(rekod) && soalanKe < p.soalan.length - 1 && <button type="button" className="utama-btn" onClick={() => pergi(soalanKe + 1)}>Soalan seterusnya</button>}
+          {!tutup && <button className="utama-btn" disabled={!jawapan.trim() || sibuk}>{sibuk ? 'Menyemak…' : 'Semak jawapan'}</button>}
+          {tutup && soalanKe < p.soalan.length - 1 && <button type="button" className="utama-btn" onClick={() => pergi(soalanKe + 1)}>Soalan seterusnya</button>}
         </div>
       </form>
       {semuaSiap && (
         <div className="tamat">
-          <p><strong>Latihan siap.</strong> {p.kemajuan.betul} daripada {p.kemajuan.jumlah} betul. Terbaik setakat ini: {p.kemajuan.terbaik}.</p>
-          <button type="button" onClick={ulang}>Buat latihan semula</button>
+          <p><strong>Latihan siap.</strong> {p.kemajuan.pertama} daripada {p.kemajuan.jumlah} betul pada cubaan pertama.</p>
+          <button type="button" onClick={ulang}>Ulang kaji</button>
         </div>
       )}
     </section>

@@ -5,7 +5,16 @@ import { join } from 'node:path';
 export const PENYEDIA = ['openai', 'claude'] as const;
 export type IdPenyedia = (typeof PENYEDIA)[number];
 export type Penyedia = { aktif: boolean; model: string; key: string | null };
-export type RekodSoalan = { cubaan: number; betul: boolean; ditunjuk: boolean };
+export type RekodSoalan = {
+  cubaan: number;
+  betul: boolean;
+  /** Keputusan cubaan pertama sekali. Kekal walaupun latihan diulang. */
+  pertama: boolean;
+  /** Salah berturut-turut sejak rehat terakhir. */
+  salah: number;
+  rehatHingga: number;
+  rehatKali: number;
+};
 
 export type Data = {
   ibuBapa: { garam: string; hash: string } | null;
@@ -17,7 +26,7 @@ export type Data = {
     guna: { tarikh: string; kali: number };
     ralatAkhir: string | null;
   };
-  kemajuan: Record<string, { soalan: Record<string, RekodSoalan>; terbaik: number }>;
+  kemajuan: Record<string, { soalan: Record<string, RekodSoalan> }>;
 };
 
 const asal = (): Data => ({
@@ -52,6 +61,13 @@ export class Stor {
     }
     this.kunci = readFileSync(failKunci);
     this.data = existsSync(this.fail) ? (JSON.parse(readFileSync(this.fail, 'utf8')) as Data) : asal();
+    // Rekod versi lama belum ada medan rehat dan cubaan pertama.
+    for (const k of Object.values(this.data.kemajuan))
+      for (const [id, r] of Object.entries(k.soalan))
+        k.soalan[id] = {
+          cubaan: r.cubaan, betul: r.betul, pertama: r.pertama ?? (r.betul && r.cubaan === 1),
+          salah: r.salah ?? 0, rehatHingga: r.rehatHingga ?? 0, rehatKali: r.rehatKali ?? 0,
+        };
   }
 
   simpan() {

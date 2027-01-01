@@ -1,5 +1,5 @@
-export type RekodSoalan = { cubaan: number; betul: boolean; ditunjuk: boolean };
-export type Kemajuan = { soalan: Record<string, RekodSoalan>; terbaik: number; betul: number; jumlah: number };
+export type RekodSoalan = { cubaan: number; betul: boolean; pertama: boolean; rehatHingga: number; rehatKali: number };
+export type Kemajuan = { soalan: Record<string, RekodSoalan>; betul: number; pertama: number; jumlah: number };
 export type Soalan = { id: string; jenis: 'pilih' | 'isi'; teks: string; pilihan?: string[] };
 export type Pelajaran = {
   id: string; tajuk: string; ringkas: string; karangan: string;

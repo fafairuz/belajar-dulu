@@ -6,12 +6,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { buatApp } from './app.ts';
+import { Stor } from './stor.ts';
 import { tapis } from './tutor.ts';
 
 const KANDUNGAN = join(import.meta.dirname, '..', 'content');
 type Panggilan = { url: string; badan: any; kepala: Record<string, string> };
 
-async function mula(t: TestContext, balas: (p: Panggilan) => Response = () => new Response('{}', { status: 500 })) {
+async function mula(t: TestContext, balas: (p: Panggilan) => Response = () => new Response('{}', { status: 500 }), sekarang?: () => number) {
   const data = mkdtempSync(join(tmpdir(), 'bd-'));
   const panggilan: Panggilan[] = [];
   const palsu = (async (url: string, o: any) => {
@@ -19,7 +20,7 @@ async function mula(t: TestContext, balas: (p: Panggilan) => Response = () => ne
     panggilan.push(p);
     return balas(p);
   }) as unknown as typeof fetch;
-  const app = buatApp({ data, kandungan: KANDUNGAN, web: join(data, 'web'), fetch: palsu });
+  const app = buatApp({ data, kandungan: KANDUNGAN, web: join(data, 'web'), fetch: palsu, sekarang });
   await new Promise<void>((r) => app.listen(0, '127.0.0.1', r));
   t.after(() => { app.closeAllConnections(); app.close(); rmSync(data, { recursive: true, force: true }); });
   const port = (app.address() as AddressInfo).port;
@@ -62,18 +63,41 @@ test('semua soalan contoh boleh dijawab mengikut skema', async (t) => {
   }
 });
 
-test('tiga cubaan salah menunjukkan penerangan dan tidak boleh ditebus tanpa ulang', async (t) => {
-  const { hantar } = await mula(t);
-  const j = (jawapan: string) => hantar('/api/jawab', { pelajaran: 'imbuhan-men', soalan: 'b1', jawapan });
-  const r1 = await j('mensapu');
-  assert.ok(!r1.isi.mesej.includes('menyapu'), 'petunjuk tidak membocorkan jawapan');
-  await j('mensapu');
-  assert.equal((await j('mensapu')).isi.ditunjuk, true);
-  assert.equal((await j('menyapu')).isi.betul, false);
-  await hantar('/api/ulang', { pelajaran: 'imbuhan-men' });
-  const r = await j('menyapu');
-  assert.equal(r.isi.betul, true);
-  assert.equal(r.isi.kemajuan.terbaik, 1);
+test('sengaja salah: jawapan tidak ditunjukkan, soalan berehat, rekod pertama kekal', async (t) => {
+  let masa = Date.now();
+  const { hantar } = await mula(t, undefined, () => masa);
+  const j = (jawapan: string, soalan = 'b1') => hantar('/api/jawab', { pelajaran: 'imbuhan-men', soalan, jawapan });
+  for (let i = 0; i < 3; i++) assert.ok(!(await j('mensapu')).teks.includes('menyapu'), 'jawapan tidak bocor');
+
+  const semasaRehat = await j('menyapu');
+  assert.equal(semasaRehat.isi.betul, false, 'tidak disemak semasa rehat');
+  assert.equal(semasaRehat.isi.kemajuan.soalan.b1.cubaan, 3);
+  assert.equal((await hantar('/api/ulang', { pelajaran: 'imbuhan-men' })).kod, 409, 'ulang tidak boleh melangkau rehat');
+
+  masa += 5 * 60 * 1000;
+  for (let i = 0; i < 3; i++) await j('mensapu');
+  assert.equal((await j('x')).isi.kemajuan.soalan.b1.rehatKali, 2);
+  masa += 5 * 60 * 1000;
+  assert.equal((await j('menyapu')).isi.betul, true);
+
+  for (const [id, jwp] of [['b2', 'menulis'], ['b3', 'membaca'], ['b4', 'mengecat'], ['b5', 'memasak']]) await j(jwp, id);
+  const ulang = await hantar('/api/ulang', { pelajaran: 'imbuhan-men' });
+  assert.equal(ulang.isi.betul, 0);
+  const akhir = await j('menyapu');
+  assert.equal(akhir.isi.betul, true);
+  assert.equal(akhir.isi.kemajuan.pertama, 4, 'mengulang tidak menaikkan markah cubaan pertama');
+});
+
+test('rekod versi lama boleh dibuka', () => {
+  const data = mkdtempSync(join(tmpdir(), 'bd-'));
+  try {
+    const s = new Stor(data);
+    (s.data.kemajuan as any).x = { terbaik: 1, soalan: { a: { cubaan: 1, betul: true, ditunjuk: false }, b: { cubaan: 3, betul: false, ditunjuk: true } } };
+    s.simpan();
+    const r = new Stor(data).data.kemajuan.x.soalan;
+    assert.equal(r.a.pertama, true);
+    assert.deepEqual(r.b, { cubaan: 3, betul: false, pertama: false, salah: 0, rehatHingga: 0, rehatKali: 0 });
+  } finally { rmSync(data, { recursive: true, force: true }); }
 });
 
 test('tetapan hanya untuk ibu bapa dan key tidak pernah dipaparkan atau disimpan terbuka', async (t) => {

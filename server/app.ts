@@ -15,7 +15,8 @@ class Ralat extends Error {
 }
 
 const SESI_MS = 2 * 60 * 60 * 1000;
-const MAKS_CUBAAN = 3;
+const MAKS_SALAH = 3;
+const REHAT_MS = 5 * 60 * 1000;
 const HOS = new Set(['localhost', '127.0.0.1']);
 const JENIS: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -48,9 +49,10 @@ async function bacaJson(req: IncomingMessage): Promise<any> {
   throw new Ralat(400, 'JSON tidak sah.');
 }
 
-export function buatApp(opt: { data: string; kandungan: string; web: string; fetch?: typeof fetch }) {
+export function buatApp(opt: { data: string; kandungan: string; web: string; fetch?: typeof fetch; sekarang?: () => number }) {
   const stor = new Stor(opt.data);
   const f = opt.fetch ?? fetch;
+  const sekarang = opt.sekarang ?? Date.now;
   const pelajaran = muatPelajaran([opt.kandungan, join(opt.data, 'content')]);
   const sesi = new Map<string, number>();
   const log = { gagal: 0, kunciHingga: 0 };
@@ -76,8 +78,8 @@ export function buatApp(opt: { data: string; kandungan: string; web: string; fet
     const soalan = pelajaran.get(id)!.soalan;
     return {
       soalan: r?.soalan ?? {},
-      terbaik: r?.terbaik ?? 0,
       betul: soalan.filter((s) => r?.soalan[s.id]?.betul).length,
+      pertama: soalan.filter((s) => r?.soalan[s.id]?.pertama).length,
       jumlah: soalan.length,
     };
   };
@@ -112,24 +114,25 @@ export function buatApp(opt: { data: string; kandungan: string; web: string; fet
         const s = p.soalan.find((x) => x.id === b.soalan);
         if (!s) throw new Ralat(404, 'Soalan tidak dijumpai.');
         const jawapan = teks(b.jawapan, 'Jawapan', 300);
-        const k = (stor.data.kemajuan[p.id] ??= { soalan: {}, terbaik: 0 });
-        const r = (k.soalan[s.id] ??= { cubaan: 0, betul: false, ditunjuk: false });
-        if (!r.betul && !r.ditunjuk) {
+        const k = (stor.data.kemajuan[p.id] ??= { soalan: {} });
+        const r = (k.soalan[s.id] ??= { cubaan: 0, betul: false, pertama: false, salah: 0, rehatHingga: 0, rehatKali: 0 });
+        // Semasa rehat, jawapan tidak disemak langsung supaya cubaan tidak boleh membocorkan apa-apa.
+        if (!r.betul && r.rehatHingga <= sekarang()) {
           r.cubaan++;
           r.betul = betulkah(s, jawapan);
-          r.ditunjuk = !r.betul && r.cubaan >= MAKS_CUBAAN;
-          k.terbaik = Math.max(k.terbaik, kemajuan(p.id).betul);
+          if (r.cubaan === 1) r.pertama = r.betul;
+          r.salah = r.betul ? 0 : r.salah + 1;
+          if (r.salah >= MAKS_SALAH) Object.assign(r, { salah: 0, rehatHingga: sekarang() + REHAT_MS, rehatKali: r.rehatKali + 1 });
           stor.simpan();
         }
-        return { ...r, mesej: r.betul || r.ditunjuk ? s.terang : s.petunjuk, kemajuan: kemajuan(p.id) };
+        // Penerangan mengandungi jawapan, jadi hanya dihantar selepas murid menjawab dengan betul.
+        return { betul: r.betul, mesej: r.betul ? s.terang : s.petunjuk, kemajuan: kemajuan(p.id) };
       }
       case '/api/ulang': {
         const p = cari(b.pelajaran);
-        const k = stor.data.kemajuan[p.id];
-        if (k) {
-          k.soalan = {};
-          stor.simpan();
-        }
+        if (kemajuan(p.id).betul < p.soalan.length) throw new Ralat(409, 'Siapkan semua soalan dahulu.');
+        for (const r of Object.values(stor.data.kemajuan[p.id].soalan)) Object.assign(r, { betul: false, salah: 0 });
+        stor.simpan();
         return kemajuan(p.id);
       }
       case '/api/tutor': {

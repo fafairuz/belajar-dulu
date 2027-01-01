@@ -23,6 +23,11 @@
 - Tutor menerangkan dalam BM, dengan bantuan English bila perlu.
 - Aliran: pelajaran pendek, latihan, maklum balas, tutor AI.
 - Tutor beri petunjuk dahulu, bukan terus jawapan.
+- Sengaja salah tidak memberi kelebihan: jawapan tidak pernah ditunjukkan, soalan berehat 5 minit
+  selepas 3 kali salah, dan markah cubaan pertama kekal walaupun latihan diulang.
+- Fasa 3: jam belajar dikira daripada kemajuan sebenar; masa meneka atau berehat tidak dikira.
+- Latihan sebenar ikut topik buku teks sekolah anak, dengan ayat dan soalan asli. Disimpan di `data/content/`;
+  petikan atau gambar buku teks tidak masuk repo public.
 - Jawapan objektif disemak oleh kod server, bukan AI. AI beri komen untuk karangan.
 - Kelas tetap berfungsi bila AI dimatikan atau gagal.
 

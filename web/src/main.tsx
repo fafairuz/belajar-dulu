@@ -14,13 +14,12 @@ function Utama({ senarai }: { senarai: Pelajaran[] }) {
       <p className="sub">Tahun 4 hingga 6. Pilih satu pelajaran untuk bermula.</p>
       <ul className="senarai">
         {senarai.map(({ id, tajuk, ringkas, kemajuan: k }) => {
-          const siap = Object.values(k.soalan).filter((s) => s.betul || s.ditunjuk).length;
           return (
             <li key={id}>
               <a href={`#/kelas/${id}`}>
                 <span className="isi"><strong>{tajuk}</strong><span>{ringkas}</span></span>
                 <span className="status">
-                  {siap === 0 ? 'Belum mula' : siap < k.jumlah ? `${siap} daripada ${k.jumlah} dijawab` : `Siap, ${k.betul}/${k.jumlah} betul`}
+                  {k.betul === k.jumlah ? 'Siap' : Object.keys(k.soalan).length ? `${k.betul} daripada ${k.jumlah} betul` : 'Belum mula'}
                 </span>
               </a>
             </li>

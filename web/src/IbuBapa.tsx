@@ -66,11 +66,12 @@ function Panel({ keluar }: { keluar: () => void }) {
       <section>
         <h2>Kemajuan</h2>
         <div className="jadual"><table>
-          <thead><tr><th>Pelajaran</th><th>Sekarang</th><th>Terbaik</th><th>Cubaan</th></tr></thead>
+          <thead><tr><th>Pelajaran</th><th>Betul</th><th>Cubaan pertama betul</th><th>Kali berehat</th></tr></thead>
           <tbody>{t.kemajuan.map((k) => (
-            <tr key={k.id}><td>{k.tajuk}</td><td>{k.betul}/{k.jumlah}</td><td>{k.terbaik}/{k.jumlah}</td><td>{Object.values(k.soalan).reduce((n, s) => n + s.cubaan, 0)}</td></tr>
+            <tr key={k.id}><td>{k.tajuk}</td><td>{k.betul}/{k.jumlah}</td><td>{k.pertama}/{k.jumlah}</td><td>{Object.values(k.soalan).reduce((n, s) => n + s.rehatKali, 0)}</td></tr>
           ))}</tbody>
         </table></div>
+        <p className="sub">Soalan berehat 5 minit selepas 3 jawapan salah berturut-turut. Jika kerap, anak mungkin meneka atau perlukan bantuan.</p>
       </section>
       <form onSubmit={simpan}>
         <h2>Tutor AI</h2>

@@ -50,7 +50,7 @@ input[type=radio], input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-
 .nombor { display: flex; gap: .5rem; margin-bottom: 1.4rem; }
 .nombor button { width: 44px; padding: 0; border-color: var(--garis); }
 .nombor .betul { background: var(--hijau-muda); color: var(--hijau); }
-.nombor .ditunjuk { background: var(--jingga-muda); }
+.nombor .rehat { background: var(--jingga-muda); }
 .nombor [aria-current] { border: 2px solid var(--dakwat); }
 .soalan { font-size: 1.3rem; margin-bottom: 1.1rem; text-wrap: pretty; }
 .pilihan { display: grid; gap: .6rem; }
