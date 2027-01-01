@@ -1,0 +1,773 @@
+[
+ {
+  "id": "aktif-dan-pasif",
+  "unit": 19,
+  "tema": "Pertanian dan Penternakan",
+  "tajuk": "Kata kerja aktif dan pasif",
+  "ringkas": "Ulang kaji tiga jenis kata kerja.",
+  "rujukan": "Buku teks Tahun 4, Unit 19",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Tiga soalan untuk menyemak",
+    "isi": "Ada objek? Kata kerjanya transitif. Tiada objek? Tak transitif. Bermula dengan di- dan ada \"oleh\"? Pasif.",
+    "contoh": [
+     "transitif: Petani membajak sawah.",
+     "tak transitif: Padi menguning.",
+     "pasif: Sawah dibajak oleh petani."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata kerja pasif dalam proses",
+    "isi": "Langkah membuat sesuatu selalu ditulis dengan kata kerja pasif. Benda yang dibuat lebih penting daripada pembuatnya.",
+    "contoh": [
+     "Ubi dikupas.",
+     "Ubi dihiris nipis.",
+     "Ubi digoreng."
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Apitan dalam ayat pasif",
+    "isi": "Jika kata kerja aktif ada akhiran -kan atau -i, kekalkan dalam ayat pasif.",
+    "contoh": [
+     "mengeringkan → dikeringkan",
+     "menyirami → disirami"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u19-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata kerja pasif?",
+    "pilihan": [
+     "dikeringkan",
+     "kekeringan",
+     "pengering",
+     "mengeringkan"
+    ],
+    "jawapan": [
+     "dikeringkan"
+    ],
+    "petunjuk": "Cari perkataan yang bermula dengan di-.",
+    "terang": "\"Dikeringkan\" ialah kata kerja pasif."
+   },
+   {
+    "id": "u19-2",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Kulit pisang ____ dengan air bersih. (cuci)",
+    "jawapan": [
+     "dicuci"
+    ],
+    "petunjuk": "Kulit pisang menerima perbuatan, jadi guna di-.",
+    "terang": "di- + cuci = dicuci."
+   },
+   {
+    "id": "u19-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah ada kata kerja tak transitif?",
+    "pilihan": [
+     "Petani itu membawa cangkul.",
+     "Petani itu pulang.",
+     "Padi ditanam oleh petani.",
+     "Petani itu menanam padi."
+    ],
+    "jawapan": [
+     "Petani itu pulang."
+    ],
+    "petunjuk": "Cari ayat yang tiada objek dan tiada di-.",
+    "terang": "\"Pulang\" tidak memerlukan objek."
+   },
+   {
+    "id": "u19-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Saintis itu ____ baja baharu.",
+    "pilihan": [
+     "mencipta",
+     "tercipta",
+     "ciptaan",
+     "dicipta"
+    ],
+    "jawapan": [
+     "mencipta"
+    ],
+    "petunjuk": "Saintis melakukan perbuatan dan ada objek.",
+    "terang": "\"Mencipta\" ialah kata kerja aktif transitif."
+   },
+   {
+    "id": "u19-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah ayat pasif bagi \"Pekerja memetik teh.\"?",
+    "pilihan": [
+     "Teh memetik pekerja.",
+     "Teh petik oleh pekerja.",
+     "Pekerja dipetik oleh teh.",
+     "Teh dipetik oleh pekerja."
+    ],
+    "jawapan": [
+     "Teh dipetik oleh pekerja."
+    ],
+    "petunjuk": "Objek ke depan dan guna di-.",
+    "terang": "\"Memetik\" menjadi \"dipetik\"."
+   },
+   {
+    "id": "u19-6",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan ayat aktif. Benih disemai oleh ayah. → Ayah ____ benih.",
+    "jawapan": [
+     "menyemai"
+    ],
+    "petunjuk": "Huruf s gugur selepas meny-.",
+    "terang": "semai → menyemai."
+   },
+   {
+    "id": "u19-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Padi itu ____ apabila matang.",
+    "pilihan": [
+     "dikuningkan oleh",
+     "menguning",
+     "menguningkan sawah",
+     "kuningan"
+    ],
+    "jawapan": [
+     "menguning"
+    ],
+    "petunjuk": "Padi berubah sendiri, tiada objek.",
+    "terang": "\"Menguning\" ialah kata kerja tak transitif."
+   },
+   {
+    "id": "u19-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah Mak Long membuat kerepek?",
+    "petikan": true,
+    "pilihan": [
+     "Dia mahu berpindah",
+     "Ada pisang yang tidak sempat dijual",
+     "Pokok pisangnya mati",
+     "Dia tidak suka pisang"
+    ],
+    "jawapan": [
+     "Ada pisang yang tidak sempat dijual"
+    ],
+    "petunjuk": "Baca ayat kedua petikan.",
+    "terang": "Kerepek dibuat supaya pisang yang berlebihan tidak terbuang."
+   },
+   {
+    "id": "u19-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah langkah selepas pisang dikupas?",
+    "petikan": true,
+    "pilihan": [
+     "dimasukkan ke dalam balang",
+     "dihiris nipis",
+     "digoreng",
+     "dijual"
+    ],
+    "jawapan": [
+     "dihiris nipis"
+    ],
+    "petunjuk": "Ikut urutan kata kerja pasif dalam petikan.",
+    "terang": "Pisang dikupas, kemudian dihiris nipis."
+   },
+   {
+    "id": "u19-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah sikap Mak Long yang patut dicontohi?",
+    "petikan": true,
+    "pilihan": [
+     "boros",
+     "kreatif dan tidak membazir",
+     "suka menangguh kerja",
+     "mudah putus asa"
+    ],
+    "jawapan": [
+     "kreatif dan tidak membazir"
+    ],
+    "petunjuk": "Dia menukar barang yang hampir terbuang menjadi jualan.",
+    "terang": "Mak Long kreatif dan tidak membazir."
+   },
+   {
+    "id": "u19-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah ayat pasif bagi \"Mereka mengeringkan ikan.\"?",
+    "pilihan": [
+     "Ikan dikering oleh mereka.",
+     "Ikan mereka dikeringi.",
+     "Ikan mengeringkan mereka.",
+     "Ikan dikeringkan oleh mereka."
+    ],
+    "jawapan": [
+     "Ikan dikeringkan oleh mereka."
+    ],
+    "petunjuk": "Kekalkan akhiran -kan.",
+    "terang": "meN-...-kan menjadi di-...-kan."
+   },
+   {
+    "id": "u19-12",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Lengkapkan ayat pasif. Saya menyiram pokok itu. → Pokok itu saya ____.",
+    "jawapan": [
+     "siram"
+    ],
+    "petunjuk": "Pelakunya \"saya\". Guna kata dasar sahaja.",
+    "terang": "Dengan \"saya\", guna kata dasar: Pokok itu saya siram."
+   },
+   {
+    "id": "u19-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah paling sesuai untuk menulis langkah memasak?",
+    "pilihan": [
+     "Bawang dihiris nipis.",
+     "Bawang itu pedas.",
+     "Di manakah bawang?",
+     "Saya suka bawang."
+    ],
+    "jawapan": [
+     "Bawang dihiris nipis."
+    ],
+    "petunjuk": "Langkah memberitahu apa yang dibuat pada sesuatu.",
+    "terang": "Kata kerja pasif \"dihiris\" sesuai untuk menerangkan proses."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Kerepek Mak Long",
+   "isi": "Pokok pisang di kebun Mak Long berbuah lebat. Ada pisang yang tidak sempat dijual. Mak Long mencuba idea baharu. Pisang itu dikupas, dihiris nipis dan digoreng sehingga rangup. Kerepek itu kemudian dimasukkan ke dalam balang. Kini, kerepek Mak Long dijual di tiga buah kedai runcit."
+  },
+  "karangan": "Terangkan langkah membuat satu makanan mudah dalam tiga ayat. Guna kata kerja pasif."
+ },
+ {
+  "id": "ulang-kaji-adjektif",
+  "unit": 20,
+  "tema": "Pertanian dan Penternakan",
+  "tajuk": "Ulang kaji kata adjektif",
+  "ringkas": "Pilih kata adjektif yang sesuai dengan konteks.",
+  "rujukan": "Buku teks Tahun 4, Unit 20",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Lihat konteks",
+    "isi": "Baca ayat sebelum dan selepas tempat kosong. Ayat itu memberi klu (clue) tentang kata adjektif yang sesuai.",
+    "contoh": [
+     "Dia menang. → gembira",
+     "Jalan itu basah. → licin"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Empat kumpulan",
+    "isi": "Tanya diri kamu: adakah ayat itu tentang cara, perasaan, pancaindera atau waktu?",
+    "contoh": [
+     "cara: cermat",
+     "perasaan: yakin",
+     "pancaindera: harum",
+     "waktu: lewat"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Darjah bandingan",
+    "isi": "Gunakan se- untuk menunjukkan dua perkara yang sama.",
+    "contoh": [
+     "setinggi pokok kelapa",
+     "semanis madu",
+     "lebih manis daripada tebu",
+     "paling manis"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u20-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Encik Ravi memotong dahan itu dengan ____ supaya tidak tercedera.",
+    "pilihan": [
+     "masam",
+     "gopoh",
+     "harum",
+     "cermat"
+    ],
+    "jawapan": [
+     "cermat"
+    ],
+    "petunjuk": "Bagaimanakah kerja yang selamat dilakukan?",
+    "terang": "\"Cermat\" ialah kata adjektif cara."
+   },
+   {
+    "id": "u20-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Petani itu berasa ____ kerana tanamannya menjadi.",
+    "pilihan": [
+     "kecewa",
+     "kasar",
+     "sedih",
+     "gembira"
+    ],
+    "jawapan": [
+     "gembira"
+    ],
+    "petunjuk": "Hasilnya baik. Apakah perasaannya?",
+    "terang": "\"Gembira\" sesuai kerana tanamannya menjadi."
+   },
+   {
+    "id": "u20-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Durian yang masak berbau ____.",
+    "pilihan": [
+     "laju",
+     "bulat",
+     "awal",
+     "harum"
+    ],
+    "jawapan": [
+     "harum"
+    ],
+    "petunjuk": "Cari kata adjektif bau.",
+    "terang": "\"Harum\" ialah kata adjektif bau."
+   },
+   {
+    "id": "u20-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Permukaan kulit durian terasa ____ apabila disentuh.",
+    "pilihan": [
+     "lewat",
+     "tajam",
+     "merdu",
+     "tawar"
+    ],
+    "jawapan": [
+     "tajam"
+    ],
+    "petunjuk": "Kulit durian ada duri.",
+    "terang": "\"Tajam\" menerangkan rasa apabila disentuh."
+   },
+   {
+    "id": "u20-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis lawan bagi \"kering\": Tanah itu masih ____ selepas hujan.",
+    "jawapan": [
+     "basah"
+    ],
+    "petunjuk": "Apakah yang berlaku kepada tanah apabila terkena air?",
+    "terang": "Lawan bagi \"kering\" ialah \"basah\"."
+   },
+   {
+    "id": "u20-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kami bertolak pada ____ pagi, sebelum matahari terbit.",
+    "pilihan": [
+     "awal",
+     "segera",
+     "lewat",
+     "lama"
+    ],
+    "jawapan": [
+     "awal"
+    ],
+    "petunjuk": "Masa itu sebelum matahari terbit.",
+    "terang": "\"Awal pagi\" ialah masa sebelum atau ketika matahari terbit."
+   },
+   {
+    "id": "u20-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis kata adjektif dalam ayat ini: \"Kuda itu gagah.\"",
+    "jawapan": [
+     "gagah"
+    ],
+    "petunjuk": "Perkataan manakah menerangkan sifat kuda itu?",
+    "terang": "\"Gagah\" menerangkan sifat kuda itu."
+   },
+   {
+    "id": "u20-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Di manakah mereka menanam sayur?",
+    "petikan": true,
+    "pilihan": [
+     "di tepi sungai",
+     "di balkoni",
+     "di sawah",
+     "di belakang sekolah"
+    ],
+    "jawapan": [
+     "di balkoni"
+    ],
+    "petunjuk": "Cari perkataan \"menanam\" dalam petikan.",
+    "terang": "Mereka menanam cili dan bayam di balkoni."
+   },
+   {
+    "id": "u20-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah perasaan Hui Min apabila melihat daun yang layu?",
+    "petikan": true,
+    "pilihan": [
+     "risau",
+     "bosan",
+     "bangga",
+     "lucu"
+    ],
+    "jawapan": [
+     "risau"
+    ],
+    "petunjuk": "Cari ayat selepas perkataan \"layu\".",
+    "terang": "Petikan menyatakan Hui Min berasa risau."
+   },
+   {
+    "id": "u20-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah daun bayam kembali segar?",
+    "petikan": true,
+    "pilihan": [
+     "Bayam mendapat lebih banyak cahaya",
+     "Bekasnya ditukar warna",
+     "Bayam tidak disiram",
+     "Bayam dipetik"
+    ],
+    "jawapan": [
+     "Bayam mendapat lebih banyak cahaya"
+    ],
+    "petunjuk": "Ke manakah ibu memindahkan bekas itu?",
+    "terang": "Tempat yang lebih terang memberikan cahaya yang cukup kepada bayam."
+   },
+   {
+    "id": "u20-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Madu itu manis. Tebu ini ____ madu itu, tiada bezanya.",
+    "pilihan": [
+     "termanis",
+     "semanis",
+     "paling manis",
+     "lebih manis"
+    ],
+    "jawapan": [
+     "semanis"
+    ],
+    "petunjuk": "Dua benda itu sama manis.",
+    "terang": "se- menunjukkan dua perkara yang sama."
+   },
+   {
+    "id": "u20-12",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Lengkapkan: Budak itu se____ ayahnya. Tinggi mereka sama.",
+    "jawapan": [
+     "tinggi"
+    ],
+    "petunjuk": "Apakah yang sama antara mereka berdua?",
+    "terang": "se- + tinggi = setinggi."
+   },
+   {
+    "id": "u20-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Antara semua buah di meja itu, tembikai ____ berat.",
+    "pilihan": [
+     "lebih",
+     "daripada",
+     "paling",
+     "sama"
+    ],
+    "jawapan": [
+     "paling"
+    ],
+    "petunjuk": "Banyak buah dibandingkan.",
+    "terang": "\"Paling\" digunakan untuk membandingkan tiga atau lebih."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Kebun di balkoni",
+   "isi": "Keluarga Hui Min tinggal di rumah pangsa. Mereka menanam cili dan bayam di dalam bekas terpakai di balkoni. Pada minggu pertama, daun bayam kelihatan layu. Hui Min berasa risau. Ibunya memindahkan bekas itu ke tempat yang lebih terang. Seminggu kemudian, daun bayam kembali segar dan hijau."
+  },
+  "karangan": "Terangkan satu buah atau sayur dalam tiga ayat. Guna tiga kata adjektif."
+ },
+ {
+  "id": "ulang-kaji-sendi-hubung",
+  "unit": 21,
+  "tema": "Pertanian dan Penternakan",
+  "tajuk": "Ulang kaji kata sendi dan kata hubung",
+  "ringkas": "Guna oleh, dengan, agar, sehingga dan atau.",
+  "rujukan": "Buku teks Tahun 4, Unit 21",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata sendi nama yang lain",
+    "isi": "Setiap kata sendi nama ada tugasnya.",
+    "contoh": [
+     "oleh: pelaku",
+     "dengan: alat atau teman",
+     "untuk: kegunaan",
+     "kepada: penerima",
+     "pada: masa"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata hubung tujuan dan had",
+    "isi": "\"Agar\" dan \"supaya\" membawa maksud yang sama. \"Sehingga\" menunjukkan had atau akibat.",
+    "contoh": [
+     "Pintu ditutup agar ayam tidak keluar.",
+     "Dia bekerja sehingga malam."
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Pada atau kepada?",
+    "isi": "Guna \"kepada\" jika sesuatu dihantar atau diberikan. Guna \"pada\" untuk masa atau sesuatu yang sudah ada di situ.",
+    "contoh": [
+     "memberi makanan kepada ayam",
+     "Kunci itu ada pada saya."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u21-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kandang itu dibina ____ Encik Bala.",
+    "pilihan": [
+     "di",
+     "ke",
+     "oleh",
+     "dari"
+    ],
+    "jawapan": [
+     "oleh"
+    ],
+    "petunjuk": "Encik Bala ialah pelaku dalam ayat pasif.",
+    "terang": "\"Oleh\" menunjukkan pelaku."
+   },
+   {
+    "id": "u21-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Dia memotong rumput ____ sabit.",
+    "pilihan": [
+     "oleh",
+     "dengan",
+     "kepada",
+     "dari"
+    ],
+    "jawapan": [
+     "dengan"
+    ],
+    "petunjuk": "Sabit ialah alat.",
+    "terang": "\"Dengan\" menunjukkan alat yang digunakan."
+   },
+   {
+    "id": "u21-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Tutup pintu kandang ____ ayam tidak keluar.",
+    "pilihan": [
+     "tetapi",
+     "sehingga",
+     "agar",
+     "atau"
+    ],
+    "jawapan": [
+     "agar"
+    ],
+    "petunjuk": "Bahagian kedua ialah tujuan. Maksudnya sama dengan \"supaya\".",
+    "terang": "\"Agar\" menunjukkan tujuan."
+   },
+   {
+    "id": "u21-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kamu mahu telur ayam ____ telur itik?",
+    "pilihan": [
+     "atau",
+     "dengan",
+     "agar",
+     "kerana"
+    ],
+    "jawapan": [
+     "atau"
+    ],
+    "petunjuk": "Kamu perlu memilih satu.",
+    "terang": "\"Atau\" digunakan untuk pilihan."
+   },
+   {
+    "id": "u21-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Isi kata sendi nama: Beg plastik ini ____ menyimpan makanan ayam.",
+    "jawapan": [
+     "untuk"
+    ],
+    "petunjuk": "Ia menunjukkan kegunaan. Dalam English, \"for\".",
+    "terang": "\"Untuk\" menunjukkan kegunaan."
+   },
+   {
+    "id": "u21-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ibu memberikan susu ____ jiran.",
+    "pilihan": [
+     "pada",
+     "oleh",
+     "kepada",
+     "dari"
+    ],
+    "jawapan": [
+     "kepada"
+    ],
+    "petunjuk": "Jiran menerima susu itu.",
+    "terang": "\"Kepada\" menunjukkan penerima."
+   },
+   {
+    "id": "u21-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Hujan turun ____ petang.",
+    "pilihan": [
+     "supaya",
+     "agar",
+     "atau",
+     "sehingga"
+    ],
+    "jawapan": [
+     "sehingga"
+    ],
+    "petunjuk": "Cari perkataan yang menunjukkan had masa.",
+    "terang": "\"Sehingga\" bermaksud sampai waktu itu."
+   },
+   {
+    "id": "u21-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah kandang itu dibasuh setiap hari?",
+    "petikan": true,
+    "pilihan": [
+     "agar rumput tumbuh",
+     "kerana kandang itu baharu",
+     "agar kambing tidak berpenyakit",
+     "supaya kandang nampak besar"
+    ],
+    "jawapan": [
+     "agar kambing tidak berpenyakit"
+    ],
+    "petunjuk": "Cari kata hubung \"agar\" dalam petikan.",
+    "terang": "Kandang dibasuh agar kambing tidak berpenyakit."
+   },
+   {
+    "id": "u21-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kepada siapakah susu itu dijual?",
+    "petikan": true,
+    "pilihan": [
+     "sekolah",
+     "jiran",
+     "kedai runcit",
+     "kilang keju"
+    ],
+    "jawapan": [
+     "kilang keju"
+    ],
+    "petunjuk": "Baca ayat terakhir petikan.",
+    "terang": "Susunya dijual kepada kilang keju di bandar."
+   },
+   {
+    "id": "u21-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah yang menyebabkan ternakan Encik Bala bertambah?",
+    "petikan": true,
+    "pilihan": [
+     "Dia menjual semua kambingnya",
+     "Dia membeli kandang mahal",
+     "Dia menjaga makanan dan kebersihan kambingnya",
+     "Dia tinggal di bandar"
+    ],
+    "jawapan": [
+     "Dia menjaga makanan dan kebersihan kambingnya"
+    ],
+    "petunjuk": "Lihat dua perkara yang dia buat setiap hari.",
+    "terang": "Penjagaan yang baik menjadikan kambing sihat dan membiak."
+   },
+   {
+    "id": "u21-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Kunci kandang itu ada ____ ayah.",
+    "pilihan": [
+     "kepada",
+     "pada",
+     "daripada",
+     "ke"
+    ],
+    "jawapan": [
+     "pada"
+    ],
+    "petunjuk": "Kunci itu sudah ada di situ, bukan dihantar.",
+    "terang": "Guna \"pada\" untuk sesuatu yang sudah ada pada seseorang."
+   },
+   {
+    "id": "u21-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Saya menghantar surat pada ke nenek.",
+     "Saya menghantar surat kepada nenek.",
+     "Saya menghantar surat dari kepada nenek.",
+     "Saya menghantar surat ke nenek."
+    ],
+    "jawapan": [
+     "Saya menghantar surat kepada nenek."
+    ],
+    "petunjuk": "Nenek ialah penerima dan seorang manusia.",
+    "terang": "Guna \"kepada\" untuk orang yang menerima."
+   },
+   {
+    "id": "u21-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Cuaca sangat panas ____ tanah menjadi kering.",
+    "pilihan": [
+     "sehingga",
+     "walaupun",
+     "supaya",
+     "atau"
+    ],
+    "jawapan": [
+     "sehingga"
+    ],
+    "petunjuk": "Bahagian kedua ialah akibat.",
+    "terang": "\"Sehingga\" juga menunjukkan akibat."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Lima ekor kambing",
+   "isi": "Encik Bala bermula dengan lima ekor kambing. Dia memberi makan rumput segar kepada kambingnya pada waktu pagi dan petang. Kandangnya dibasuh setiap hari agar kambing tidak berpenyakit. Selepas tiga tahun, kambingnya bertambah sehingga enam puluh ekor. Susunya dijual kepada kilang keju di bandar."
+  },
+  "karangan": "Terangkan cara menjaga seekor haiwan peliharaan dalam tiga ayat. Guna \"supaya\" atau \"agar\"."
+ }
+]

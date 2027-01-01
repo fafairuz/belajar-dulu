@@ -3,7 +3,9 @@
 ## Keputusan
 - Mula dengan kelas virtual berbantukan AI. Lock PC dibuat kemudian.
 - Repo public, format SHA-1. Keselamatan tidak bergantung pada kod yang disembunyikan.
-- Yang tidak masuk repo: key, signing key, private key CA, skema jawapan, data anak.
+- Yang tidak masuk repo: key, signing key, private key CA, data anak, halaman buku teks.
+- Pelajaran dan jawapan masuk git supaya semua laptop keluarga dapat kandungan yang sama.
+  Risiko diterima: sesiapa yang membaca repo public boleh melihat jawapan.
 - Cadangan stack: React PWA di Cloudflare Pages, Supabase, agent C#/.NET.
 - API key AI hanya di server; web app tidak memanggil penyedia AI terus.
 - Jam belajar dan jawapan disahkan di server.
@@ -11,9 +13,42 @@
 ## Fasa
 - [x] 1. Repo asas dan GitHub
 - [ ] 2. Kelas virtual: pelajaran, latihan, tutor AI
-- [ ] 3. Login, profil anak, rekod jam, dashboard ibu bapa
+  - [x] Versi tempatan: latihan, karangan, tutor contoh, panel ibu bapa
+  - [x] Profil anak (nama panggilan, tahun, wau) dengan kemajuan berasingan
+  - [x] Buku teks BM Tahun 4 lengkap: 27 unit ikut turutan, 351 soalan (243 Tahun 4, 108 Tahun 5),
+        satu petikan asli dan satu karangan setiap unit
+  - [x] Logo, favicon dan nota jenama (`docs/JENAMA.md`)
+  - [ ] Bahagian buku yang belum ada: lisan dan dengar, tulisan Jawi, nyanyian dan lakonan
+  - [ ] Semak bahagian Tahun 5 dengan buku teks sebenar apabila tersedia
+  - [ ] Pelajaran Tahun 3
+  - [ ] Semak syarat penyedia AI, kemudian uji dengan key sebenar
+  - [ ] Semakan kandungan oleh ibu bapa dan tambah pelajaran
+- [ ] 3. Login dan profil dalam talian, rekod jam, dashboard ibu bapa dari telefon
 - [ ] 4. Agent PC: lock/unlock
 - [ ] 5. Auto-update, offline, notifikasi
+
+## Kelas virtual (fasa 2)
+- Sasaran: Tahun 3-6. Subjek pertama: Bahasa Malaysia.
+- Murid Tahun 5 yang lemah asas bermula dengan kebanyakan soalan Tahun 4. Apabila sekurang-kurangnya
+  80% asas betul pada cubaan pertama, set seterusnya separuh soalan Tahun 5.
+- Tutor menerangkan dalam BM, dengan bantuan English bila perlu.
+- Aliran: pelajaran pendek, latihan, maklum balas, tutor AI.
+- Tutor beri petunjuk dahulu, bukan terus jawapan.
+- Sengaja salah tidak memberi kelebihan: jawapan tidak pernah ditunjukkan, soalan berehat 5 minit
+  selepas 3 kali salah, dan markah cubaan pertama kekal walaupun latihan diulang.
+- Fasa 3: jam belajar dikira daripada kemajuan sebenar; masa meneka atau berehat tidak dikira.
+- Unit 18-27 dalam buku banyak mengulang kemahiran Unit 1-17, jadi beberapa pelajaran bertajuk "Ulang kaji".
+- Latihan sebenar ikut topik buku teks sekolah anak, dengan ayat dan soalan asli. Disimpan di `content/`.
+- Jawapan objektif disemak oleh kod server, bukan AI. AI beri komen untuk karangan.
+- Kelas tetap berfungsi bila AI dimatikan atau gagal.
+
+### Penyedia AI
+- OpenAI dahulu, Claude pilihan kemudian, melalui satu antara muka yang sama.
+- Ibu bapa boleh isi key, hidup/matikan setiap penyedia, dan susun keutamaan.
+- Jika penyedia pertama gagal, cuba yang seterusnya yang dihidupkan.
+- Key disulitkan di server dan tidak dipaparkan semula selepas disimpan.
+- Ada had guna harian. Jangan hantar nama atau data peribadi anak kepada AI.
+- Semak syarat penyedia tentang pengguna bawah umur sebelum guna API sebenar.
 
 ## Nota untuk fasa 4 (belum dibina)
 - TLS antara agent dan server guna CA sendiri. Private key CA disimpan offline;
@@ -26,8 +61,4 @@
 - Update agent mesti bertandatangan dan boleh rollback.
 
 ## Belum diputuskan
-- Tahap anak, subjek pertama, bahasa, penyedia AI
 - Jam wajib sehari dan cara kesan anak aktif belajar
-
-## Sebelum bina web app
-- Pasang Node LTS semasa (PC utama masih v14).

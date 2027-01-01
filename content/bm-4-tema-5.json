@@ -1,0 +1,787 @@
+[
+ {
+  "id": "kata-majmuk",
+  "unit": 13,
+  "tema": "Jati Diri, Patriotisme dan Kewarganegaraan",
+  "tajuk": "Kata majmuk",
+  "ringkas": "Gabung dua perkataan menjadi satu maksud.",
+  "rujukan": "Buku teks Tahun 4, Unit 13",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata majmuk bebas",
+    "isi": "Kata majmuk (compound word) bebas terdiri daripada dua kata dasar yang ditulis terpisah.",
+    "contoh": [
+     "kerusi roda",
+     "jam tangan",
+     "ibu jari",
+     "nasi lemak",
+     "beg sekolah"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata majmuk mantap",
+    "isi": "Kata majmuk mantap ditulis rapat. Hafal bentuknya.",
+    "contoh": [
+     "kerjasama",
+     "tanggungjawab",
+     "sukarela",
+     "setiausaha",
+     "antarabangsa",
+     "warganegara",
+     "matahari",
+     "tandatangan"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Menggandakan kata majmuk",
+    "isi": "Bagi kata majmuk bebas, gandakan perkataan pertama sahaja. Bagi kata majmuk mantap, gandakan semuanya.",
+    "contoh": [
+     "jam-jam tangan",
+     "setiausaha-setiausaha"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u13-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata majmuk?",
+    "pilihan": [
+     "jam lama",
+     "jam besar",
+     "jam itu",
+     "jam tangan"
+    ],
+    "jawapan": [
+     "jam tangan"
+    ],
+    "petunjuk": "Cari gabungan yang menjadi nama satu benda.",
+    "terang": "\"Jam tangan\" ialah nama satu benda."
+   },
+   {
+    "id": "u13-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ejaan manakah yang betul?",
+    "pilihan": [
+     "tangungjawab",
+     "tanggung jawab",
+     "tanggung-jawab",
+     "tanggungjawab"
+    ],
+    "jawapan": [
+     "tanggungjawab"
+    ],
+    "petunjuk": "Ini kata majmuk mantap.",
+    "terang": "\"Tanggungjawab\" ditulis rapat."
+   },
+   {
+    "id": "u13-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ejaan manakah yang betul?",
+    "pilihan": [
+     "ibu jari",
+     "ibu-jari",
+     "ibuk jari",
+     "ibujari"
+    ],
+    "jawapan": [
+     "ibu jari"
+    ],
+    "petunjuk": "Ini kata majmuk bebas.",
+    "terang": "\"Ibu jari\" ditulis terpisah."
+   },
+   {
+    "id": "u13-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Dia membantu mangsa banjir secara ____, tanpa bayaran.",
+    "pilihan": [
+     "antarabangsa",
+     "setiausaha",
+     "matahari",
+     "sukarela"
+    ],
+    "jawapan": [
+     "sukarela"
+    ],
+    "petunjuk": "Cari perkataan yang bermaksud \"voluntarily\".",
+    "terang": "\"Sukarela\" bermaksud atas kemahuan sendiri."
+   },
+   {
+    "id": "u13-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan kata majmuk mantap: Kejayaan itu hasil kerja____ semua ahli pasukan.",
+    "jawapan": [
+     "sama"
+    ],
+    "petunjuk": "Mereka bekerja bersama. Tulis bahagian kedua perkataan itu.",
+    "terang": "kerja + sama = kerjasama, ditulis rapat."
+   },
+   {
+    "id": "u13-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Datuk menggunakan ____ kerana kakinya sakit.",
+    "pilihan": [
+     "beg tangan",
+     "kerusi roda",
+     "jam dinding",
+     "nasi lemak"
+    ],
+    "jawapan": [
+     "kerusi roda"
+    ],
+    "petunjuk": "Benda ini boleh bergerak dan boleh diduduki.",
+    "terang": "\"Kerusi roda\" ialah kata majmuk bebas."
+   },
+   {
+    "id": "u13-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Gabungkan menjadi kata majmuk mantap: tanda + tangan",
+    "jawapan": [
+     "tandatangan"
+    ],
+    "petunjuk": "Tulis kedua-duanya rapat tanpa jarak.",
+    "terang": "\"Tandatangan\" ialah kata majmuk mantap."
+   },
+   {
+    "id": "u13-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Berapa kalikah Salwa berlatih dalam seminggu?",
+    "petikan": true,
+    "pilihan": [
+     "sekali",
+     "dua kali",
+     "setiap hari",
+     "empat kali"
+    ],
+    "jawapan": [
+     "empat kali"
+    ],
+    "petunjuk": "Cari perkataan \"berlatih\" dalam petikan.",
+    "terang": "Salwa berlatih di kolam empat kali seminggu."
+   },
+   {
+    "id": "u13-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah yang memberi semangat kepada Salwa?",
+    "petikan": true,
+    "pilihan": [
+     "pertandingan renang yang ditontonnya",
+     "hadiah wang",
+     "sebuah buku",
+     "kerusi roda baharu"
+    ],
+    "jawapan": [
+     "pertandingan renang yang ditontonnya"
+    ],
+    "petunjuk": "Apakah yang berlaku sebelum dia berfikir \"Saya juga boleh\"?",
+    "terang": "Dia mendapat semangat selepas menonton pertandingan renang."
+   },
+   {
+    "id": "u13-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Peribahasa manakah sesuai dengan kisah Salwa?",
+    "petikan": true,
+    "pilihan": [
+     "Sudah jatuh ditimpa tangga",
+     "Bagai telur di hujung tanduk",
+     "Seperti anjing dengan kucing",
+     "Di mana ada kemahuan, di situ ada jalan"
+    ],
+    "jawapan": [
+     "Di mana ada kemahuan, di situ ada jalan"
+    ],
+    "petunjuk": "Salwa berusaha sehingga berjaya.",
+    "terang": "Kemahuan dan usaha Salwa membawa kejayaan."
+   },
+   {
+    "id": "u13-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah bentuk ganda yang betul bagi \"kapal terbang\"?",
+    "pilihan": [
+     "kapal terbang-terbang",
+     "kapal-terbang",
+     "kapal terbang-kapal terbang",
+     "kapal-kapal terbang"
+    ],
+    "jawapan": [
+     "kapal-kapal terbang"
+    ],
+    "petunjuk": "Ini kata majmuk bebas. Gandakan perkataan pertama sahaja.",
+    "terang": "\"Kapal-kapal terbang\" ialah bentuk yang betul."
+   },
+   {
+    "id": "u13-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah bentuk ganda yang betul bagi \"warganegara\"?",
+    "pilihan": [
+     "warga-warganegara",
+     "warganegara-warganegara",
+     "warganegara-negara",
+     "warga-warga negara"
+    ],
+    "jawapan": [
+     "warganegara-warganegara"
+    ],
+    "petunjuk": "Ini kata majmuk mantap.",
+    "terang": "Kata majmuk mantap digandakan sepenuhnya."
+   },
+   {
+    "id": "u13-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Encik Tan satiausaha persatuan itu.",
+     "Encik Tan setiausaha persatuan itu.",
+     "Encik Tan setia usaha persatuan itu.",
+     "Encik Tan setia-usaha persatuan itu."
+    ],
+    "jawapan": [
+     "Encik Tan setiausaha persatuan itu."
+    ],
+    "petunjuk": "Semak ejaan kata majmuk mantap.",
+    "terang": "\"Setiausaha\" ditulis rapat."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Kaki Salwa",
+   "isi": "Salwa kehilangan kaki kirinya selepas kemalangan. Dia menggunakan kerusi roda selama setahun. Pada suatu hari, dia menonton pertandingan renang untuk orang kurang upaya. \"Saya juga boleh,\" fikirnya. Salwa berlatih di kolam empat kali seminggu. Kini dia mewakili negara dalam kejohanan antarabangsa."
+  },
+  "karangan": "Ceritakan tentang seorang yang kamu kagumi dalam tiga ayat. Guna satu kata majmuk."
+ },
+ {
+  "id": "kata-ganda",
+  "unit": 14,
+  "tema": "Jati Diri, Patriotisme dan Kewarganegaraan",
+  "tajuk": "Kata ganda",
+  "ringkas": "Kenal kata ganda penuh dan ganda separa.",
+  "rujukan": "Buku teks Tahun 4, Unit 14",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata ganda penuh",
+    "isi": "Keseluruhan kata digandakan. Tulis dengan tanda sempang (-).",
+    "contoh": [
+     "buku-buku",
+     "murid-murid",
+     "perkataan-perkataan"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata ganda separa",
+    "isi": "Sebahagian sahaja digandakan.",
+    "contoh": [
+     "pepohon (pohon)",
+     "tetamu (tamu)",
+     "bantu-membantu",
+     "tersenyum-senyum",
+     "sebaik-baik"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Kata ganda berentak",
+    "isi": "Bunyi perkataan kedua hampir sama dengan yang pertama.",
+    "contoh": [
+     "kuih-muih",
+     "gunung-ganang",
+     "sayur-mayur",
+     "lauk-pauk"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u14-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata ganda penuh?",
+    "pilihan": [
+     "pepohon",
+     "tersenyum-senyum",
+     "buku-buku",
+     "tetamu"
+    ],
+    "jawapan": [
+     "buku-buku"
+    ],
+    "petunjuk": "Cari perkataan yang digandakan seluruhnya.",
+    "terang": "\"Buku\" digandakan sepenuhnya menjadi \"buku-buku\"."
+   },
+   {
+    "id": "u14-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata ganda separa?",
+    "pilihan": [
+     "rumah-rumah",
+     "huruf-huruf",
+     "pokok-pokok",
+     "pepohon"
+    ],
+    "jawapan": [
+     "pepohon"
+    ],
+    "petunjuk": "Cari perkataan yang digandakan sebahagian sahaja.",
+    "terang": "\"Pohon\" digandakan sebahagian menjadi \"pepohon\"."
+   },
+   {
+    "id": "u14-3",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis kata ganda penuh bagi \"gambar\".",
+    "jawapan": [
+     "gambar-gambar"
+    ],
+    "petunjuk": "Ulang perkataan itu dan letak tanda sempang.",
+    "terang": "\"Gambar-gambar\" ialah kata ganda penuh."
+   },
+   {
+    "id": "u14-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Jiran-jiran itu hidup ____.",
+    "pilihan": [
+     "bantu-membantu",
+     "bantu-bantu-bantu",
+     "bantuan-bantu",
+     "membantu-bantuan"
+    ],
+    "jawapan": [
+     "bantu-membantu"
+    ],
+    "petunjuk": "Cari kata ganda yang bermaksud \"help each other\".",
+    "terang": "\"Bantu-membantu\" ialah kata ganda separa berimbuhan."
+   },
+   {
+    "id": "u14-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Adik ____ apabila melihat kek hari jadinya.",
+    "pilihan": [
+     "senyuman-senyum",
+     "penyenyum",
+     "senyum-tersenyum",
+     "tersenyum-senyum"
+    ],
+    "jawapan": [
+     "tersenyum-senyum"
+    ],
+    "petunjuk": "Kata ini bermula dengan ter-.",
+    "terang": "\"Tersenyum-senyum\" ialah kata ganda separa berimbuhan awalan."
+   },
+   {
+    "id": "u14-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Semua murid-murid-murid beratur.",
+     "Semua murid beratur.",
+     "Banyak-banyak murid-murid beratur.",
+     "Para murid-murid beratur."
+    ],
+    "jawapan": [
+     "Semua murid beratur."
+    ],
+    "petunjuk": "Jika sudah ada kata yang bermaksud banyak, jangan gandakan lagi.",
+    "terang": "\"Semua\" sudah menunjukkan jumlah yang banyak."
+   },
+   {
+    "id": "u14-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis kata ganda separa bagi \"tamu\": Ibu menjemput ____ masuk.",
+    "jawapan": [
+     "tetamu"
+    ],
+    "petunjuk": "Tambah \"te\" di depan.",
+    "terang": "\"Tetamu\" berasal daripada \"tamu\"."
+   },
+   {
+    "id": "u14-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Di manakah bendera besar dipasang?",
+    "petikan": true,
+    "pilihan": [
+     "di padang",
+     "di pintu pagar",
+     "di tingkat lima",
+     "di tangga"
+    ],
+    "jawapan": [
+     "di tingkat lima"
+    ],
+    "petunjuk": "Bendera kecil dan bendera besar dipasang di tempat yang berlainan.",
+    "terang": "Siti dan Jason memasang bendera besar di tingkat lima."
+   },
+   {
+    "id": "u14-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah cabaran yang dihadapi oleh Siti dan Jason?",
+    "petikan": true,
+    "pilihan": [
+     "Bendera itu koyak",
+     "Angin bertiup kuat",
+     "Mereka terlewat",
+     "Tangga itu rosak"
+    ],
+    "jawapan": [
+     "Angin bertiup kuat"
+    ],
+    "petunjuk": "Cari ayat yang ada perkataan \"tetapi\".",
+    "terang": "Angin bertiup kuat semasa mereka memasang bendera."
+   },
+   {
+    "id": "u14-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah nilai yang ditunjukkan oleh Siti dan Jason?",
+    "petikan": true,
+    "pilihan": [
+     "sikap pentingkan diri",
+     "kerjasama dan ketabahan",
+     "sikap tamak",
+     "sikap tergesa-gesa"
+    ],
+    "jawapan": [
+     "kerjasama dan ketabahan"
+    ],
+    "petunjuk": "Mereka bantu-membantu dan tidak berputus asa.",
+    "terang": "Mereka bekerjasama dan tabah menghadapi angin kuat."
+   },
+   {
+    "id": "u14-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata ganda berentak?",
+    "pilihan": [
+     "tetamu",
+     "gunung-gunung",
+     "gunung-ganang",
+     "pepohon"
+    ],
+    "jawapan": [
+     "gunung-ganang"
+    ],
+    "petunjuk": "Bunyi perkataan kedua hampir sama, tetapi berubah sedikit.",
+    "terang": "\"Gunung-ganang\" ialah kata ganda berentak."
+   },
+   {
+    "id": "u14-12",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Lengkapkan kata ganda berentak: Ibu menghidangkan kuih-____.",
+    "jawapan": [
+     "muih"
+    ],
+    "petunjuk": "Bunyinya sama dengan \"kuih\", tetapi bermula dengan m.",
+    "terang": "\"Kuih-muih\" bermaksud pelbagai jenis kuih."
+   },
+   {
+    "id": "u14-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Pak Mat menjual ____ segar di pasar.",
+    "pilihan": [
+     "sesayur-mayur",
+     "sayur-mayur",
+     "sayur-sayur-mayur",
+     "mayur-sayur"
+    ],
+    "jawapan": [
+     "sayur-mayur"
+    ],
+    "petunjuk": "Cari kata ganda berentak bagi \"sayur\".",
+    "terang": "\"Sayur-mayur\" bermaksud pelbagai jenis sayur."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Bendera di tingkat lima",
+   "isi": "Menjelang 31 Ogos, murid-murid Kelas 4 Cemerlang menghias sekolah. Mereka menggantung bendera-bendera kecil di tangga. Siti dan Jason bantu-membantu memasang bendera besar di tingkat lima. Angin bertiup kuat, tetapi mereka tidak berputus asa. Apabila bendera itu berkibar, semua orang bersorak."
+  },
+  "karangan": "Ceritakan cara sekolah kamu menyambut bulan kemerdekaan dalam tiga ayat. Guna dua kata ganda."
+ },
+ {
+  "id": "ayat-tunggal",
+  "unit": 15,
+  "tema": "Jati Diri, Patriotisme dan Kewarganegaraan",
+  "tajuk": "Ayat tunggal",
+  "ringkas": "Bina ayat dengan satu subjek dan satu predikat.",
+  "rujukan": "Buku teks Tahun 4, Unit 15",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Subjek dan predikat",
+    "isi": "Ayat tunggal ada satu subjek dan satu predikat. Subjek (subject) ialah siapa atau apa. Predikat (predicate) menerangkan subjek.",
+    "contoh": [
+     "Ali / membasuh kasut.",
+     "Rumah itu / besar.",
+     "Ibu saya / guru."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Menyusun perkataan",
+    "isi": "Cari subjek dahulu, kemudian kata kerja, kemudian objek atau tempat.",
+    "contoh": [
+     "basikal / menunggang / Hana → Hana menunggang basikal."
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Empat pola ayat",
+    "isi": "Predikat boleh bermula dengan empat jenis frasa.",
+    "contoh": [
+     "frasa nama: Ayah saya nelayan.",
+     "frasa kerja: Ayah menangkap ikan.",
+     "frasa adjektif: Ayah rajin.",
+     "frasa sendi: Ayah ke laut."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u15-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat tunggal?",
+    "pilihan": [
+     "Adik membaca kerana esok ada ujian.",
+     "Adik membaca sambil kakak melukis.",
+     "Adik membaca buku.",
+     "Adik membaca buku dan kakak melukis."
+    ],
+    "jawapan": [
+     "Adik membaca buku."
+    ],
+    "petunjuk": "Cari ayat yang ada satu subjek dan satu predikat sahaja.",
+    "terang": "Ayat itu ada satu subjek \"Adik\" dan satu predikat \"membaca buku\"."
+   },
+   {
+    "id": "u15-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah subjek dalam ayat ini? \"Jurutera itu memeriksa jambatan.\"",
+    "pilihan": [
+     "memeriksa",
+     "memeriksa jambatan",
+     "jambatan",
+     "Jurutera itu"
+    ],
+    "jawapan": [
+     "Jurutera itu"
+    ],
+    "petunjuk": "Siapakah yang memeriksa?",
+    "terang": "\"Jurutera itu\" ialah subjek."
+   },
+   {
+    "id": "u15-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah predikat dalam ayat ini? \"Bunga itu sangat harum.\"",
+    "pilihan": [
+     "itu sangat",
+     "sangat harum",
+     "Bunga itu",
+     "Bunga"
+    ],
+    "jawapan": [
+     "sangat harum"
+    ],
+    "petunjuk": "Apakah yang diterangkan tentang bunga itu?",
+    "terang": "\"Sangat harum\" menerangkan subjek."
+   },
+   {
+    "id": "u15-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Susun menjadi ayat: lif / menaiki / nenek",
+    "pilihan": [
+     "Menaiki nenek lif.",
+     "Lif menaiki nenek.",
+     "Nenek lif menaiki.",
+     "Nenek menaiki lif."
+    ],
+    "jawapan": [
+     "Nenek menaiki lif."
+    ],
+    "petunjuk": "Siapakah yang melakukan perbuatan?",
+    "terang": "Subjek \"nenek\", kata kerja \"menaiki\" dan objek \"lif\"."
+   },
+   {
+    "id": "u15-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan dengan subjek yang sesuai daripada perkataan ini (kereta, doktor, meja): ____ itu merawat pesakit.",
+    "jawapan": [
+     "doktor"
+    ],
+    "petunjuk": "Siapakah yang boleh merawat orang sakit?",
+    "terang": "Doktor merawat pesakit."
+   },
+   {
+    "id": "u15-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang lengkap?",
+    "pilihan": [
+     "Di taman permainan.",
+     "Kami di taman yang.",
+     "Kami bermain di taman.",
+     "Bermain di taman."
+    ],
+    "jawapan": [
+     "Kami bermain di taman."
+    ],
+    "petunjuk": "Cari ayat yang ada subjek dan predikat.",
+    "terang": "\"Kami\" ialah subjek dan \"bermain di taman\" ialah predikat."
+   },
+   {
+    "id": "u15-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Susun menjadi ayat: kakak / ke perpustakaan / pergi",
+    "pilihan": [
+     "Kakak ke pergi perpustakaan.",
+     "Pergi kakak perpustakaan ke.",
+     "Ke perpustakaan kakak pergi ke.",
+     "Kakak pergi ke perpustakaan."
+    ],
+    "jawapan": [
+     "Kakak pergi ke perpustakaan."
+    ],
+    "petunjuk": "Mulakan dengan subjek, kemudian kata kerja.",
+    "terang": "Susunannya ialah subjek, kata kerja dan tempat."
+   },
+   {
+    "id": "u15-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Siapakah yang membantu Pak Cik Azlan?",
+    "petikan": true,
+    "pilihan": [
+     "beberapa orang remaja",
+     "isterinya",
+     "petugas stesen",
+     "pemandu tren"
+    ],
+    "jawapan": [
+     "beberapa orang remaja"
+    ],
+    "petunjuk": "Siapakah yang mengangkat kerusi rodanya?",
+    "terang": "Beberapa orang remaja mengangkat kerusi rodanya."
+   },
+   {
+    "id": "u15-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah masalah di stesen itu?",
+    "petikan": true,
+    "pilihan": [
+     "Tren lewat",
+     "Tangga licin",
+     "Lampu padam",
+     "Lif rosak"
+    ],
+    "jawapan": [
+     "Lif rosak"
+    ],
+    "petunjuk": "Baca ayat yang bermula dengan \"Pada suatu hari\".",
+    "terang": "Lif di stesen itu rosak."
+   },
+   {
+    "id": "u15-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah laporan remaja itu penting?",
+    "petikan": true,
+    "pilihan": [
+     "Mereka mendapat hadiah",
+     "Pak Cik Azlan berhenti kerja",
+     "Stesen itu ditutup",
+     "Lif dibaiki dan orang lain tidak lagi susah"
+    ],
+    "jawapan": [
+     "Lif dibaiki dan orang lain tidak lagi susah"
+    ],
+    "petunjuk": "Apakah yang berlaku keesokan harinya?",
+    "terang": "Laporan itu menyebabkan lif dibaiki, jadi semua pengguna mendapat manfaat."
+   },
+   {
+    "id": "u15-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah predikatnya frasa adjektif?",
+    "pilihan": [
+     "Rumah itu di tepi sawah.",
+     "Rumah itu luas.",
+     "Mereka membina rumah.",
+     "Itu rumah saya."
+    ],
+    "jawapan": [
+     "Rumah itu luas."
+    ],
+    "petunjuk": "Predikatnya bermula dengan kata yang menerangkan sifat.",
+    "terang": "\"Luas\" ialah kata adjektif."
+   },
+   {
+    "id": "u15-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah predikatnya frasa sendi nama?",
+    "pilihan": [
+     "Hadiah itu mahal.",
+     "Dia membalut hadiah.",
+     "Hadiah itu jam tangan.",
+     "Hadiah itu untuk kamu."
+    ],
+    "jawapan": [
+     "Hadiah itu untuk kamu."
+    ],
+    "petunjuk": "Cari predikat yang bermula dengan kata sendi nama.",
+    "terang": "\"Untuk\" ialah kata sendi nama."
+   },
+   {
+    "id": "u15-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah pola ayat \"Ibu saya jurujual.\"?",
+    "pilihan": [
+     "frasa nama + frasa adjektif",
+     "frasa nama + frasa nama",
+     "frasa nama + frasa sendi nama",
+     "frasa nama + frasa kerja"
+    ],
+    "jawapan": [
+     "frasa nama + frasa nama"
+    ],
+    "petunjuk": "\"Jurujual\" ialah nama pekerjaan.",
+    "terang": "Subjek dan predikatnya ialah frasa nama."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Lif di stesen",
+   "isi": "Pak Cik Azlan menggunakan kerusi roda. Setiap pagi, dia menaiki tren ke pejabat. Pada suatu hari, lif di stesen rosak. Beberapa orang remaja mengangkat kerusi rodanya menaiki tangga. Mereka kemudian melaporkan kerosakan itu kepada petugas. Keesokan harinya, lif itu berfungsi semula."
+  },
+  "karangan": "Bina lima ayat tunggal tentang kemudahan di kawasan rumah kamu."
+ }
+]

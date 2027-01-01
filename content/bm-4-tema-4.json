@@ -1,0 +1,775 @@
+[
+ {
+  "id": "nafi-dan-bilangan",
+  "unit": 10,
+  "tema": "Kebudayaan, Kesenian dan Estetika",
+  "tajuk": "Kata nafi dan kata bilangan",
+  "ringkas": "Pilih bukan atau tidak, dan kenal jenis bilangan.",
+  "rujukan": "Buku teks Tahun 4, Unit 10",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Bukan atau tidak?",
+    "isi": "Guna \"bukan\" di depan kata nama atau kata sendi nama. Guna \"tidak\" di depan kata kerja atau kata adjektif.",
+    "contoh": [
+     "Itu bukan gasing saya.",
+     "Surat ini bukan dari Ipoh.",
+     "Dia tidak menari.",
+     "Baju itu tidak mahal."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata bilangan",
+    "isi": "Kata bilangan menerangkan jumlah.",
+    "contoh": [
+     "tentu: dua, lima ratus",
+     "tak tentu: beberapa, semua, para",
+     "himpunan: ketiga-tiga, berguni-guni",
+     "pisahan: setiap, masing-masing",
+     "pecahan: separuh, suku"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Bukan ... tetapi",
+    "isi": "\"Bukan\" juga boleh digunakan untuk membetulkan dua perkara yang dibandingkan.",
+    "contoh": [
+     "Dia bukan malas, tetapi sakit."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u10-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Haiwan itu ____ kucing. Haiwan itu arnab.",
+    "pilihan": [
+     "tidak",
+     "bukan",
+     "jangan",
+     "belum"
+    ],
+    "jawapan": [
+     "bukan"
+    ],
+    "petunjuk": "\"Kucing\" ialah kata nama.",
+    "terang": "Guna \"bukan\" di depan kata nama."
+   },
+   {
+    "id": "u10-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Adik ____ menangis semasa disuntik.",
+    "pilihan": [
+     "tidak",
+     "daripada",
+     "bukan",
+     "para"
+    ],
+    "jawapan": [
+     "tidak"
+    ],
+    "petunjuk": "\"Menangis\" ialah kata kerja.",
+    "terang": "Guna \"tidak\" di depan kata kerja."
+   },
+   {
+    "id": "u10-3",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Isi dengan kata nafi: Kain batik ini ____ mahal. Harganya sepuluh ringgit sahaja.",
+    "jawapan": [
+     "tidak"
+    ],
+    "petunjuk": "\"Mahal\" ialah kata adjektif.",
+    "terang": "Guna \"tidak\" di depan kata adjektif."
+   },
+   {
+    "id": "u10-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Beg itu tidak beg saya.",
+     "Beg itu bukan milik saya.",
+     "Beg itu bukan cantik.",
+     "Beg itu tidak milik saya."
+    ],
+    "jawapan": [
+     "Beg itu bukan milik saya."
+    ],
+    "petunjuk": "\"Milik saya\" ialah frasa nama.",
+    "terang": "Guna \"bukan\" di depan frasa nama \"milik saya\"."
+   },
+   {
+    "id": "u10-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata bilangan tentu?",
+    "pilihan": [
+     "beberapa",
+     "segala",
+     "dua belas",
+     "semua"
+    ],
+    "jawapan": [
+     "dua belas"
+    ],
+    "petunjuk": "Cari jumlah yang tepat.",
+    "terang": "\"Dua belas\" memberitahu jumlah yang tepat."
+   },
+   {
+    "id": "u10-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "____ murid membawa bekal masing-masing.",
+    "pilihan": [
+     "Ketiga",
+     "Suku",
+     "Separuh daripada satu",
+     "Setiap"
+    ],
+    "jawapan": [
+     "Setiap"
+    ],
+    "petunjuk": "Kita bercakap tentang murid seorang demi seorang.",
+    "terang": "\"Setiap\" ialah kata bilangan pisahan."
+   },
+   {
+    "id": "u10-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ibu memotong kek itu kepada dua bahagian yang sama. Saya makan ____ daripada kek itu.",
+    "pilihan": [
+     "berpuluh-puluh",
+     "semua",
+     "separuh",
+     "para"
+    ],
+    "jawapan": [
+     "separuh"
+    ],
+    "petunjuk": "Dalam English, \"half\".",
+    "terang": "\"Separuh\" ialah kata bilangan pecahan."
+   },
+   {
+    "id": "u10-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Gasing itu dibuat daripada apa?",
+    "petikan": true,
+    "pilihan": [
+     "plastik",
+     "buluh",
+     "besi",
+     "kayu keras"
+    ],
+    "jawapan": [
+     "kayu keras"
+    ],
+    "petunjuk": "Cari kata-kata Datuk Hamid.",
+    "terang": "Datuk Hamid berkata dia membuatnya daripada kayu keras."
+   },
+   {
+    "id": "u10-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Berapa lamakah gasing Kumar berpusing selepas dia berlatih?",
+    "petikan": true,
+    "pilihan": [
+     "tiga minggu",
+     "lima minit",
+     "tiga minit",
+     "satu jam"
+    ],
+    "jawapan": [
+     "lima minit"
+    ],
+    "petunjuk": "Jangan keliru antara tempoh berlatih dengan tempoh berpusing.",
+    "terang": "Gasingnya berpusing selama lima minit."
+   },
+   {
+    "id": "u10-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah nilai yang ditunjukkan oleh Kumar?",
+    "petikan": true,
+    "pilihan": [
+     "kemalasan",
+     "ketekunan",
+     "kecuaian",
+     "kesombongan"
+    ],
+    "jawapan": [
+     "ketekunan"
+    ],
+    "petunjuk": "Apakah yang dia buat selepas gagal pada mulanya?",
+    "terang": "Kumar terus berlatih sehingga berjaya, iaitu tekun."
+   },
+   {
+    "id": "u10-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Dia ____ malas, tetapi letih.",
+    "pilihan": [
+     "bukan",
+     "belum pernah",
+     "tidak ada",
+     "jangan"
+    ],
+    "jawapan": [
+     "bukan"
+    ],
+    "petunjuk": "Ayat ini membetulkan sesuatu: satu ditolak, satu diterima.",
+    "terang": "\"Bukan ... tetapi\" digunakan untuk membetulkan dua perkara yang dibandingkan."
+   },
+   {
+    "id": "u10-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Pilih frasa yang betul.",
+    "pilihan": [
+     "para buah penari",
+     "para seorang penari",
+     "para penari",
+     "para penari-penari"
+    ],
+    "jawapan": [
+     "para penari"
+    ],
+    "petunjuk": "\"Para\" sudah membawa maksud ramai.",
+    "terang": "Jangan gandakan kata nama selepas \"para\"."
+   },
+   {
+    "id": "u10-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata bilangan himpunan?",
+    "pilihan": [
+     "suku beras",
+     "sepuluh beras",
+     "setiap beras",
+     "berguni-guni beras"
+    ],
+    "jawapan": [
+     "berguni-guni beras"
+    ],
+    "petunjuk": "Cari perkataan yang menunjukkan jumlah yang dikumpulkan dengan banyak.",
+    "terang": "\"Berguni-guni\" ialah kata bilangan himpunan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Gasing Datuk Hamid",
+   "isi": "Setiap petang Jumaat, beberapa orang budak berkumpul di rumah Datuk Hamid. Mereka belajar memusingkan gasing. \"Gasing ini bukan mainan biasa,\" kata datuk. \"Saya membuatnya daripada kayu keras.\" Pada mulanya, gasing Kumar tidak berpusing lama. Selepas berlatih tiga minggu, gasingnya berpusing selama lima minit."
+  },
+  "karangan": "Terangkan satu permainan tradisional dalam tiga ayat. Guna \"bukan\" atau \"tidak\" sekurang-kurangnya sekali."
+ },
+ {
+  "id": "awalan-dan-akhiran",
+  "unit": 11,
+  "tema": "Kebudayaan, Kesenian dan Estetika",
+  "tajuk": "Imbuhan awalan dan akhiran",
+  "ringkas": "Bina perkataan baharu dengan meN-, ber-, di- dan -an.",
+  "rujukan": "Buku teks Tahun 4, Unit 11",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Awalan meN-",
+    "isi": "Awalan (prefix) berada di depan kata dasar (root word). MeN- bertukar bentuk mengikut huruf pertama.",
+    "contoh": [
+     "masak → memasak",
+     "baca → membaca",
+     "dengar → mendengar",
+     "ambil → mengambil",
+     "cat → mengecat"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Huruf yang gugur",
+    "isi": "Bagi kebanyakan kata dasar, huruf pertama k, p, s dan t gugur.",
+    "contoh": [
+     "kira → mengira",
+     "pilih → memilih",
+     "siram → menyiram",
+     "tolong → menolong"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Akhiran",
+    "isi": "Akhiran (suffix) berada di belakang kata dasar. Akhiran -an biasanya membentuk kata nama.",
+    "contoh": [
+     "ukir → ukiran",
+     "lukis → lukisan",
+     "hantar → hantarkan",
+     "hindar → hindari"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Awalan peN- untuk orang",
+    "isi": "Awalan peN- boleh menunjukkan orang yang melakukan sesuatu.",
+    "contoh": [
+     "ukir → pengukir",
+     "tulis → penulis",
+     "nyanyi → penyanyi"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u11-1",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Kakak sedang ____ lantai. (sapu)",
+    "jawapan": [
+     "menyapu"
+    ],
+    "petunjuk": "Huruf s gugur. Lihat contoh \"siram\".",
+    "terang": "sapu → menyapu. Huruf s gugur dan awalan menjadi meny-."
+   },
+   {
+    "id": "u11-2",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Hakim ____ surat kepada datuk. (tulis)",
+    "jawapan": [
+     "menulis"
+    ],
+    "petunjuk": "Huruf t gugur. Lihat contoh \"tolong\".",
+    "terang": "tulis → menulis. Huruf t gugur dan awalan menjadi men-."
+   },
+   {
+    "id": "u11-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mei Ling ____ buku cerita di perpustakaan. (baca)",
+    "pilihan": [
+     "membaca",
+     "mebaca",
+     "mengbaca",
+     "menbaca"
+    ],
+    "jawapan": [
+     "membaca"
+    ],
+    "petunjuk": "Sebut perlahan-lahan. Bibir bertemu pada huruf b dan m.",
+    "terang": "baca → membaca. Huruf b menerima awalan mem-."
+   },
+   {
+    "id": "u11-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayah ____ pagar rumah. (cat)",
+    "pilihan": [
+     "mecat",
+     "mengcat",
+     "mencat",
+     "mengecat"
+    ],
+    "jawapan": [
+     "mengecat"
+    ],
+    "petunjuk": "\"Cat\" ada satu suku kata sahaja.",
+    "terang": "\"Cat\" ada satu suku kata, jadi guna menge-: mengecat."
+   },
+   {
+    "id": "u11-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "____ pada pintu kayu itu sangat halus.",
+    "pilihan": [
+     "Diukir",
+     "Mengukir",
+     "Ukiran",
+     "Berukir"
+    ],
+    "jawapan": [
+     "Ukiran"
+    ],
+    "petunjuk": "Tempat kosong itu perlukan kata nama.",
+    "terang": "ukir + -an = ukiran, iaitu kata nama."
+   },
+   {
+    "id": "u11-6",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tambah akhiran: Semua orang memuji ____ adik. (lukis)",
+    "jawapan": [
+     "lukisan"
+    ],
+    "petunjuk": "Tambah -an di belakang kata dasar.",
+    "terang": "lukis + -an = lukisan."
+   },
+   {
+    "id": "u11-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ada imbuhan akhiran?",
+    "pilihan": [
+     "dianyam",
+     "menganyam",
+     "penganyam",
+     "anyaman"
+    ],
+    "jawapan": [
+     "anyaman"
+    ],
+    "petunjuk": "Lihat bahagian belakang setiap perkataan.",
+    "terang": "anyam + -an = anyaman."
+   },
+   {
+    "id": "u11-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah guna lilin dalam membuat batik?",
+    "petikan": true,
+    "pilihan": [
+     "menghalang warna daripada bercampur",
+     "mewangikan kain",
+     "menjadikan kain lebih besar",
+     "mengeringkan kain"
+    ],
+    "jawapan": [
+     "menghalang warna daripada bercampur"
+    ],
+    "petunjuk": "Cari ayat yang bermula dengan \"Lilin\".",
+    "terang": "Petikan menyatakan lilin menghalang warna daripada bercampur."
+   },
+   {
+    "id": "u11-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah yang dilakukan selepas kain diwarna?",
+    "petikan": true,
+    "pilihan": [
+     "Kain itu dijemur",
+     "Kain itu digunting",
+     "Kain itu dibakar",
+     "Kain itu dijual"
+    ],
+    "jawapan": [
+     "Kain itu dijemur"
+    ],
+    "petunjuk": "Cari \"Selepas mewarna\" dalam petikan.",
+    "terang": "Selepas mewarna, kain itu dijemur sehingga kering."
+   },
+   {
+    "id": "u11-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah ibu menggantung lukisan yang senget itu?",
+    "petikan": true,
+    "pilihan": [
+     "Dia tidak nampak lukisan itu",
+     "Cikgu menyuruhnya",
+     "Dia menghargai usaha anaknya",
+     "Dindingnya juga senget"
+    ],
+    "jawapan": [
+     "Dia menghargai usaha anaknya"
+    ],
+    "petunjuk": "Fikirkan perasaan ibu terhadap hasil kerja anaknya.",
+    "terang": "Ibu menghargai usaha anaknya walaupun hasilnya tidak sempurna."
+   },
+   {
+    "id": "u11-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mereka ____ sampah di tepi pantai. (kutip)",
+    "pilihan": [
+     "mengutip",
+     "memutip",
+     "menkutip",
+     "mengkutip"
+    ],
+    "jawapan": [
+     "mengutip"
+    ],
+    "petunjuk": "Huruf k gugur. Lihat contoh \"kira\".",
+    "terang": "kutip → mengutip. Huruf k gugur."
+   },
+   {
+    "id": "u11-12",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Orang yang mengukir kayu ialah seorang ____. (ukir)",
+    "jawapan": [
+     "pengukir"
+    ],
+    "petunjuk": "Guna awalan peng- untuk orang.",
+    "terang": "peng- + ukir = pengukir."
+   },
+   {
+    "id": "u11-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Doktor memberikan ____ kepada pesakit itu. (rawat)",
+    "pilihan": [
+     "perawat",
+     "dirawat",
+     "merawat",
+     "rawatan"
+    ],
+    "jawapan": [
+     "rawatan"
+    ],
+    "petunjuk": "Tempat kosong itu perlukan kata nama untuk benda, bukan orang.",
+    "terang": "rawat + -an = rawatan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Kelas batik",
+   "isi": "Cikgu Suria mengajar kami mencanting batik. Mula-mula, kami melukis bunga pada kain putih. Kemudian, kami mengikut garisan itu dengan lilin cair. Lilin menghalang warna daripada bercampur. Selepas mewarna, kain itu dijemur sehingga kering. Lukisan saya senget sedikit, tetapi ibu menggantungnya di ruang tamu."
+  },
+  "karangan": "Terangkan cara kamu membuat satu hasil seni dalam tiga ayat. Guna dua perkataan berimbuhan."
+ },
+ {
+  "id": "imbuhan-apitan",
+  "unit": 12,
+  "tema": "Kebudayaan, Kesenian dan Estetika",
+  "tajuk": "Imbuhan apitan dan maksud sajak",
+  "ringkas": "Apit kata dasar di depan dan belakang.",
+  "rujukan": "Buku teks Tahun 4, Unit 12",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Imbuhan apitan",
+    "isi": "Imbuhan apitan mengapit kata dasar di depan dan di belakang.",
+    "contoh": [
+     "ke-...-an: cantik → kecantikan",
+     "per-...-an: kahwin → perkahwinan",
+     "di-...-kan: hidang → dihidangkan",
+     "meN-...-kan: kekal → mengekalkan"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Memahami sajak",
+    "isi": "Baca satu rangkap dan cari gambaran utamanya. Kemudian, terangkan dengan ayat biasa.",
+    "contoh": [
+     "\"Bendera menari ditiup angin\" → bendera berkibar"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Peng-...-an",
+    "isi": "Apitan peN-...-an membentuk kata nama tentang proses atau hasil.",
+    "contoh": [
+     "basuh → pembasuhan",
+     "umum → pengumuman",
+     "guna → penggunaan"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u12-1",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Majlis ____ itu meriah. (kahwin, per-...-an)",
+    "jawapan": [
+     "perkahwinan"
+    ],
+    "petunjuk": "Letak per- di depan dan -an di belakang.",
+    "terang": "per- + kahwin + -an = perkahwinan."
+   },
+   {
+    "id": "u12-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ada imbuhan apitan?",
+    "pilihan": [
+     "indah",
+     "terindah",
+     "seindah",
+     "keindahan"
+    ],
+    "jawapan": [
+     "keindahan"
+    ],
+    "petunjuk": "Cari imbuhan di depan dan juga di belakang.",
+    "terang": "ke- + indah + -an = keindahan."
+   },
+   {
+    "id": "u12-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kuih-muih ____ kepada tetamu.",
+    "pilihan": [
+     "penghidang",
+     "hidangan",
+     "dihidangkan",
+     "menghidang"
+    ],
+    "jawapan": [
+     "dihidangkan"
+    ],
+    "petunjuk": "Kuih itu menerima perbuatan.",
+    "terang": "di- + hidang + -kan = dihidangkan."
+   },
+   {
+    "id": "u12-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kita perlu ____ adat yang baik.",
+    "pilihan": [
+     "kekal",
+     "kekalan",
+     "mengekalkan",
+     "dikekal"
+    ],
+    "jawapan": [
+     "mengekalkan"
+    ],
+    "petunjuk": "Cari kata kerja aktif dengan apitan meN-...-kan.",
+    "terang": "meN- + kekal + -kan = mengekalkan. Huruf k yang pertama gugur."
+   },
+   {
+    "id": "u12-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Apakah kata dasar bagi \"kebersihan\"?",
+    "jawapan": [
+     "bersih"
+    ],
+    "petunjuk": "Buang ke- di depan dan -an di belakang.",
+    "terang": "ke- + bersih + -an = kebersihan."
+   },
+   {
+    "id": "u12-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Semua orang mengutamakan ____ semasa majlis itu. (selamat)",
+    "pilihan": [
+     "diselamatkan",
+     "keselamatan",
+     "selamatan",
+     "menyelamat"
+    ],
+    "jawapan": [
+     "keselamatan"
+    ],
+    "petunjuk": "Tempat kosong itu perlukan kata nama. Guna ke-...-an.",
+    "terang": "ke- + selamat + -an = keselamatan."
+   },
+   {
+    "id": "u12-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Imbuhan apitan apakah dalam \"pertandingan\"?",
+    "pilihan": [
+     "di-...-kan",
+     "per-...-an",
+     "ke-...-an",
+     "meN-...-kan"
+    ],
+    "jawapan": [
+     "per-...-an"
+    ],
+    "petunjuk": "Kata dasarnya \"tanding\".",
+    "terang": "per- + tanding + -an = pertandingan."
+   },
+   {
+    "id": "u12-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah maksud \"Pintu rumah kami terbuka luas\"?",
+    "petikan": true,
+    "pilihan": [
+     "Rumah itu hendak dijual",
+     "Rumah itu tidak berpintu",
+     "Pintu rumah itu rosak",
+     "Semua tetamu dialu-alukan"
+    ],
+    "jawapan": [
+     "Semua tetamu dialu-alukan"
+    ],
+    "petunjuk": "Apakah yang dilakukan apabila kita mahu menyambut orang?",
+    "terang": "Baris itu bermaksud tuan rumah mengalu-alukan tetamu."
+   },
+   {
+    "id": "u12-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Siapakah penulis sajak itu?",
+    "petikan": true,
+    "pilihan": [
+     "Nadia",
+     "rakan Nadia",
+     "guru Nadia",
+     "ibu Nadia"
+    ],
+    "jawapan": [
+     "Nadia"
+    ],
+    "petunjuk": "Baca ayat selepas sajak.",
+    "terang": "Petikan menyatakan sajak itu ditulis oleh Nadia."
+   },
+   {
+    "id": "u12-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah maksud \"berbeza bahasa, tetap sehaluan\"?",
+    "petikan": true,
+    "pilihan": [
+     "Tetamu tersesat jalan",
+     "Mereka tidak mahu berkawan",
+     "Kita hidup bersatu walaupun berlainan bangsa",
+     "Semua orang bercakap bahasa yang sama"
+    ],
+    "jawapan": [
+     "Kita hidup bersatu walaupun berlainan bangsa"
+    ],
+    "petunjuk": "\"Sehaluan\" bermaksud menuju ke arah yang sama.",
+    "terang": "Baris itu menggambarkan perpaduan antara kaum."
+   },
+   {
+    "id": "u12-11",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Pihak sekolah akan ____ hari sukan. (ada)",
+    "jawapan": [
+     "mengadakan"
+    ],
+    "petunjuk": "Guna apitan meN-...-kan.",
+    "terang": "meng- + ada + -kan = mengadakan."
+   },
+   {
+    "id": "u12-12",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Guru besar membuat satu ____ di tapak perhimpunan. (umum)",
+    "jawapan": [
+     "pengumuman"
+    ],
+    "petunjuk": "Guna apitan peng-...-an.",
+    "terang": "peng- + umum + -an = pengumuman."
+   },
+   {
+    "id": "u12-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Pilih perkataan yang betul: Mereka menjaga ____ kawasan sungai itu.",
+    "pilihan": [
+     "diindahan",
+     "keindahkan",
+     "perindahan",
+     "keindahan"
+    ],
+    "jawapan": [
+     "keindahan"
+    ],
+    "petunjuk": "Yang mana kata nama dengan apitan ke-...-an?",
+    "terang": "ke- + indah + -an = keindahan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Rumah terbuka",
+   "isi": "Sajak pendek: \"Pintu rumah kami terbuka luas, / lemang dan kuih tersusun kemas. / Rakan datang membawa senyuman, / berbeza bahasa, tetap sehaluan.\" Sajak ini ditulis oleh Nadia untuk majalah sekolah. Dia mendapat ilham selepas perayaan di rumahnya."
+  },
+  "karangan": "Tulis sajak empat baris atau tiga ayat tentang satu perayaan di rumah kamu."
+ }
+]

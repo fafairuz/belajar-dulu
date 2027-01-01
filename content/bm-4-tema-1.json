@@ -1,0 +1,796 @@
+[
+ {
+  "id": "kata-nama-am",
+  "unit": 1,
+  "tema": "Kemasyarakatan",
+  "tajuk": "Kata nama am dan simpulan bahasa",
+  "ringkas": "Kenal nama umum dan kiasan tentang jiran.",
+  "rujukan": "Buku teks Tahun 4, Unit 1",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata nama am",
+    "isi": "Kata nama am (common noun) ialah nama umum bagi orang, haiwan, benda atau tempat. Tulis dengan huruf kecil.",
+    "contoh": [
+     "guru",
+     "sungai",
+     "kereta",
+     "kucing"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Simpulan bahasa",
+    "isi": "Simpulan bahasa (idiom) ialah gabungan kata yang membawa maksud lain. Bayangkan gambarnya, kemudian fikirkan maksudnya.",
+    "contoh": [
+     "ringan tulang: rajin bekerja",
+     "buah tangan: hadiah orang yang datang",
+     "ambil berat: peduli",
+     "berganding bahu: bekerjasama",
+     "besar hati: gembira dan bangga"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Konkrit dan abstrak",
+    "isi": "Kata nama konkrit boleh dilihat atau dipegang. Kata nama abstrak hanya boleh difikir atau dirasa.",
+    "contoh": [
+     "konkrit: meja",
+     "konkrit: payung",
+     "abstrak: idea",
+     "abstrak: keberanian"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Perumpamaan dan pepatah",
+    "isi": "Perumpamaan membandingkan sesuatu dan biasanya bermula dengan \"bagai\" atau \"seperti\". Pepatah memberi nasihat.",
+    "contoh": [
+     "bagai aur dengan tebing: saling membantu",
+     "seperti anjing dengan kucing: selalu bergaduh"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u1-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata nama am dalam ayat ini? \"Puan Devi membeli tembikai di Pasar Payang.\"",
+    "pilihan": [
+     "tembikai",
+     "Puan Devi",
+     "Pasar Payang",
+     "membeli"
+    ],
+    "jawapan": [
+     "tembikai"
+    ],
+    "petunjuk": "Cari nama benda yang ditulis dengan huruf kecil.",
+    "terang": "\"Tembikai\" ialah nama umum sejenis buah."
+   },
+   {
+    "id": "u1-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kumpulan manakah yang semuanya kata nama am?",
+    "pilihan": [
+     "jiran, Encik Lim, pagar",
+     "Ipoh, jiran, kucing",
+     "jiran, pagar, kucing",
+     "lari, pagar, kucing"
+    ],
+    "jawapan": [
+     "jiran, pagar, kucing"
+    ],
+    "petunjuk": "Singkirkan nama khusus dan perbuatan.",
+    "terang": "\"Jiran\", \"pagar\" dan \"kucing\" ialah nama umum bagi orang, benda dan haiwan."
+   },
+   {
+    "id": "u1-3",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis kata nama am bagi tempat dalam ayat ini: \"Kakak membaca di perpustakaan.\"",
+    "jawapan": [
+     "perpustakaan"
+    ],
+    "petunjuk": "Kakak membaca di mana?",
+    "terang": "\"Perpustakaan\" ialah nama umum bagi sebuah tempat."
+   },
+   {
+    "id": "u1-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah maksud \"ringan tulang\"?",
+    "pilihan": [
+     "badan kurus",
+     "suka berlari",
+     "rajin bekerja",
+     "mudah sakit"
+    ],
+    "jawapan": [
+     "rajin bekerja"
+    ],
+    "petunjuk": "Tulangnya \"ringan\", jadi dia mudah bergerak untuk membantu.",
+    "terang": "Orang yang ringan tulang rajin bekerja dan membantu."
+   },
+   {
+    "id": "u1-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Nenek membawa ____ untuk cucu-cucunya dari Langkawi.",
+    "pilihan": [
+     "anak emas",
+     "kaki bangku",
+     "buah tangan",
+     "mandi peluh"
+    ],
+    "jawapan": [
+     "buah tangan"
+    ],
+    "petunjuk": "Apakah yang biasa dibawa balik selepas berjalan jauh?",
+    "terang": "\"Buah tangan\" bermaksud hadiah yang dibawa oleh orang yang datang."
+   },
+   {
+    "id": "u1-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Jiran kami selalu bertanya khabar dan membantu apabila kami sakit. Apakah simpulan bahasa yang sesuai?",
+    "pilihan": [
+     "kaki bangku",
+     "anak emas",
+     "ambil berat",
+     "buah tangan"
+    ],
+    "jawapan": [
+     "ambil berat"
+    ],
+    "petunjuk": "Jiran itu peduli akan keluarga kami.",
+    "terang": "\"Ambil berat\" bermaksud peduli."
+   },
+   {
+    "id": "u1-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan simpulan bahasa: Penduduk kampung berganding ____ membersihkan surau.",
+    "jawapan": [
+     "bahu"
+    ],
+    "petunjuk": "Anggota badan ini terletak di antara leher dengan lengan.",
+    "terang": "\"Berganding bahu\" bermaksud bekerjasama."
+   },
+   {
+    "id": "u1-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Siapakah yang membawa gergaji?",
+    "petikan": true,
+    "pilihan": [
+     "Pak Samad",
+     "Puan Devi",
+     "Encik Lim",
+     "anak Pak Samad"
+    ],
+    "jawapan": [
+     "Encik Lim"
+    ],
+    "petunjuk": "Cari perkataan \"gergaji\" dalam petikan.",
+    "terang": "Petikan menyatakan Encik Lim membawa gergaji."
+   },
+   {
+    "id": "u1-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah halaman rumah Pak Samad perlu dibersihkan?",
+    "petikan": true,
+    "pilihan": [
+     "Dia mahu mengadakan kenduri",
+     "Pokok mangganya tumbang",
+     "Jirannya membuang sampah",
+     "Dia mahu menanam bunga"
+    ],
+    "jawapan": [
+     "Pokok mangganya tumbang"
+    ],
+    "petunjuk": "Baca ayat pertama petikan.",
+    "terang": "Ribut menumbangkan pokok mangga, jadi dahan dan daun berselerak."
+   },
+   {
+    "id": "u1-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Simpulan bahasa manakah paling sesuai untuk jiran-jiran Pak Samad?",
+    "petikan": true,
+    "pilihan": [
+     "berat mulut",
+     "ringan tulang",
+     "kaki bangku",
+     "tangkai jering"
+    ],
+    "jawapan": [
+     "ringan tulang"
+    ],
+    "petunjuk": "Mereka datang membantu tanpa disuruh.",
+    "terang": "Jiran-jiran itu ringan tulang kerana rajin membantu."
+   },
+   {
+    "id": "u1-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata nama abstrak?",
+    "pilihan": [
+     "ikan",
+     "kejujuran",
+     "lampu",
+     "kasut"
+    ],
+    "jawapan": [
+     "kejujuran"
+    ],
+    "petunjuk": "Yang mana tidak boleh dipegang?",
+    "terang": "Kejujuran hanya boleh difikir atau dirasa."
+   },
+   {
+    "id": "u1-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah maksud \"bagai aur dengan tebing\"?",
+    "pilihan": [
+     "suka bermain air",
+     "selalu bergaduh",
+     "tinggal berjauhan",
+     "saling membantu"
+    ],
+    "jawapan": [
+     "saling membantu"
+    ],
+    "petunjuk": "Akar aur menahan tebing, dan tebing menjadi tempat aur tumbuh.",
+    "terang": "Aur dan tebing saling memerlukan, seperti orang yang saling membantu."
+   },
+   {
+    "id": "u1-13",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Lengkapkan peribahasa: Sedikit-sedikit, lama-lama menjadi ____.",
+    "jawapan": [
+     "bukit"
+    ],
+    "petunjuk": "Jika tanah ditimbun setiap hari, akhirnya ia menjadi apa?",
+    "terang": "Usaha atau simpanan yang sedikit akan menjadi banyak jika berterusan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Pokok tumbang",
+   "isi": "Ribut malam tadi menumbangkan pokok mangga di halaman rumah Pak Samad. Pagi ini, Encik Lim membawa gergaji. Puan Devi pula membawa air kopi dan kuih. Mereka memotong dahan dan menyapu daun bersama-sama. Menjelang tengah hari, halaman itu kembali bersih. Pak Samad menghadiahkan sebakul mangga kepada jiran-jirannya."
+  },
+  "karangan": "Ceritakan satu cara kamu boleh membantu jiran. Tulis tiga ayat dan guna satu simpulan bahasa."
+ },
+ {
+  "id": "kata-nama-khas",
+  "unit": 2,
+  "tema": "Kemasyarakatan",
+  "tajuk": "Kata nama khas",
+  "ringkas": "Tulis nama khusus dengan huruf besar.",
+  "rujukan": "Buku teks Tahun 4, Unit 2",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata nama khas",
+    "isi": "Kata nama khas (proper noun) ialah nama khusus. Huruf pertama setiap perkataannya mesti huruf besar.",
+    "contoh": [
+     "Cikgu Salmah",
+     "Sungai Pahang",
+     "hari Isnin",
+     "Kuala Lumpur"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Umum atau khusus?",
+    "isi": "Bandingkan nama umum dengan nama khusus. Nama hari, bulan, tempat, orang dan bangsa ialah nama khusus.",
+    "contoh": [
+     "bulan → Ogos",
+     "negeri → Melaka",
+     "sungai → Sungai Muar"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Gelaran dan nama institusi",
+    "isi": "Gelaran di depan nama dan nama penuh institusi juga bermula dengan huruf besar.",
+    "contoh": [
+     "Datuk Rahman",
+     "Hospital Kajang",
+     "Jabatan Bomba dan Penyelamat Malaysia"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u2-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata nama khas?",
+    "pilihan": [
+     "Melaka",
+     "bandar",
+     "negeri",
+     "sekolah"
+    ],
+    "jawapan": [
+     "Melaka"
+    ],
+    "petunjuk": "Kata nama khas bermula dengan huruf besar.",
+    "terang": "\"Melaka\" ialah nama khusus sebuah negeri."
+   },
+   {
+    "id": "u2-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang ditulis dengan betul?",
+    "pilihan": [
+     "Kami melawat Zoo negara pada hari Sabtu.",
+     "Kami melawat Zoo Negara pada hari Sabtu.",
+     "Kami melawat Zoo Negara pada hari sabtu.",
+     "Kami melawat zoo negara pada hari sabtu."
+    ],
+    "jawapan": [
+     "Kami melawat Zoo Negara pada hari Sabtu."
+    ],
+    "petunjuk": "Semak dua perkara: nama tempat dan nama hari.",
+    "terang": "\"Zoo Negara\" dan \"Sabtu\" ialah kata nama khas."
+   },
+   {
+    "id": "u2-3",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis satu kata nama khas dalam ayat ini: \"Kucing jiran saya bernama Tompok.\"",
+    "jawapan": [
+     "tompok"
+    ],
+    "petunjuk": "Apakah nama khusus kucing itu?",
+    "terang": "\"Tompok\" ialah nama khusus kucing itu."
+   },
+   {
+    "id": "u2-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pasangan manakah yang betul? (kata nama am → kata nama khas)",
+    "pilihan": [
+     "Malaysia → negara",
+     "sungai → Sungai Pahang",
+     "kereta → motosikal",
+     "guru → doktor"
+    ],
+    "jawapan": [
+     "sungai → Sungai Pahang"
+    ],
+    "petunjuk": "Perkataan pertama umum, perkataan kedua khusus.",
+    "terang": "\"Sungai\" ialah nama umum dan \"Sungai Pahang\" ialah nama khusus."
+   },
+   {
+    "id": "u2-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Perkataan manakah perlu bermula dengan huruf besar? \"Adik saya, danish, suka makan rambutan.\"",
+    "pilihan": [
+     "danish",
+     "makan",
+     "saya",
+     "rambutan"
+    ],
+    "jawapan": [
+     "danish"
+    ],
+    "petunjuk": "Cari nama orang.",
+    "terang": "Nama orang ialah kata nama khas, jadi tulis \"Danish\"."
+   },
+   {
+    "id": "u2-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kita menyambut Hari Kebangsaan pada bulan ____.",
+    "pilihan": [
+     "hari",
+     "Ogos",
+     "ogos",
+     "Negara"
+    ],
+    "jawapan": [
+     "Ogos"
+    ],
+    "petunjuk": "Pilih nama bulan yang ditulis dengan betul.",
+    "terang": "Nama bulan ialah kata nama khas, jadi \"Ogos\" bermula dengan huruf besar."
+   },
+   {
+    "id": "u2-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata nama khas bagi orang?",
+    "pilihan": [
+     "jururawat",
+     "nelayan",
+     "Puan Salmah",
+     "penduduk"
+    ],
+    "jawapan": [
+     "Puan Salmah"
+    ],
+    "petunjuk": "Cari nama seorang yang tertentu.",
+    "terang": "\"Puan Salmah\" ialah nama khusus seseorang."
+   },
+   {
+    "id": "u2-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ke manakah lori itu bertolak?",
+    "petikan": true,
+    "pilihan": [
+     "Melaka",
+     "Kajang",
+     "Kuantan",
+     "Kelab Kebajikan"
+    ],
+    "jawapan": [
+     "Kuantan"
+    ],
+    "petunjuk": "Baca ayat terakhir petikan.",
+    "terang": "Lori itu bertolak ke Kuantan pada waktu petang."
+   },
+   {
+    "id": "u2-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Siapakah yang membawa selimut dan tuala?",
+    "petikan": true,
+    "pilihan": [
+     "Aiman",
+     "Cikgu Farid",
+     "mangsa banjir",
+     "Mei Hua"
+    ],
+    "jawapan": [
+     "Mei Hua"
+    ],
+    "petunjuk": "Cari perkataan \"selimut\" dalam petikan.",
+    "terang": "Petikan menyatakan Mei Hua membawa selimut dan tuala."
+   },
+   {
+    "id": "u2-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah selimut sesuai diberikan kepada mangsa banjir?",
+    "petikan": true,
+    "pilihan": [
+     "Selimut boleh dimakan",
+     "Selimut mereka mungkin basah atau hanyut",
+     "Lori itu kosong",
+     "Mereka mahu menjual selimut itu"
+    ],
+    "jawapan": [
+     "Selimut mereka mungkin basah atau hanyut"
+    ],
+    "petunjuk": "Fikirkan apa yang berlaku kepada barang di dalam rumah semasa banjir.",
+    "terang": "Air banjir boleh merosakkan barang, jadi selimut kering sangat diperlukan."
+   },
+   {
+    "id": "u2-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Ayah bekerja di Hospital Kajang.",
+     "Ayah bekerja di Hospital kajang.",
+     "ayah bekerja di Hospital Kajang.",
+     "Ayah bekerja di hospital Kajang."
+    ],
+    "jawapan": [
+     "Ayah bekerja di Hospital Kajang."
+    ],
+    "petunjuk": "Nama penuh institusi dan awal ayat perlu huruf besar.",
+    "terang": "\"Hospital Kajang\" ialah nama penuh sebuah institusi."
+   },
+   {
+    "id": "u2-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata nama konkrit?",
+    "pilihan": [
+     "impian",
+     "beg",
+     "semangat",
+     "ilmu"
+    ],
+    "jawapan": [
+     "beg"
+    ],
+    "petunjuk": "Yang mana boleh kamu pegang?",
+    "terang": "Beg boleh dilihat dan dipegang."
+   },
+   {
+    "id": "u2-13",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Jadikan kata nama dengan imbuhan ke-...-an: Semua orang memuji ____ taman itu. (cantik)",
+    "jawapan": [
+     "kecantikan"
+    ],
+    "petunjuk": "Letak ke- di depan dan -an di belakang kata \"cantik\".",
+    "terang": "ke- + cantik + -an = kecantikan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Tabung banjir",
+   "isi": "Pada hari Ahad, murid-murid Kelab Kebajikan mengumpul barang untuk mangsa banjir di Kampung Seri Jaya. Aiman membawa sepuluh kotak susu. Mei Hua membawa selimut dan tuala. Cikgu Farid menyusun semua barang itu di dalam lori. Petang itu, lori tersebut bertolak ke Kuantan."
+  },
+  "karangan": "Tulis tiga ayat tentang tempat yang kamu pernah lawati. Guna sekurang-kurangnya dua kata nama khas."
+ },
+ {
+  "id": "kata-ganti-nama",
+  "unit": 3,
+  "tema": "Kemasyarakatan",
+  "tajuk": "Kata ganti nama",
+  "ringkas": "Guna saya, kami, kita, dia, ini dan itu dengan betul.",
+  "rujukan": "Buku teks Tahun 4, Unit 3",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Ganti nama orang",
+    "isi": "Kata ganti nama diri (personal pronoun) menggantikan nama orang.",
+    "contoh": [
+     "diri pertama: saya, kami, kita",
+     "diri kedua: awak, kamu",
+     "diri ketiga: dia, mereka"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kami atau kita?",
+    "isi": "\"Kami\" tidak termasuk orang yang diajak bercakap. \"Kita\" termasuk dia sekali. Dalam English, kedua-duanya \"we\".",
+    "contoh": [
+     "Cikgu, kami sudah siap.",
+     "Mari kita makan bersama-sama."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Ganti nama tunjuk",
+    "isi": "Guna \"ini\" dan \"sini\" untuk yang dekat. Guna \"itu\", \"situ\" dan \"sana\" untuk yang lebih jauh.",
+    "contoh": [
+     "buku ini",
+     "pokok itu",
+     "duduk di sini"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Untuk orang yang dihormati",
+    "isi": "Guna \"beliau\" untuk orang yang dihormati dan \"baginda\" untuk raja atau sultan.",
+    "contoh": [
+     "Perdana Menteri → beliau",
+     "Sultan → baginda"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u3-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Hafiz tidak hadir ke sekolah. ____ demam.",
+    "pilihan": [
+     "Awak",
+     "Mereka",
+     "Kami",
+     "Dia"
+    ],
+    "jawapan": [
+     "Dia"
+    ],
+    "petunjuk": "Hafiz seorang sahaja dan kita bercakap tentangnya.",
+    "terang": "\"Dia\" menggantikan seorang yang dibicarakan."
+   },
+   {
+    "id": "u3-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata ganti nama diri pertama?",
+    "pilihan": [
+     "dia",
+     "saya",
+     "mereka",
+     "awak"
+    ],
+    "jawapan": [
+     "saya"
+    ],
+    "petunjuk": "Diri pertama ialah orang yang bercakap.",
+    "terang": "\"Saya\" merujuk kepada orang yang bercakap."
+   },
+   {
+    "id": "u3-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ali dan Raju bermain bola. ____ sangat gembira.",
+    "pilihan": [
+     "Dia",
+     "Kamu",
+     "Saya",
+     "Mereka"
+    ],
+    "jawapan": [
+     "Mereka"
+    ],
+    "petunjuk": "Ada lebih daripada seorang.",
+    "terang": "\"Mereka\" menggantikan Ali dan Raju."
+   },
+   {
+    "id": "u3-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "\"Cikgu, ____ sudah menyiapkan latihan,\" kata murid-murid.",
+    "pilihan": [
+     "beliau",
+     "kita",
+     "dia",
+     "kami"
+    ],
+    "jawapan": [
+     "kami"
+    ],
+    "petunjuk": "Adakah cikgu turut menyiapkan latihan itu?",
+    "terang": "Cikgu tidak termasuk, jadi guna \"kami\"."
+   },
+   {
+    "id": "u3-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Isi dengan kata ganti nama tunjuk: Buku di tangan saya ____ baharu.",
+    "jawapan": [
+     "ini"
+    ],
+    "petunjuk": "Buku itu dekat dengan orang yang bercakap.",
+    "terang": "\"Ini\" digunakan untuk benda yang dekat."
+   },
+   {
+    "id": "u3-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "\"Mari duduk di ____, dekat dengan saya,\" kata nenek.",
+    "pilihan": [
+     "situ",
+     "itu",
+     "sini",
+     "sana"
+    ],
+    "jawapan": [
+     "sini"
+    ],
+    "petunjuk": "Cari perkataan untuk tempat yang dekat.",
+    "terang": "\"Sini\" merujuk kepada tempat yang dekat dengan orang yang bercakap."
+   },
+   {
+    "id": "u3-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "\"Adik, mari ____ pulang bersama-sama,\" kata abang.",
+    "pilihan": [
+     "kita",
+     "mereka",
+     "dia",
+     "kami"
+    ],
+    "jawapan": [
+     "kita"
+    ],
+    "petunjuk": "Adik juga akan pulang dengan abang.",
+    "terang": "\"Kita\" termasuk orang yang diajak bercakap, iaitu adik."
+   },
+   {
+    "id": "u3-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Siapakah yang mengecat rak buku?",
+    "petikan": true,
+    "pilihan": [
+     "Ravi seorang",
+     "guru besar",
+     "ibu Hana",
+     "Hana dan rakan sekelasnya"
+    ],
+    "jawapan": [
+     "Hana dan rakan sekelasnya"
+    ],
+    "petunjuk": "\"Kami\" dalam kata-kata Hana merujuk kepada siapa?",
+    "terang": "\"Kami\" merujuk kepada Hana dan rakan sekelasnya."
+   },
+   {
+    "id": "u3-9",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Ravi bercerita tentang seekor apa?",
+    "petikan": true,
+    "jawapan": [
+     "penyu",
+     "seekor penyu"
+    ],
+    "petunjuk": "Haiwan ini tinggal di laut dan ada cangkerang.",
+    "terang": "Ravi bercerita tentang seekor penyu yang mencari jalan pulang ke laut."
+   },
+   {
+    "id": "u3-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah Hana berkata \"kami\", bukan \"kita\", kepada ibunya?",
+    "petikan": true,
+    "pilihan": [
+     "Hana mengecat rak itu seorang diri",
+     "Ibunya tidak turut mengecat rak itu",
+     "Rak itu jauh daripada mereka",
+     "Ibunya seorang yang dihormati"
+    ],
+    "jawapan": [
+     "Ibunya tidak turut mengecat rak itu"
+    ],
+    "petunjuk": "Siapakah yang diajak bercakap, dan adakah dia membuat kerja itu?",
+    "terang": "\"Kami\" tidak termasuk orang yang diajak bercakap."
+   },
+   {
+    "id": "u3-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Guru besar berucap di dewan. ____ menasihati murid-murid supaya rajin.",
+    "pilihan": [
+     "Kita",
+     "Baginda",
+     "Kamu",
+     "Beliau"
+    ],
+    "jawapan": [
+     "Beliau"
+    ],
+    "petunjuk": "Guru besar ialah orang yang dihormati, tetapi bukan raja.",
+    "terang": "\"Beliau\" digunakan untuk orang yang dihormati."
+   },
+   {
+    "id": "u3-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Sultan tiba di padang. ____ merasmikan pertandingan itu.",
+    "pilihan": [
+     "Baginda",
+     "Awak",
+     "Kami",
+     "Mereka"
+    ],
+    "jawapan": [
+     "Baginda"
+    ],
+    "petunjuk": "Ada kata ganti nama khas untuk raja.",
+    "terang": "\"Baginda\" digunakan untuk raja atau sultan."
+   },
+   {
+    "id": "u3-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Adik menyimpan ____ sendiri di dalam kotak.",
+    "pilihan": [
+     "mainanku",
+     "mainanmu",
+     "mainannya",
+     "mainan kita"
+    ],
+    "jawapan": [
+     "mainannya"
+    ],
+    "petunjuk": "Mainan itu milik adik, iaitu diri ketiga.",
+    "terang": "Akhiran \"-nya\" menunjukkan milik dia."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Sudut bacaan",
+   "isi": "Kelas Hana ada sudut bacaan baharu. \"Kami mengecat rak itu sendiri,\" kata Hana kepada ibunya. Setiap hari, seorang murid menceritakan isi buku yang dibacanya. Hari ini giliran Ravi. Dia bercerita tentang seekor penyu yang mencari jalan pulang ke laut. Rakan-rakannya bertepuk tangan."
+  },
+  "karangan": "Ceritakan satu aktiviti kamu bersama-sama kawan dalam tiga ayat. Guna \"kami\" dan \"mereka\"."
+ }
+]
