@@ -15,6 +15,22 @@
 - [ ] 4. Agent PC: lock/unlock
 - [ ] 5. Auto-update, offline, notifikasi
 
+## Kelas virtual (fasa 2)
+- Sasaran: Tahun 4-6. Subjek pertama: Bahasa Malaysia.
+- Tutor menerangkan dalam BM, dengan bantuan English bila perlu.
+- Aliran: pelajaran pendek, latihan, maklum balas, tutor AI.
+- Tutor beri petunjuk dahulu, bukan terus jawapan.
+- Jawapan objektif disemak oleh kod server, bukan AI. AI beri komen untuk karangan.
+- Kelas tetap berfungsi bila AI dimatikan atau gagal.
+
+### Penyedia AI
+- OpenAI dahulu, Claude pilihan kemudian, melalui satu antara muka yang sama.
+- Ibu bapa boleh isi key, hidup/matikan setiap penyedia, dan susun keutamaan.
+- Jika penyedia pertama gagal, cuba yang seterusnya yang dihidupkan.
+- Key disulitkan di server dan tidak dipaparkan semula selepas disimpan.
+- Ada had guna harian. Jangan hantar nama atau data peribadi anak kepada AI.
+- Semak syarat penyedia tentang pengguna bawah umur sebelum guna API sebenar.
+
 ## Nota untuk fasa 4 (belum dibina)
 - TLS antara agent dan server guna CA sendiri. Private key CA disimpan offline;
   setiap PC ada sijil sendiri yang boleh dibatalkan.
@@ -26,7 +42,6 @@
 - Update agent mesti bertandatangan dan boleh rollback.
 
 ## Belum diputuskan
-- Tahap anak, subjek pertama, bahasa, penyedia AI
 - Jam wajib sehari dan cara kesan anak aktif belajar
 
 ## Sebelum bina web app
