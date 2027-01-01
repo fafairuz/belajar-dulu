@@ -1,7 +1,8 @@
 import { randomBytes } from 'node:crypto';
-import { buka, PENYEDIA, sulit, type Data, type IdPenyedia, type Profil, type Simpanan } from './data.ts';
+import { buka, PENYEDIA, sulit, tarikh, type Data, type IdPenyedia, type Profil, type Simpanan } from './data.ts';
 import { betulkah, untukMurid, type Pelajaran } from './kandungan.ts';
 import { kiraBintang, MIN_SOALAN, pilihSet, sesuai } from './latihan.ts';
+import { ASAL_MINIT, MAKS_MINIT, masaKini, tambahMasa, tarikhSah, tujuhHari } from './masa.ts';
 import { gunaHariIni, senaraiModel, tanyaTutor, ulasKarangan, type Mesej } from './tutor.ts';
 
 export class Ralat extends Error {
@@ -79,6 +80,9 @@ export function buatApi({ pelajaran, f = fetch, sekarang = Date.now }: { pelajar
       })),
       profil: d.profil.map((x) => ({
         ...x,
+        jadual: x.jadual ?? Array(7).fill(ASAL_MINIT),
+        khas: x.khas ?? {},
+        minggu: tujuhHari(d, x, sekarang()),
         kemajuan: untuk(x).map((p) => {
           const { soalan, ...k } = kemajuan(d, x, p);
           return { id: p.id, unit: p.unit, tajuk: p.tajuk, ...k };
@@ -92,7 +96,10 @@ export function buatApi({ pelajaran, f = fetch, sekarang = Date.now }: { pelajar
     const laluan = url.pathname;
     const arah = `${kaedah} ${laluan}`;
     if (arah === 'GET /api/status') return { adaIbuBapa: await stor.adaKata(), ibuBapa: await k.ibuBapa(), awan: k.awan };
-    if (arah === 'GET /api/profil') return (await stor.baca([])).profil;
+    if (arah === 'GET /api/profil') {
+      const d = await stor.baca([]);
+      return d.profil.map(({ id, nama, tahun, wau }, i) => ({ id, nama, tahun, wau, masa: masaKini(d, d.profil[i], sekarang()) }));
+    }
     if (arah === 'GET /api/pelajaran') {
       const id = url.searchParams.get('profil') ?? '';
       return stor.ubah((d) => {
@@ -125,6 +132,7 @@ export function buatApi({ pelajaran, f = fetch, sekarang = Date.now }: { pelajar
             r.betul = betulkah(s, jawapan);
             if (r.cubaan === 1) r.pertama = r.betul;
             r.salah = r.betul ? 0 : r.salah + 1;
+            if (r.betul) tambahMasa(d, profil, sekarang());
             if (r.salah >= MAKS_SALAH) Object.assign(r, { salah: 0, rehatHingga: sekarang() + REHAT_MS, rehatKali: r.rehatKali + 1 });
             if (r.betul && k.set.every((id) => k.soalan[id]?.betul)) {
               k.siap++;
@@ -132,7 +140,7 @@ export function buatApi({ pelajaran, f = fetch, sekarang = Date.now }: { pelajar
             }
           }
           // Penerangan mengandungi jawapan, jadi hanya dihantar selepas murid menjawab dengan betul.
-          return { betul: r.betul, mesej: r.betul ? s.terang : s.petunjuk, kemajuan: kemajuan(d, profil, p) };
+          return { betul: r.betul, mesej: r.betul ? s.terang : s.petunjuk, kemajuan: kemajuan(d, profil, p), masa: masaKini(d, profil, sekarang()) };
         }, [String(b.profil)]);
       }
       case '/api/ulang': {
@@ -201,11 +209,27 @@ export function buatApi({ pelajaran, f = fetch, sekarang = Date.now }: { pelajar
           return tetapan(d);
         });
       }
+      case '/api/jadual': {
+        return stor.ubah((d) => {
+          const p = cariProfil(d, b.id);
+          const minit = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= MAKS_MINIT;
+          if (!Array.isArray(b.jadual) || b.jadual.length !== 7 || !b.jadual.every(minit)) throw new Ralat(400, `Minit setiap hari mesti antara 0 hingga ${MAKS_MINIT}.`);
+          if (!b.khas || typeof b.khas !== 'object' || Array.isArray(b.khas)) throw new Ralat(400, 'Tarikh khas tidak sah.');
+          const khas = Object.entries(b.khas);
+          if (khas.length > 100 || !khas.every(([t, m]) => tarikhSah(t) && minit(m))) throw new Ralat(400, `Semak tarikh khas dan minitnya (0 hingga ${MAKS_MINIT}).`);
+          p.jadual = b.jadual;
+          // Tujuh hari lepas disimpan supaya ringkasan minggu masih menunjukkan sasaran yang betul.
+          const lama = tarikh(sekarang() - 7 * 86_400_000);
+          p.khas = Object.fromEntries(khas.filter(([t]) => t >= lama)) as Record<string, number>;
+          return tetapan(d);
+        });
+      }
       case '/api/profil/buang': {
         return stor.ubah((d) => {
           const { id } = cariProfil(d, b.id);
           d.profil = d.profil.filter((x) => x.id !== id);
           delete d.kemajuan[id];
+          delete d.masa[id];
           return tetapan(d);
         });
       }

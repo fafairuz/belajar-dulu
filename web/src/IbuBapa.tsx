@@ -54,6 +54,72 @@ function BorangAnak({ mula, simpan, batal }: { mula: Draf; simpan: (d: Draf) => 
   );
 }
 
+// Minggu dipaparkan bermula Isnin; nilai disimpan bermula Ahad.
+const HARI = [['Isnin', 1], ['Selasa', 2], ['Rabu', 3], ['Khamis', 4], ['Jumaat', 5], ['Sabtu', 6], ['Ahad', 0]] as const;
+const teksTarikh = (t: string) => new Date(`${t}T00:00:00`).toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'short' });
+
+function JadualAnak({ a, kemas }: { a: Anak; kemas: (t: Tetapan) => void }) {
+  const hariIni = a.minggu[6].tarikh;
+  const [buka, setBuka] = useState(false);
+  const [minit, setMinit] = useState(() => a.jadual.map(String));
+  const [khas, setKhas] = useState(() => Object.entries(a.khas).filter(([t]) => t >= hariIni).sort());
+  const [baru, setBaru] = useState({ tarikh: hariIni, minit: '0' });
+  const [nota, setNota] = useState<{ teks: string; ralat: boolean } | null>(null);
+  async function simpan(e: FormEvent) {
+    e.preventDefault();
+    const lama = Object.fromEntries(Object.entries(a.khas).filter(([t]) => t < hariIni));
+    try {
+      kemas(await api<Tetapan>('jadual', { id: a.id, jadual: minit.map(Number), khas: { ...lama, ...Object.fromEntries(khas) } }));
+      setNota({ teks: 'Jadual disimpan.', ralat: false });
+    } catch (x) { setNota({ teks: mesejRalat(x), ralat: true }); }
+  }
+  const tambah = () => {
+    if (!baru.tarikh || baru.minit === '') return;
+    setNota(null);
+    setKhas([...khas.filter(([t]) => t !== baru.tarikh), [baru.tarikh, Number(baru.minit)] as [string, number]].sort());
+  };
+  return (
+    <div className="masa-anak">
+      <h4>Masa belajar 7 hari ini</h4>
+      <ul className="minggu">
+        {a.minggu.map((m) => (
+          <li key={m.tarikh} className={m.sasaran ? (m.cukup ? 'cukup' : '') : 'bebas'}>
+            <span>{m.tarikh === hariIni ? 'Hari ini' : teksTarikh(m.tarikh).split(',')[0]}</span>
+            <strong>{Math.floor(m.saat / 60)}{m.sasaran > 0 && `/${m.sasaran}`}</strong>
+            <small>{m.sasaran ? (m.cukup ? 'cukup' : 'minit') : 'bebas'}</small>
+          </li>
+        ))}
+      </ul>
+      <button type="button" className="btn kecil" aria-expanded={buka} onClick={() => setBuka(!buka)}>{buka ? 'Tutup jadual' : 'Ubah jadual'}</button>
+      {buka && (
+        <form className="borang-anak" onSubmit={simpan}>
+          <p>Minit wajib setiap hari. Isi 0 untuk hari bebas.</p>
+          <div className="hari">
+            {HARI.map(([n, i]) => (
+              <label key={n}>{n}<input type="number" required min={0} max={600} inputMode="numeric" value={minit[i]} onChange={(e) => { setNota(null); setMinit(minit.map((x, j) => (j === i ? e.target.value : x))); }} /></label>
+            ))}
+          </div>
+          <fieldset>
+            <legend>Tarikh tertentu sahaja</legend>
+            <p className="sub">Contohnya hari ada kelas petang. Tarikh ini mengatasi jadual mingguan.</p>
+            {khas.length > 0 && <ul className="khas">{khas.map(([t, m]) => (
+              <li key={t}><span>{teksTarikh(t)}: <strong>{m ? `${m} minit` : 'bebas'}</strong></span>
+                <button type="button" className="btn kecil" aria-label={`Buang ${teksTarikh(t)}`} onClick={() => { setNota(null); setKhas(khas.filter(([x]) => x !== t)); }}>Buang</button></li>
+            ))}</ul>}
+            <div className="tambah-khas">
+              <label>Tarikh<input type="date" min={hariIni} value={baru.tarikh} onChange={(e) => setBaru({ ...baru, tarikh: e.target.value })} /></label>
+              <label>Minit<input type="number" min={0} max={600} inputMode="numeric" value={baru.minit} onChange={(e) => setBaru({ ...baru, minit: e.target.value })} /></label>
+              <button type="button" className="btn" onClick={tambah}>Tambah tarikh</button>
+            </div>
+          </fieldset>
+          <div role="status">{nota && <p className={nota.ralat ? 'ralat' : 'maklum betul'}>{nota.teks}</p>}</div>
+          <button className="btn utama-btn">Simpan jadual {a.nama}</button>
+        </form>
+      )}
+    </div>
+  );
+}
+
 function SenaraiAnak({ profil, kemas }: { profil: Anak[]; kemas: (t: Tetapan) => void }) {
   const [draf, setDraf] = useState<Draf | null>(null);
   const [buang, setBuang] = useState<string | null>(null);
@@ -79,6 +145,7 @@ function SenaraiAnak({ profil, kemas }: { profil: Anak[]; kemas: (t: Tetapan) =>
               </div>
             </div>
           )}
+          <JadualAnak a={a} kemas={kemas} />
           {a.kemajuan.length === 0 ? <p>Belum ada pelajaran untuk Tahun {a.tahun}.</p> : (
             <><p>{a.kemajuan.filter((k) => k.siap).length} daripada {a.kemajuan.length} unit siap.{a.kemajuan.some((k) => k.dijawab) ? '' : ' Jadual muncul selepas latihan pertama.'}</p>
             {a.kemajuan.some((k) => k.dijawab) && <div className="jadual"><table>
@@ -93,7 +160,7 @@ function SenaraiAnak({ profil, kemas }: { profil: Anak[]; kemas: (t: Tetapan) =>
       {ralat && <p className="ralat" role="alert">{ralat}</p>}
       {draf && !draf.id ? <BorangAnak mula={draf} simpan={simpan} batal={() => setDraf(null)} />
         : !draf && <button type="button" className="btn" onClick={() => setDraf({ nama: '', tahun: 5, wau: profil.length % 6 })}>Tambah anak</button>}
-      {profil.length > 0 && <p className="sub">"Betul terus" ialah jawapan betul pada cubaan pertama. Soalan berehat 5 minit selepas 3 jawapan salah berturut-turut. Jika kerap, anak mungkin meneka atau perlukan bantuan.</p>}
+      {profil.length > 0 && <p className="sub">"Betul terus" ialah jawapan betul pada cubaan pertama. Soalan berehat 5 minit selepas 3 jawapan salah berturut-turut. Jika kerap, anak mungkin meneka atau perlukan bantuan. Masa belajar dikira hanya apabila jawapan betul, paling banyak 2 minit bagi setiap jawapan.</p>}
     </section>
   );
 }

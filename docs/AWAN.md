@@ -45,8 +45,16 @@ Jangan letak key, password atau email keluarga dalam git atau chat AI.
 
 Buka alamat itu, login Google, kemudian tetapkan kata laluan ibu bapa sebelum anak menggunakannya.
 
+## 4. Pemasangan automatik
+1. Dalam Cloudflare: **My Profile > API Tokens > Create Token**, templat **Edit Cloudflare Workers**. Hadkan kepada akaun ini sahaja.
+2. Dalam GitHub: **Settings > Environments > cloudflare**, tambah secret `CLOUDFLARE_API_TOKEN`.
+3. Variable `CLOUDFLARE_ACCOUNT_ID` menyimpan ID akaun Cloudflare (bukan rahsia).
+
+Secret Supabase dan `KUNCI_INDUK` kekal dalam Cloudflare; GitHub tidak memerlukannya.
+
 ## Selepas itu
-- Update: `git pull` pada `main`, kemudian `npm run pasang`. Jalankan fail baharu dalam `supabase/migrations/` dahulu, jika ada.
+- Update: merge PR ke `main`. GitHub Actions menguji dan memasangnya. Jalankan fail baharu dalam `supabase/migrations/` sebelum merge, jika ada.
+- Kecemasan, jika GitHub tidak boleh digunakan: `npm run pasang` dari PC yang sudah `npx wrangler login`.
 - Peranti hilang: dalam SQL Editor, `delete from public.peranti;`. Semua peranti perlu login semula.
 - Lupa kata laluan ibu bapa: `update public.keluarga set kata = null;`, kemudian terus tetapkan yang baharu.
 - Pelan percuma Supabase menjeda projek selepas seminggu tanpa aktiviti. Buka dashboard untuk sambung semula.

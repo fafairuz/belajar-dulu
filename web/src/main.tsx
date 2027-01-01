@@ -5,8 +5,8 @@ import '@fontsource/baloo-2/latin-700.css';
 import '@fontsource/lexend/latin-400.css';
 import '@fontsource/lexend/latin-500.css';
 import '@fontsource/lexend/latin-600.css';
-import { api, mesejRalat, type Kemajuan, type Pelajaran, type Profil } from './api.ts';
-import { Kelas } from './Kelas.tsx';
+import { api, mesejRalat, type Kemajuan, type Masa, type Pelajaran, type Profil } from './api.ts';
+import { Kelas, teksMasa } from './Kelas.tsx';
 import { IbuBapa } from './IbuBapa.tsx';
 import { Bintang, Bukit, Logo, Wau } from './Wau.tsx';
 import './gaya.css';
@@ -87,6 +87,12 @@ function Peta({ profil, senarai, tukar }: { profil: Profil; senarai: Pelajaran[]
         </div>
         <div className="sapa">
           <h1>Hai, {profil.nama}!</h1>
+          {senarai.length > 0 && (
+            <div className="masa">
+              <span id="masa">{teksMasa(profil.masa)}</span>
+              {profil.masa.sasaran > 0 && <progress aria-labelledby="masa" max={profil.masa.sasaran * 60} value={Math.min(profil.masa.saat, profil.masa.sasaran * 60)} />}
+            </div>
+          )}
           {senarai.length > 0 ? (
             <>
               <p>{siap === 0 ? 'Siapkan unit pertama untuk naikkan wau kamu.' : siap < senarai.length ? `${siap} daripada ${senarai.length} unit siap. Wau kamu semakin tinggi.` : 'Semua unit siap. Wau kamu di puncak!'}</p>
@@ -176,6 +182,7 @@ function App() {
   };
   const kemas = useCallback((id: string, kemajuan: Kemajuan) =>
     setSenarai((s) => s && s.map((p) => (p.id === id ? { ...p, kemajuan } : p))), []);
+  const kemasMasa = useCallback((masa: Masa) => setProfil((s) => s && s.map((p) => (p.id === idProfil ? { ...p, masa } : p))), [idProfil]);
   const ganti = useCallback((baru: Pelajaran) => setSenarai((s) => s && s.map((p) => (p.id === baru.id ? baru : p))), []);
 
   if (diIbuBapa) return <IbuBapa />;
@@ -184,7 +191,7 @@ function App() {
   if (!aktif || !senarai) return <PilihProfil senarai={profil} pilih={pilih} />;
   const pelajaran = hash.startsWith('kelas/') ? senarai.find((p) => p.id === hash.slice(6)) : undefined;
   return pelajaran
-    ? <Kelas key={`${aktif.id}/${pelajaran.id}`} profil={aktif} p={pelajaran} kemas={kemas} ganti={ganti} />
+    ? <Kelas key={`${aktif.id}/${pelajaran.id}`} profil={aktif} p={pelajaran} kemas={kemas} kemasMasa={kemasMasa} ganti={ganti} />
     : <Peta profil={aktif} senarai={senarai} tukar={() => pilih(null)} />;
 }
 

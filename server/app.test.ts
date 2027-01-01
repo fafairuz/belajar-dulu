@@ -284,3 +284,43 @@ test('hos dan asal luar ditolak; fail di luar web tidak dihidangkan', async (t) 
 test('tapis tidak mengganggu nombor biasa', () => {
   assert.equal(tapis('Ada 12 biji epal dan 2027 orang'), 'Ada 12 biji epal dan 2027 orang');
 });
+
+test('masa belajar: hanya jawapan betul dikira, paling banyak 2 minit, ikut tarikh Malaysia', async (t) => {
+  let kini = Date.parse('2027-01-04T15:50:00Z'); // Isnin 11:50 malam di Malaysia
+  const a = await mula(t, undefined, () => kini);
+  const id = await a.murid();
+  const p = (await a.hantar(`/api/pelajaran?profil=${id}`)).isi[0];
+  const jawab = async (i: number, betul = true) =>
+    (await a.hantar('/api/jawab', { profil: id, pelajaran: p.id, soalan: p.soalan[i].id, jawapan: betul ? jawapanBagi(p.id, p.soalan[i].id) : 'zzz' })).isi.masa;
+  assert.deepEqual(await jawab(0), { tarikh: '2027-01-04', saat: 120, sasaran: 30, cukup: false });
+  kini += 40_000;
+  assert.equal((await jawab(1, false)).saat, 120, 'salah tidak menambah masa');
+  kini += 20_000;
+  assert.equal((await jawab(1)).saat, 180, 'masa sejak jawapan betul terakhir');
+  assert.equal((await jawab(1)).saat, 180, 'soalan siap tidak dikira lagi');
+  assert.equal((await jawab(2)).saat, 180, 'jawapan serta-merta tidak menambah masa');
+  kini += 3_600_000;
+  assert.deepEqual(await jawab(3), { tarikh: '2027-01-05', saat: 120, sasaran: 30, cukup: false });
+});
+
+test('jadual: setiap anak berasingan, tarikh khas mengatasi hari, hanya ibu bapa boleh ubah', async (t) => {
+  const kini = Date.parse('2027-01-04T04:00:00Z'); // Isnin
+  const a = await mula(t, undefined, () => kini);
+  const satu = await a.murid(), dua = (await a.hantar('/api/profil', { nama: 'Dua', tahun: 4, wau: 0 })).isi.profil[1].id;
+  const masa = async () => (await a.hantar('/api/profil')).isi.map((p: any) => p.masa.sasaran);
+  const jadual = [0, 45, 20, 45, 20, 30, 0];
+  assert.deepEqual(await masa(), [30, 30]);
+  assert.equal((await a.hantar('/api/jadual', { id: satu, jadual, khas: {} })).kod, 200);
+  assert.deepEqual(await masa(), [45, 30]);
+  const r = await a.hantar('/api/jadual', { id: satu, jadual, khas: { '2027-01-04': 0, '2026-12-01': 10 } });
+  assert.deepEqual(r.isi.profil[0].khas, { '2027-01-04': 0 }, 'tarikh lama dibuang');
+  assert.deepEqual(r.isi.profil[0].minggu.map((m: any) => m.sasaran), [20, 45, 20, 30, 0, 0, 0]);
+  assert.equal(r.isi.profil[0].minggu[6].cukup, true);
+  await a.hantar('/api/profil', { id: satu, nama: 'Baru', tahun: 5, wau: 1 });
+  assert.deepEqual(await masa(), [0, 30], 'ubah profil mengekalkan jadual');
+  assert.ok(!('jadual' in (await a.hantar('/api/profil')).isi[0]));
+  for (const salah of [{ jadual: [1, 2], khas: {} }, { jadual: Array(7).fill(-1), khas: {} }, { jadual: Array(7).fill(601), khas: {} }, { jadual, khas: { '2027-02-30': 5 } }, { jadual, khas: { '2027-02-03': '5' } }, { jadual }])
+    assert.equal((await a.hantar('/api/jadual', { id: satu, ...salah })).kod, 400);
+  await a.hantar('/api/ibubapa/keluar', {});
+  assert.equal((await a.hantar('/api/jadual', { id: dua, jadual, khas: {} })).kod, 401);
+});
