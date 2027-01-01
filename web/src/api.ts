@@ -27,6 +27,8 @@ export async function api<T>(laluan: string, badan?: unknown): Promise<T> {
     throw new Error('Server tidak dapat dihubungi. Semak sama ada ia masih berjalan.');
   }
   const isi = await r.json().catch(() => null);
+  // Login tamat: muat semula supaya skrin login dipaparkan.
+  if (r.status === 401 && isi?.perluMasuk) location.replace('/');
   if (!r.ok) throw new Error(isi?.ralat ?? 'Ada masalah. Cuba lagi.');
   return isi as T;
 }

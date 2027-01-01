@@ -10,9 +10,11 @@
     "start": "npm run build && node server/main.ts",
     "dev:server": "node --watch server/main.ts",
     "dev:web": "vite",
+    "dev:awan": "npm run build && wrangler dev",
+    "pasang": "npm run typecheck && npm test && npm run build && wrangler deploy",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "test": "node --test server/*.test.ts"
+    "test": "node --test server/*.test.ts awan/*.test.ts"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.3",
@@ -21,11 +23,13 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
   }
 }

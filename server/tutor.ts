@@ -1,5 +1,5 @@
 import type { Pelajaran, Soalan } from './kandungan.ts';
-import type { IdPenyedia, Stor } from './stor.ts';
+import { buka, type Data, type IdPenyedia, type Simpanan } from './data.ts';
 
 export type Mesej = { dari: 'murid' | 'tutor'; teks: string };
 export type Balasan = { teks: string; sumber: 'ai' | 'contoh' };
@@ -66,41 +66,38 @@ async function jana(f: Fetch, id: IdPenyedia, key: string, model: string, sistem
   return teks.trim();
 }
 
-const hariIni = () => new Date().toLocaleDateString('sv-SE');
+/** Tarikh Malaysia (UTC+8). Dikira terus kerana Intl lambat pada panggilan pertama dalam Worker. */
+const hariIni = () => new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
 
-export function gunaHariIni(stor: Stor) {
-  const { guna } = stor.data.ai;
-  return guna.tarikh === hariIni() ? guna.kali : 0;
-}
+export const gunaHariIni = ({ ai: { guna } }: Data) => (guna.tarikh === hariIni() ? guna.kali : 0);
 
 /** Cuba setiap penyedia mengikut susunan. null bermaksud AI dimatikan, had dicapai atau semua gagal. */
-async function cubaAI(stor: Stor, f: Fetch, sistem: string, mesej: Mesej[]): Promise<string | null> {
-  const ai = stor.data.ai;
-  for (const id of ai.susunan) {
-    // Dibaca semula setiap pusingan supaya ibu bapa boleh matikan semasa permintaan berjalan.
-    const p = stor.data.ai.penyedia[id];
-    if (!stor.data.ai.aktif || !p.aktif || !p.key || !p.model) continue;
-    const kali = gunaHariIni(stor);
-    if (kali >= ai.hadHarian) return null;
-    ai.guna = { tarikh: hariIni(), kali: kali + 1 };
-    stor.simpan();
+async function cubaAI(stor: Simpanan, f: Fetch, sistem: string, mesej: Mesej[]): Promise<string | null> {
+  for (const id of (await stor.baca([])).ai.susunan) {
+    // Kuota ditolak dahulu dan tetapan dibaca semula setiap pusingan, supaya had dan butang henti ibu bapa dipatuhi.
+    const p = await stor.ubah((d) => {
+      const x = d.ai.penyedia[id];
+      if (!d.ai.aktif || !x.aktif || !x.key || !x.model) return null;
+      const kali = gunaHariIni(d);
+      if (kali >= d.ai.hadHarian) return null;
+      d.ai.guna = { tarikh: hariIni(), kali: kali + 1 };
+      return { model: x.model, key: x.key };
+    }, []);
+    if (!p) continue;
+    let ralat: string | null = null;
+    let teks: string | null = null;
     try {
-      const teks = await jana(f, id, stor.buka(id, p.key), p.model, sistem, mesej);
-      if (ai.ralatAkhir) {
-        ai.ralatAkhir = null;
-        stor.simpan();
-      }
-      return teks;
+      teks = await jana(f, id, buka(stor.kunci, id, p.key), p.model, sistem, mesej);
     } catch (e) {
-      const sebab = e instanceof Error && /^(HTTP \d+|balasan kosong)$/.test(e.message) ? e.message : 'sambungan gagal';
-      ai.ralatAkhir = `${id}: ${sebab}`;
-      stor.simpan();
+      ralat = `${id}: ${e instanceof Error && /^(HTTP \d+|balasan kosong)$/.test(e.message) ? e.message : 'sambungan gagal'}`;
     }
+    await stor.ubah((d) => { d.ai.ralatAkhir = ralat; }, []);
+    if (teks) return teks;
   }
   return null;
 }
 
-export async function tanyaTutor(stor: Stor, f: Fetch, p: Pelajaran, tahun: number, s: Soalan | undefined, sejarah: Mesej[], mesej: string): Promise<Balasan> {
+export async function tanyaTutor(stor: Simpanan, f: Fetch, p: Pelajaran, tahun: number, s: Soalan | undefined, sejarah: Mesej[], mesej: string): Promise<Balasan> {
   const semua = [...sejarah, { dari: 'murid' as const, teks: mesej }].map((m) => ({ ...m, teks: tapis(m.teks) }));
   while (semua[0].dari !== 'murid') semua.shift();
   const teks = await cubaAI(stor, f, konteks(p, tahun, s), semua);
@@ -112,7 +109,7 @@ export async function tanyaTutor(stor: Stor, f: Fetch, p: Pelajaran, tahun: numb
   };
 }
 
-export async function ulasKarangan(stor: Stor, f: Fetch, p: Pelajaran, tahun: number, karangan: string): Promise<Balasan> {
+export async function ulasKarangan(stor: Simpanan, f: Fetch, p: Pelajaran, tahun: number, karangan: string): Promise<Balasan> {
   const sistem = `${konteks(p, tahun)}\n\nTugas: ulas karangan murid. Sebut satu kekuatan, kemudian maksimum dua perkara untuk dibaiki. Jangan tulis semula seluruh karangan. Arahan karangan: ${p.karangan}`;
   const teks = await cubaAI(stor, f, sistem, [{ dari: 'murid', teks: tapis(karangan) }]);
   if (teks) return { teks, sumber: 'ai' };

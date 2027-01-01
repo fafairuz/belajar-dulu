@@ -110,6 +110,40 @@ function Peta({ profil, senarai, tukar }: { profil: Profil; senarai: Pelajaran[]
   );
 }
 
+const MESEJ_MASUK: Record<string, string> = {
+  ditolak: 'Akaun Google itu tiada dalam senarai keluarga. Cuba akaun lain.',
+  gagal: 'Login tidak selesai. Cuba sekali lagi.',
+};
+/** Versi internet: ibu atau ayah login Google sekali pada setiap peranti. Server pada PC tidak memerlukannya. */
+function Pintu() {
+  const [perlu, setPerlu] = useState<boolean | null>(null);
+  const [ralat, setRalat] = useState('');
+  const [mesej] = useState(() => MESEJ_MASUK[new URLSearchParams(location.search).get('masuk') ?? '']);
+  const semak = useCallback(() => {
+    setRalat('');
+    api<{ perluMasuk?: boolean }>('status').then((s) => setPerlu(!!s.perluMasuk), (e) => setRalat(mesejRalat(e)));
+  }, []);
+  useEffect(() => {
+    if (location.search) history.replaceState(null, '', `/${location.hash}`);
+    semak();
+  }, [semak]);
+  if (perlu === false) return <App />;
+  if (ralat) return <main className="langit pilih"><p className="ralat" role="alert">{ralat}</p><button className="btn" onClick={semak}>Cuba lagi</button></main>;
+  if (perlu === null) return <main className="langit pilih"><p>Memuatkan…</p></main>;
+  return (
+    <main className="langit pilih">
+      <Logo />
+      <h1>Login keluarga</h1>
+      <div className="mula">
+        <p>Ibu atau ayah login sekali sahaja pada peranti ini. Lepas itu, anak terus pilih wau.</p>
+        {mesej && <p className="ralat" role="alert">{mesej}</p>}
+        <a className="btn utama-btn" href="/auth/masuk">Login dengan Google</a>
+      </div>
+      <Bukit />
+    </main>
+  );
+}
+
 function App() {
   const [hash, setHash] = useState(bacaHash);
   const [profil, setProfil] = useState<Profil[] | null>(null);
@@ -154,4 +188,4 @@ function App() {
     : <Peta profil={aktif} senarai={senarai} tukar={() => pilih(null)} />;
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+createRoot(document.getElementById('root')!).render(<StrictMode><Pintu /></StrictMode>);

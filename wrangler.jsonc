@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "belajar-dulu",
+  "main": "awan/worker.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // Log permintaan dimatikan supaya id profil dan kod login tidak direkodkan.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "assets": { "directory": "web/dist", "run_worker_first": ["/api/*", "/auth/*"] },
+  "secrets": { "required": ["SUPABASE_URL", "SUPABASE_SECRET_KEY", "KUNCI_INDUK"] }
+}

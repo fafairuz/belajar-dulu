@@ -6,7 +6,12 @@
 - Yang tidak masuk repo: key, signing key, private key CA, data anak, halaman buku teks.
 - Pelajaran dan jawapan masuk git supaya semua laptop keluarga dapat kandungan yang sama.
   Risiko diterima: sesiapa yang membaca repo public boleh melihat jawapan.
-- Cadangan stack: React PWA di Cloudflare Pages, Supabase, agent C#/.NET.
+- Stack: React dan API dalam satu Cloudflare Worker, Supabase (Postgres dan login Google), agent C#/.NET.
+- Browser tidak pernah bercakap terus dengan database. Hanya Worker ada kunci Supabase, dan semua jadual
+  tertutup kepada `anon` dan `authenticated`.
+- Ibu bapa login Google sekali pada setiap peranti (90 hari); hanya email dalam jadual `ahli` diterima.
+  Anak tidak perlu email. Ruang ibu bapa masih ada kata laluan sendiri, sah 2 jam pada peranti itu sahaja.
+- Versi PC (`npm start`) kekal untuk guna tanpa internet; datanya tidak disegerakkan dengan versi internet.
 - API key AI hanya di server; web app tidak memanggil penyedia AI terus.
 - Jam belajar dan jawapan disahkan di server.
 
@@ -24,6 +29,9 @@
   - [ ] Semak syarat penyedia AI, kemudian uji dengan key sebenar
   - [ ] Semakan kandungan oleh ibu bapa dan tambah pelajaran
 - [ ] 3. Login dan profil dalam talian, rekod jam, dashboard ibu bapa dari telefon
+  - [x] Skema Supabase, Worker dan login Google; diuji tempatan dengan Postgres sebenar dan login palsu
+  - [ ] Daftar akaun dan pasang (`docs/AWAN.md`), kemudian uji login Google sebenar
+  - [ ] Rekod jam belajar
 - [ ] 4. Agent PC: lock/unlock
 - [ ] 5. Auto-update, offline, notifikasi
 

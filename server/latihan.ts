@@ -1,5 +1,5 @@
 import type { Pelajaran, Soalan } from './kandungan.ts';
-import type { RekodPelajaran } from './stor.ts';
+import type { RekodPelajaran } from './data.ts';
 
 export const SAIZ_SET = 8;
 export const MIN_SOALAN = 5;

@@ -1,6 +1,3 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
 export type Soalan = {
   id: string;
   tahun: number;
@@ -49,17 +46,11 @@ function semak(p: Pelajaran, fail: string) {
   }
 }
 
-/** content/ dikongsi melalui git; data/content/ kekal pada PC ini. */
-export function muatPelajaran(folders: string[]): Map<string, Pelajaran> {
+export function kumpul(fail: { nama: string; isi: Pelajaran[] }[]): Map<string, Pelajaran> {
   const hasil = new Map<string, Pelajaran>();
-  for (const folder of folders) {
-    if (!existsSync(folder)) continue;
-    for (const nama of readdirSync(folder).filter((n) => n.endsWith('.json')).sort()) {
-      for (const p of JSON.parse(readFileSync(join(folder, nama), 'utf8')) as Pelajaran[]) {
-        semak(p, nama);
-        hasil.set(p.id, p);
-      }
-    }
+  for (const { nama, isi } of fail) for (const p of isi) {
+    semak(p, nama);
+    hasil.set(p.id, p);
   }
   return hasil;
 }
