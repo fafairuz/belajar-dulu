@@ -1,0 +1,248 @@
+import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { extname, join, resolve, sep } from 'node:path';
+import { betulkah, muatPelajaran, untukMurid } from './kandungan.ts';
+import { PENYEDIA, Stor, type IdPenyedia } from './stor.ts';
+import { gunaHariIni, senaraiModel, tanyaTutor, ulasKarangan, type Mesej } from './tutor.ts';
+
+class Ralat extends Error {
+  kod: number;
+  constructor(kod: number, mesej: string) {
+    super(mesej);
+    this.kod = kod;
+  }
+}
+
+const SESI_MS = 2 * 60 * 60 * 1000;
+const MAKS_CUBAAN = 3;
+const HOS = new Set(['localhost', '127.0.0.1']);
+const JENIS: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2',
+};
+
+const hosDari = (url: string) => {
+  try { return new URL(url).hostname; } catch { return ''; }
+};
+const hash = (kata: string, garam: string) => scryptSync(kata, Buffer.from(garam, 'hex'), 32);
+const teks = (v: unknown, nama: string, maks: number): string => {
+  if (typeof v !== 'string' || !v.trim()) throw new Ralat(400, `${nama} kosong.`);
+  if (v.length > maks) throw new Ralat(400, `${nama} terlalu panjang (maksimum ${maks} aksara).`);
+  return v;
+};
+
+async function bacaJson(req: IncomingMessage): Promise<any> {
+  if (!req.headers['content-type']?.startsWith('application/json')) throw new Ralat(415, 'Perlu JSON.');
+  const bahagian: Buffer[] = [];
+  let saiz = 0;
+  for await (const b of req) {
+    saiz += (b as Buffer).length;
+    if (saiz > 64_000) throw new Ralat(413, 'Permintaan terlalu besar.');
+    bahagian.push(b as Buffer);
+  }
+  try {
+    const v = JSON.parse(Buffer.concat(bahagian).toString('utf8'));
+    if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+  } catch { /* jatuh ke ralat di bawah */ }
+  throw new Ralat(400, 'JSON tidak sah.');
+}
+
+export function buatApp(opt: { data: string; kandungan: string; web: string; fetch?: typeof fetch }) {
+  const stor = new Stor(opt.data);
+  const f = opt.fetch ?? fetch;
+  const pelajaran = muatPelajaran([opt.kandungan, join(opt.data, 'content')]);
+  const sesi = new Map<string, number>();
+  const log = { gagal: 0, kunciHingga: 0 };
+
+  const token = (req: IncomingMessage) => /(?:^|;\s*)sesi=([a-f0-9]{64})/.exec(req.headers.cookie ?? '')?.[1];
+  const ibuBapa = (req: IncomingMessage) => {
+    const t = token(req);
+    return !!t && (sesi.get(t) ?? 0) > Date.now();
+  };
+  const bukaSesi = (res: ServerResponse) => {
+    for (const [t, luput] of sesi) if (luput <= Date.now()) sesi.delete(t);
+    const t = randomBytes(32).toString('hex');
+    sesi.set(t, Date.now() + SESI_MS);
+    res.setHeader('set-cookie', `sesi=${t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESI_MS / 1000}`);
+  };
+  const cari = (id: unknown) => {
+    const p = typeof id === 'string' ? pelajaran.get(id) : undefined;
+    if (!p) throw new Ralat(404, 'Pelajaran tidak dijumpai.');
+    return p;
+  };
+  const kemajuan = (id: string) => {
+    const r = stor.data.kemajuan[id];
+    const soalan = pelajaran.get(id)!.soalan;
+    return {
+      soalan: r?.soalan ?? {},
+      terbaik: r?.terbaik ?? 0,
+      betul: soalan.filter((s) => r?.soalan[s.id]?.betul).length,
+      jumlah: soalan.length,
+    };
+  };
+  const tetapan = () => {
+    const { ai } = stor.data;
+    return {
+      aktif: ai.aktif, susunan: ai.susunan, hadHarian: ai.hadHarian, gunaHariIni: gunaHariIni(stor), ralatAkhir: ai.ralatAkhir,
+      penyedia: Object.fromEntries(PENYEDIA.map((id) => {
+        const p = ai.penyedia[id];
+        return [id, { aktif: p.aktif, model: p.model, adaKey: !!p.key }];
+      })),
+      kemajuan: [...pelajaran.values()].map((p) => ({ id: p.id, tajuk: p.tajuk, ...kemajuan(p.id) })),
+    };
+  };
+
+  async function api(req: IncomingMessage, res: ServerResponse, laluan: string): Promise<unknown> {
+    const arah = `${req.method} ${laluan}`;
+    if (arah === 'GET /api/status') return { adaIbuBapa: !!stor.data.ibuBapa, ibuBapa: ibuBapa(req) };
+    if (arah === 'GET /api/pelajaran')
+      return [...pelajaran.values()].map((p) => ({ ...untukMurid(p), kemajuan: kemajuan(p.id) }));
+
+    if (arah === 'GET /api/tetapan') {
+      if (!ibuBapa(req)) throw new Ralat(401, 'Sila log masuk sebagai ibu bapa.');
+      return tetapan();
+    }
+    if (req.method !== 'POST') throw new Ralat(404, 'Tidak dijumpai.');
+    const b = await bacaJson(req);
+
+    switch (laluan) {
+      case '/api/jawab': {
+        const p = cari(b.pelajaran);
+        const s = p.soalan.find((x) => x.id === b.soalan);
+        if (!s) throw new Ralat(404, 'Soalan tidak dijumpai.');
+        const jawapan = teks(b.jawapan, 'Jawapan', 300);
+        const k = (stor.data.kemajuan[p.id] ??= { soalan: {}, terbaik: 0 });
+        const r = (k.soalan[s.id] ??= { cubaan: 0, betul: false, ditunjuk: false });
+        if (!r.betul && !r.ditunjuk) {
+          r.cubaan++;
+          r.betul = betulkah(s, jawapan);
+          r.ditunjuk = !r.betul && r.cubaan >= MAKS_CUBAAN;
+          k.terbaik = Math.max(k.terbaik, kemajuan(p.id).betul);
+          stor.simpan();
+        }
+        return { ...r, mesej: r.betul || r.ditunjuk ? s.terang : s.petunjuk, kemajuan: kemajuan(p.id) };
+      }
+      case '/api/ulang': {
+        const p = cari(b.pelajaran);
+        const k = stor.data.kemajuan[p.id];
+        if (k) {
+          k.soalan = {};
+          stor.simpan();
+        }
+        return kemajuan(p.id);
+      }
+      case '/api/tutor': {
+        const p = cari(b.pelajaran);
+        const s = p.soalan.find((x) => x.id === b.soalan);
+        const mesej = teks(b.mesej, 'Soalan', 500);
+        if (!Array.isArray(b.sejarah)) throw new Ralat(400, 'Sejarah tidak sah.');
+        const sejarah: Mesej[] = b.sejarah.slice(-8).map((m: any) => ({
+          dari: m?.dari === 'tutor' ? 'tutor' : 'murid',
+          teks: teks(m?.teks, 'Mesej', 4000),
+        }));
+        return tanyaTutor(stor, f, p, s, sejarah, mesej);
+      }
+      case '/api/karangan':
+        return ulasKarangan(stor, f, cari(b.pelajaran), teks(b.karangan, 'Karangan', 2000));
+
+      case '/api/ibubapa/mula': {
+        if (stor.data.ibuBapa) throw new Ralat(409, 'Kata laluan sudah ditetapkan.');
+        const kata = teks(b.kata, 'Kata laluan', 200);
+        if (kata.length < 8) throw new Ralat(400, 'Guna sekurang-kurangnya 8 aksara.');
+        const garam = randomBytes(16).toString('hex');
+        stor.data.ibuBapa = { garam, hash: hash(kata, garam).toString('hex') };
+        stor.simpan();
+        bukaSesi(res);
+        return { ok: true };
+      }
+      case '/api/ibubapa/masuk': {
+        if (Date.now() < log.kunciHingga) throw new Ralat(429, 'Terlalu banyak cubaan. Tunggu satu minit.');
+        const akaun = stor.data.ibuBapa;
+        if (!akaun) throw new Ralat(409, 'Kata laluan belum ditetapkan.');
+        if (!timingSafeEqual(hash(teks(b.kata, 'Kata laluan', 200), akaun.garam), Buffer.from(akaun.hash, 'hex'))) {
+          if (++log.gagal >= 5) Object.assign(log, { gagal: 0, kunciHingga: Date.now() + 60_000 });
+          throw new Ralat(401, 'Kata laluan salah.');
+        }
+        log.gagal = 0;
+        bukaSesi(res);
+        return { ok: true };
+      }
+    }
+
+    if (!ibuBapa(req)) throw new Ralat(401, 'Sila log masuk sebagai ibu bapa.');
+    switch (laluan) {
+      case '/api/ibubapa/keluar':
+        sesi.delete(token(req)!);
+        return { ok: true };
+      case '/api/tetapan': {
+        const { ai } = stor.data;
+        const susunan = b.susunan as IdPenyedia[];
+        if (!Array.isArray(susunan) || susunan.length !== PENYEDIA.length || !PENYEDIA.every((id) => susunan.includes(id)))
+          throw new Ralat(400, 'Susunan penyedia tidak sah.');
+        if (!Number.isInteger(b.hadHarian) || b.hadHarian < 0 || b.hadHarian > 1000)
+          throw new Ralat(400, 'Had harian mesti antara 0 hingga 1000.');
+        const baru = structuredClone(ai.penyedia);
+        for (const id of PENYEDIA) {
+          const masuk = b.penyedia?.[id];
+          if (!masuk || typeof masuk.model !== 'string' || masuk.model.length > 100) throw new Ralat(400, `Tetapan ${id} tidak sah.`);
+          baru[id].model = masuk.model.trim();
+          if (masuk.buangKey === true) baru[id].key = null;
+          else if (masuk.key) baru[id].key = stor.sulit(id, teks(masuk.key, 'API key', 500).trim());
+          baru[id].aktif = masuk.aktif === true;
+          if (baru[id].aktif && (!baru[id].key || !baru[id].model))
+            throw new Ralat(400, `Isi API key dan model ${id === 'openai' ? 'OpenAI' : 'Claude'} sebelum hidupkan.`);
+        }
+        Object.assign(ai, { aktif: b.aktif === true, susunan, hadHarian: b.hadHarian, penyedia: baru });
+        stor.simpan();
+        return tetapan();
+      }
+      case '/api/model': {
+        const id = b.id as IdPenyedia;
+        if (!PENYEDIA.includes(id)) throw new Ralat(400, 'Penyedia tidak sah.');
+        const tersimpan = stor.data.ai.penyedia[id].key;
+        const key = b.key ? teks(b.key, 'API key', 500).trim() : tersimpan && stor.buka(id, tersimpan);
+        if (!key) throw new Ralat(400, 'Isi API key dahulu.');
+        try {
+          return { model: await senaraiModel(f, id, key) };
+        } catch (e) {
+          const kod = /^HTTP (\d+)$/.exec(e instanceof Error ? e.message : '')?.[1];
+          throw new Ralat(502, kod === '401' ? 'API key ditolak oleh penyedia.' : `Sambungan gagal${kod ? ` (HTTP ${kod})` : ''}.`);
+        }
+      }
+    }
+    throw new Ralat(404, 'Tidak dijumpai.');
+  }
+
+  function fail(res: ServerResponse, laluan: string) {
+    const akar = resolve(opt.web);
+    let sasaran = resolve(akar, `.${laluan === '/' ? '/index.html' : laluan}`);
+    if (!sasaran.startsWith(akar + sep) || !existsSync(sasaran) || !statSync(sasaran).isFile()) {
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Tidak dijumpai. Jalankan "npm run build" jika ini halaman utama.');
+      return;
+    }
+    res.writeHead(200, { 'content-type': JENIS[extname(sasaran)] ?? 'application/octet-stream' });
+    createReadStream(sasaran).pipe(res);
+  }
+
+  return createServer(async (req, res) => {
+    res.setHeader('x-content-type-options', 'nosniff');
+    res.setHeader('referrer-policy', 'no-referrer');
+    res.setHeader('cache-control', 'no-store');
+    res.setHeader('content-security-policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'");
+    try {
+      // Halang laman lain daripada menggunakan browser keluarga untuk mencapai server ini.
+      const asalUrl = req.headers.origin;
+      if (!HOS.has(hosDari(`http://${req.headers.host}`)) || (asalUrl && !HOS.has(hosDari(asalUrl)))) throw new Ralat(403, 'Hos tidak dibenarkan.');
+      const laluan = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+      if (!laluan.startsWith('/api/')) return fail(res, laluan);
+      const hasil = await api(req, res, laluan);
+      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(hasil));
+    } catch (e) {
+      const kod = e instanceof Ralat ? e.kod : e instanceof URIError ? 400 : 500;
+      if (kod === 500) console.error(e);
+      if (res.headersSent) return void res.destroy();
+      res.writeHead(kod, { 'content-type': 'application/json' }).end(JSON.stringify({ ralat: kod === 500 ? 'Ada masalah pada server.' : (e as Error).message }));
+    }
+  });
+}

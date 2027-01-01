@@ -11,6 +11,9 @@
 ## Fasa
 - [x] 1. Repo asas dan GitHub
 - [ ] 2. Kelas virtual: pelajaran, latihan, tutor AI
+  - [x] Versi tempatan: 3 pelajaran BM contoh, latihan, karangan, tutor contoh, panel ibu bapa
+  - [ ] Semak syarat penyedia AI, kemudian uji dengan key sebenar
+  - [ ] Semakan kandungan oleh ibu bapa dan tambah pelajaran
 - [ ] 3. Login, profil anak, rekod jam, dashboard ibu bapa
 - [ ] 4. Agent PC: lock/unlock
 - [ ] 5. Auto-update, offline, notifikasi
@@ -43,6 +46,3 @@
 
 ## Belum diputuskan
 - Jam wajib sehari dan cara kesan anak aktif belajar
-
-## Sebelum bina web app
-- Pasang Node LTS semasa (PC utama masih v14).

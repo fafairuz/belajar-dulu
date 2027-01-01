@@ -9,7 +9,10 @@ Ibu bapa pantau dan urus dari web app.
 Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 
 ## Struktur (folder dibuat bila fasanya bermula)
-- `web/` - web app/PWA (React)
+- `web/` - web app (React + Vite)
+- `server/` - server tempatan (Node, TypeScript tanpa langkah build)
+- `content/` - pelajaran contoh sahaja; kandungan sebenar di `data/content/`
+- `data/` - data keluarga dan key yang disulitkan; tidak masuk git
 - `supabase/` - skema database dan polisi akses
 - `agent/` - agent Windows (C#/.NET)
 - `docs/` - plan dan keputusan
@@ -26,6 +29,6 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 ## Cara kerja
 - Mula dengan `git pull`. Satu branch untuk satu kerja, kemudian PR ke `main`.
 - Jangan dua orang/AI ubah fail yang sama serentak.
-- Jalankan test sebelum PR. Nyatakan apa yang belum diuji.
+- Jalankan `npm run typecheck`, `npm test` dan `npm run build` sebelum PR. Nyatakan apa yang belum diuji.
 - Kemas kini status dalam `docs/PLAN.md` bila kerja siap atau keputusan berubah.
 - Balas pengguna dalam Bahasa Melayu santai.

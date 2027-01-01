@@ -17,3 +17,6 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+
+# Data keluarga, key yang disulitkan dan skema jawapan sebenar
+/data/
