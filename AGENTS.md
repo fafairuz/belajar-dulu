@@ -11,6 +11,7 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 ## Struktur (folder dibuat bila fasanya bermula)
 - `web/` - web app (React + Vite)
 - `server/` - server tempatan (Node, TypeScript tanpa langkah build)
+- `awan/` - versi internet: Cloudflare Worker yang guna semula `server/api.ts`
 - `content/` - pelajaran dan soalan, termasuk jawapan; dikongsi melalui git
 - `data/` - data keluarga dan key yang disulitkan; tidak masuk git
 - `supabase/` - skema database dan polisi akses
@@ -19,11 +20,11 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 
 ## Peraturan
 - Jangan commit API key, password atau token. Guna `.env`; senaraikan nama sahaja dalam `.env.example`.
-- Kunci `service_role` Supabase tidak boleh ada dalam web app atau agent.
+- Kunci rahsia Supabase (`sb_secret_...` atau `service_role`) hanya dalam secret Cloudflare; tidak boleh ada dalam web app atau agent.
 - Jangan commit data sebenar anak (nama, rekod, gambar).
 - Ikut topik dan kemahiran buku teks, tetapi tulis petikan dan soalan asli.
   Jangan commit PDF, gambar atau teks buku teks: ada hak cipta, dan halaman DELIMa bertanda air email murid.
-- Setiap jadual Supabase mesti ada Row Level Security.
+- Setiap jadual Supabase mesti ada Row Level Security. Ubah skema dengan fail baharu dalam `supabase/migrations/`, bukan edit fail lama.
 - Kemajuan disimpan mengikut profil anak; jangan campurkan antara profil.
 - Setiap soalan ada `tahun`. Set latihan mendahulukan asas tahun sebelumnya (lihat `server/latihan.ts`).
 - Jam belajar disahkan di server, bukan dipercayai dari client.

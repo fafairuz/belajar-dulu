@@ -98,7 +98,7 @@ function SenaraiAnak({ profil, kemas }: { profil: Anak[]; kemas: (t: Tetapan) =>
   );
 }
 
-function Panel({ keluar }: { keluar: () => void }) {
+function Panel({ keluar, awan }: { keluar: () => void; awan: boolean }) {
   const [t, setT] = useState<Tetapan | null>(null);
   const [b, setB] = useState<Borang | null>(null);
   const [model, setModel] = useState<Partial<Record<IdPenyedia, string[]>>>({});
@@ -163,19 +163,28 @@ function Panel({ keluar }: { keluar: () => void }) {
         <div role="status">{nota && <p className={nota.ralat ? 'ralat' : 'maklum betul'}>{nota.teks}</p>}</div>
         <button className="btn utama-btn">Simpan tetapan</button>
       </form>
+      {awan && (
+        <section className="peranti">
+          <h2>Peranti ini</h2>
+          <p className="sub">Selepas dikeluarkan, ibu atau ayah perlu login Google semula di sini. Kemajuan anak tidak hilang.</p>
+          <button type="button" className="btn" onClick={() => api('peranti/keluar', {}).then(() => location.replace('/'), gagal)}>Keluarkan peranti ini</button>
+        </section>
+      )}
     </>
   );
 }
 
+type Status = { adaIbuBapa: boolean; ibuBapa: boolean; awan: boolean };
+
 export function IbuBapa() {
-  const [s, setS] = useState<{ adaIbuBapa: boolean; ibuBapa: boolean } | null>(null);
+  const [s, setS] = useState<Status | null>(null);
   const [ralat, setRalat] = useState('');
-  const muat = () => { api<{ adaIbuBapa: boolean; ibuBapa: boolean }>('status').then(setS, (e) => setRalat(mesejRalat(e))); };
+  const muat = () => { api<Status>('status').then(setS, (e) => setRalat(mesejRalat(e))); };
   useEffect(muat, []);
   return (
     <main className="panel">
       <div className="bar"><Logo /><a className="btn kecil" href="#/">Kembali ke kelas</a></div>
-      {ralat ? <p className="ralat" role="alert">{ralat}</p> : !s ? <p>Memuatkan…</p> : s.ibuBapa ? <Panel keluar={muat} /> : <Masuk baru={!s.adaIbuBapa} siap={muat} />}
+      {ralat ? <p className="ralat" role="alert">{ralat}</p> : !s ? <p>Memuatkan…</p> : s.ibuBapa ? <Panel keluar={muat} awan={s.awan} /> : <Masuk baru={!s.adaIbuBapa} siap={muat} />}
     </main>
   );
 }

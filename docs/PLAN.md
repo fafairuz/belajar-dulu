@@ -6,7 +6,12 @@
 - Yang tidak masuk repo: key, signing key, private key CA, data anak, halaman buku teks.
 - Pelajaran dan jawapan masuk git supaya semua laptop keluarga dapat kandungan yang sama.
   Risiko diterima: sesiapa yang membaca repo public boleh melihat jawapan.
-- Cadangan stack: React PWA di Cloudflare Pages, Supabase, agent C#/.NET.
+- Stack: React dan API dalam satu Cloudflare Worker, Supabase (Postgres dan login Google), agent C#/.NET.
+- Browser tidak pernah bercakap terus dengan database. Hanya Worker ada kunci Supabase, dan semua jadual
+  tertutup kepada `anon` dan `authenticated`.
+- Ibu bapa login Google sekali pada setiap peranti (90 hari); hanya email dalam jadual `ahli` diterima.
+  Anak tidak perlu email. Ruang ibu bapa masih ada kata laluan sendiri, sah 2 jam pada peranti itu sahaja.
+- Versi PC (`npm start`) kekal untuk guna tanpa internet; datanya tidak disegerakkan dengan versi internet.
 - API key AI hanya di server; web app tidak memanggil penyedia AI terus.
 - Jam belajar dan jawapan disahkan di server.
 
@@ -24,6 +29,10 @@
   - [ ] Semak syarat penyedia AI, kemudian uji dengan key sebenar
   - [ ] Semakan kandungan oleh ibu bapa dan tambah pelajaran
 - [ ] 3. Login dan profil dalam talian, rekod jam, dashboard ibu bapa dari telefon
+  - [x] Skema Supabase, Worker dan login Google; diuji tempatan dengan Postgres sebenar dan login palsu
+  - [x] Akaun didaftarkan dan app dipasang di Cloudflare (`docs/AWAN.md`)
+  - [ ] Uji login Google sebenar pada telefon dan laptop kedua
+  - [ ] Rekod jam belajar
 - [ ] 4. Agent PC: lock/unlock
 - [ ] 5. Auto-update, offline, notifikasi
 
@@ -48,6 +57,10 @@
 - Jika penyedia pertama gagal, cuba yang seterusnya yang dihidupkan.
 - Key disulitkan di server dan tidak dipaparkan semula selepas disimpan.
 - Ada had guna harian. Jangan hantar nama atau data peribadi anak kepada AI.
+- Tutor terhad kepada pelajaran semasa, maksud perkataan dan pengetahuan am sekolah rendah. Soalan luar topik
+  atau yang menyebut bahaya dibalas dengan teks tetap daripada server, bukan ayat AI.
+- Model OpenAI: `gpt-6-luna` (Januari 2027). `gpt-4o` dan `gpt-4o-mini` ditutup pada 14 Januari 2027.
+- Key diisi sekali dalam versi internet dan dipakai oleh semua peranti keluarga. Key tidak dihantar ke peranti.
 - Semak syarat penyedia tentang pengguna bawah umur sebelum guna API sebenar.
 
 ## Nota untuk fasa 4 (belum dibina)

@@ -1,62 +1,15 @@
-import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import { asal, type Data, type RekodSoalan, type Simpanan } from './data.ts';
 
-export const PENYEDIA = ['openai', 'claude'] as const;
-export type IdPenyedia = (typeof PENYEDIA)[number];
-export type Penyedia = { aktif: boolean; model: string; key: string | null };
-export type RekodSoalan = {
-  cubaan: number;
-  /** Cubaan dalam set semasa sahaja. */
-  cubaanSet: number;
-  betul: boolean;
-  /** Keputusan cubaan pertama sekali. Kekal walaupun latihan diulang. */
-  pertama: boolean;
-  /** Salah berturut-turut sejak rehat terakhir. */
-  salah: number;
-  rehatHingga: number;
-  rehatKali: number;
-};
+const hash = (kata: string, garam: string) => scryptSync(kata, Buffer.from(garam, 'hex'), 32);
 
-export type RekodPelajaran = { soalan: Record<string, RekodSoalan>; set: string[]; siap: number; bintang: number };
-export type Profil = { id: string; nama: string; tahun: number; wau: number };
-
-export type Data = {
-  ibuBapa: { garam: string; hash: string } | null;
-  ai: {
-    aktif: boolean;
-    susunan: IdPenyedia[];
-    hadHarian: number;
-    penyedia: Record<IdPenyedia, Penyedia>;
-    guna: { tarikh: string; kali: number };
-    ralatAkhir: string | null;
-  };
-  profil: Profil[];
-  /** id profil, kemudian id pelajaran. */
-  kemajuan: Record<string, Record<string, RekodPelajaran>>;
-};
-
-const asal = (): Data => ({
-  ibuBapa: null,
-  ai: {
-    aktif: false,
-    susunan: ['openai', 'claude'],
-    hadHarian: 50,
-    penyedia: {
-      openai: { aktif: false, model: '', key: null },
-      claude: { aktif: false, model: '', key: null },
-    },
-    guna: { tarikh: '', kali: 0 },
-    ralatAkhir: null,
-  },
-  profil: [],
-  kemajuan: {},
-});
-
-export class Stor {
+export class Stor implements Simpanan {
   data: Data;
   private fail: string;
-  private kunci: Buffer;
+  kunci: Buffer;
 
   constructor(folder: string) {
     mkdirSync(folder, { recursive: true });
@@ -92,17 +45,26 @@ export class Stor {
     renameSync(`${this.fail}.tmp`, this.fail);
   }
 
-  sulit(id: IdPenyedia, teks: string): string {
-    const iv = randomBytes(12);
-    const c = createCipheriv('aes-256-gcm', this.kunci, iv).setAAD(Buffer.from(id));
-    const isi = Buffer.concat([c.update(teks, 'utf8'), c.final()]);
-    return Buffer.concat([iv, c.getAuthTag(), isi]).toString('base64');
-  }
-
-  buka(id: IdPenyedia, sulit: string): string {
-    const b = Buffer.from(sulit, 'base64');
-    const d = createDecipheriv('aes-256-gcm', this.kunci, b.subarray(0, 12)).setAAD(Buffer.from(id));
-    d.setAuthTag(b.subarray(12, 28));
-    return Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8');
-  }
+  baca = async () => structuredClone(this.data);
+  ubah = async <T>(f: (d: Data) => T): Promise<T> => {
+    const baru = structuredClone(this.data);
+    const hasil = f(baru);
+    if (!isDeepStrictEqual(baru, this.data)) {
+      this.data = baru;
+      this.simpan();
+    }
+    return hasil;
+  };
+  adaKata = async () => !!this.data.ibuBapa;
+  tetapKata = async (kata: string) => {
+    if (this.data.ibuBapa) return false;
+    const garam = randomBytes(16).toString('hex');
+    this.data.ibuBapa = { garam, hash: hash(kata, garam).toString('hex') };
+    this.simpan();
+    return true;
+  };
+  semakKata = async (kata: string) => {
+    const akaun = this.data.ibuBapa;
+    return !!akaun && timingSafeEqual(hash(kata, akaun.garam), Buffer.from(akaun.hash, 'hex'));
+  };
 }

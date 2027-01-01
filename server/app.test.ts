@@ -213,6 +213,24 @@ test('OpenAI digunakan dahulu, jawapan skema dan data hubungan tidak dihantar', 
   assert.ok(!p.badan.instructions.includes(SEMUA[6].soalan[0].terang), 'penerangan jawapan tidak dihantar');
 });
 
+test('balasan luar topik atau bahaya digantikan dengan teks tetap', async (t) => {
+  let balas = 'LUAR_TOPIK';
+  const a = await mula(t, () => openai(balas));
+  const profil = await a.murid();
+  await a.hantar('/api/tetapan', tetapan());
+  const tutor = async () => (await a.hantar('/api/tutor', { ...tanya, profil })).isi.teks as string;
+  assert.match(await tutor(), /^Tutor hanya boleh bantu tentang pelajaran ini/);
+  assert.match(a.panggilan.at(-1)!.badan.instructions, /LUAR_TOPIK[\s\S]*BAHAYA/);
+  balas = 'Jawapannya ialah permainan video. LUAR_TOPIK';
+  assert.ok(!(await tutor()).includes('permainan'));
+  balas = 'BAHAYA';
+  assert.match(await tutor(), /Talian Kasih 15999/);
+  balas = 'LUAR_TOPIK';
+  assert.match((await a.hantar('/api/karangan', { profil, pelajaran: 'adjektif-cara-perasaan', karangan: 'x' })).isi.teks, /belum ikut tajuk/);
+  balas = 'Cuba cari warna.';
+  assert.equal(await tutor(), balas);
+});
+
 test('gagal OpenAI beralih ke Claude; susunan boleh diterbalikkan', async (t) => {
   const a = await mula(t, (p) => (p.url.includes('openai') ? new Response('kunci-openai', { status: 429 }) : claude('Dari Claude')));
   const profil = await a.murid();
