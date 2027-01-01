@@ -21,5 +21,6 @@ Server hanya boleh dicapai dari PC yang sama.
 - Semasa mengubah kod: jalankan `npm run dev:server` dan `npm run dev:web` serentak.
 - Data, kata laluan (hash) dan key AI (disulitkan) ada dalam `data/`, yang tidak masuk git.
   Sandarkan `stor.json` dan `induk.key` bersama.
-- Pelajaran sendiri: letak fail JSON dalam `data/content/` ikut bentuk `content/contoh.json`, kemudian mulakan semula server.
+- Pelajaran baharu: tambah fail JSON dalam `content/` ikut bentuk `content/contoh.json`, kemudian mulakan semula server.
+  Fail dalam `data/content/` juga dibaca, tetapi tidak masuk git.
 - Lupa kata laluan: hentikan server, tukar `ibuBapa` dalam `data/stor.json` kepada `null`, kemudian tetapkan semula.

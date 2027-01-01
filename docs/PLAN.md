@@ -3,7 +3,9 @@
 ## Keputusan
 - Mula dengan kelas virtual berbantukan AI. Lock PC dibuat kemudian.
 - Repo public, format SHA-1. Keselamatan tidak bergantung pada kod yang disembunyikan.
-- Yang tidak masuk repo: key, signing key, private key CA, skema jawapan, data anak.
+- Yang tidak masuk repo: key, signing key, private key CA, data anak, halaman buku teks.
+- Pelajaran dan jawapan masuk git supaya semua laptop keluarga dapat kandungan yang sama.
+  Risiko diterima: sesiapa yang membaca repo public boleh melihat jawapan.
 - Cadangan stack: React PWA di Cloudflare Pages, Supabase, agent C#/.NET.
 - API key AI hanya di server; web app tidak memanggil penyedia AI terus.
 - Jam belajar dan jawapan disahkan di server.
@@ -26,8 +28,7 @@
 - Sengaja salah tidak memberi kelebihan: jawapan tidak pernah ditunjukkan, soalan berehat 5 minit
   selepas 3 kali salah, dan markah cubaan pertama kekal walaupun latihan diulang.
 - Fasa 3: jam belajar dikira daripada kemajuan sebenar; masa meneka atau berehat tidak dikira.
-- Latihan sebenar ikut topik buku teks sekolah anak, dengan ayat dan soalan asli. Disimpan di `data/content/`;
-  petikan atau gambar buku teks tidak masuk repo public.
+- Latihan sebenar ikut topik buku teks sekolah anak, dengan ayat dan soalan asli. Disimpan di `content/`.
 - Jawapan objektif disemak oleh kod server, bukan AI. AI beri komen untuk karangan.
 - Kelas tetap berfungsi bila AI dimatikan atau gagal.
 

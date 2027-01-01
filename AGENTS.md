@@ -11,7 +11,7 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 ## Struktur (folder dibuat bila fasanya bermula)
 - `web/` - web app (React + Vite)
 - `server/` - server tempatan (Node, TypeScript tanpa langkah build)
-- `content/` - pelajaran contoh sahaja; kandungan sebenar di `data/content/`
+- `content/` - pelajaran dan soalan, termasuk jawapan; dikongsi melalui git
 - `data/` - data keluarga dan key yang disulitkan; tidak masuk git
 - `supabase/` - skema database dan polisi akses
 - `agent/` - agent Windows (C#/.NET)
@@ -21,6 +21,8 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 - Jangan commit API key, password atau token. Guna `.env`; senaraikan nama sahaja dalam `.env.example`.
 - Kunci `service_role` Supabase tidak boleh ada dalam web app atau agent.
 - Jangan commit data sebenar anak (nama, rekod, gambar).
+- Ikut topik dan kemahiran buku teks, tetapi tulis petikan dan soalan asli.
+  Jangan commit PDF, gambar atau teks buku teks: ada hak cipta, dan halaman DELIMa bertanda air email murid.
 - Setiap jadual Supabase mesti ada Row Level Security.
 - Jam belajar disahkan di server, bukan dipercayai dari client.
 - Jangan rekod keystroke atau screenshot.
