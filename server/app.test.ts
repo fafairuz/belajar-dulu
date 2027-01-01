@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { buatApp } from './app.ts';
+import { pilihSet } from './latihan.ts';
 import { Stor } from './stor.ts';
 import { tapis } from './tutor.ts';
 
@@ -36,7 +37,12 @@ async function mula(t: TestContext, balas: (p: Panggilan) => Response = () => ne
     const teks = await r.text();
     return { kod: r.status, teks, isi: r.headers.get('content-type')?.includes('json') ? JSON.parse(teks) : null };
   };
-  return { data, port, hantar, panggilan, tanpaSesi: () => { cookie = ''; } };
+  /** Tetapkan ibu bapa, tambah seorang murid dan pulangkan id profilnya. */
+  const murid = async (tahun = 5) => {
+    await hantar('/api/ibubapa/mula', { kata: 'rahsia-ujian' });
+    return (await hantar('/api/profil', { nama: 'Ujian', tahun, wau: 1 })).isi.profil.at(-1).id as string;
+  };
+  return { data, port, hantar, panggilan, murid };
 }
 const openai = (teks: string) => Response.json({ output: [{ type: 'reasoning' }, { content: [{ type: 'output_text', text: teks }] }] });
 const claude = (teks: string) => Response.json({ content: [{ type: 'text', text: teks }] });
@@ -45,58 +51,116 @@ const tetapan = (lain: object = {}) => ({
   penyedia: { openai: { aktif: true, model: 'm-o', key: 'kunci-openai' }, claude: { aktif: true, model: 'm-c', key: 'kunci-claude' } },
   ...lain,
 });
+const SEMUA: any[] = JSON.parse(readFileSync(join(KANDUNGAN, 'bm-tahun-4-5.json'), 'utf8'));
+const jawapanBagi = (p: string, s: string): string => SEMUA.find((x) => x.id === p).soalan.find((x: any) => x.id === s).jawapan[0];
 const tanya = { pelajaran: 'kata-adjektif', soalan: 'a1', mesej: 'Apa maksudnya?', sejarah: [] };
 
 test('murid tidak menerima jawapan, petunjuk atau penerangan awal', async (t) => {
-  const { hantar } = await mula(t);
-  const r = await hantar('/api/pelajaran');
-  assert.equal(r.isi.length, 3);
+  const { hantar, murid } = await mula(t);
+  const r = await hantar(`/api/pelajaran?profil=${await murid()}`);
+  assert.equal(r.isi.length, 7);
   for (const medan of ['"jawapan"', '"petunjuk"', '"terang"']) assert.ok(!r.teks.includes(medan), medan);
 });
 
-test('semua soalan contoh boleh dijawab mengikut skema', async (t) => {
-  const { hantar } = await mula(t);
-  for (const p of JSON.parse(readFileSync(join(KANDUNGAN, 'contoh.json'), 'utf8'))) {
-    let akhir;
-    for (const s of p.soalan) akhir = await hantar('/api/jawab', { pelajaran: p.id, soalan: s.id, jawapan: `  ${s.jawapan[0].toUpperCase()}. ` });
-    assert.equal(akhir!.isi.kemajuan.betul, 5);
+test('kandungan: jawapan ada dalam pilihan, petunjuk tidak menyebut jawapan isi, tiada id berulang', () => {
+  assert.equal(new Set(SEMUA.flatMap((p) => p.soalan.map((s: any) => s.id))).size, SEMUA.flatMap((p) => p.soalan).length);
+  for (const p of SEMUA) for (const s of p.soalan) {
+    if (s.pilihan) {
+      assert.equal(new Set(s.pilihan).size, 4, s.id);
+      assert.equal(s.pilihan.filter((x: string) => s.jawapan.includes(x)).length, 1, s.id);
+    } else assert.ok(!new RegExp(`\\b${s.jawapan[0]}\\b`, 'i').test(s.petunjuk), s.id);
   }
+});
+
+test('semua set boleh disiapkan dan memberi tiga bintang jika betul terus', async (t) => {
+  const { hantar, murid } = await mula(t);
+  const profil = await murid();
+  for (const p of (await hantar(`/api/pelajaran?profil=${profil}`)).isi) {
+    let akhir;
+    for (const s of p.soalan) akhir = await hantar('/api/jawab', { profil, pelajaran: p.id, soalan: s.id, jawapan: `  ${jawapanBagi(p.id, s.id).toUpperCase()} ` });
+    assert.deepEqual([akhir!.isi.kemajuan.betul, akhir!.isi.kemajuan.siap, akhir!.isi.kemajuan.bintang], [8, 1, 3], p.id);
+  }
+});
+
+test('asas dahulu: set pertama banyak soalan Tahun 4, naik selepas asas kukuh, kekal jika lemah', () => {
+  const p = SEMUA.find((x) => x.id === 'kata-nama');
+  const kira = (rekod?: any) => {
+    const set = pilihSet(p, 5, rekod).map((id) => p.soalan.find((s: any) => s.id === id).tahun);
+    assert.deepEqual(set, [...set].sort(), 'asas didahulukan');
+    assert.equal(set.length, 8);
+    return set.filter((x) => x === 4).length;
+  };
+  const rekod = (pertama: boolean) => ({ set: [], siap: 1, bintang: 1, soalan: Object.fromEntries(p.soalan.filter((s: any) => s.tahun === 4).map((s: any) => [s.id, { cubaan: 1, pertama }])) });
+  assert.equal(kira(), 6);
+  assert.equal(kira(rekod(false)), 6);
+  assert.equal(kira(rekod(true)), 4);
+});
+
+test('profil berasingan: kemajuan tidak bercampur dan tahun menentukan kandungan', async (t) => {
+  const { hantar, murid } = await mula(t);
+  const abang = await murid(5);
+  const adik = await murid(4);
+  const kecil = await murid(3);
+  const senarai = async (id: string) => (await hantar(`/api/pelajaran?profil=${id}`)).isi;
+  const p = (await senarai(abang))[0];
+  await hantar('/api/jawab', { profil: abang, pelajaran: p.id, soalan: p.soalan[0].id, jawapan: jawapanBagi(p.id, p.soalan[0].id) });
+  assert.equal((await senarai(abang))[0].kemajuan.betul, 1);
+  const milikAdik = await senarai(adik);
+  assert.equal(milikAdik[0].kemajuan.betul, 0);
+  assert.ok(milikAdik.every((x: any) => x.soalan.every((s: any) => s.tahun === 4) && x.nota.every((n: any) => n.tahun === 4)));
+  assert.equal((await senarai(kecil)).length, 0);
+  assert.equal((await hantar('/api/pelajaran?profil=tiada')).kod, 404);
+
+  await hantar('/api/profil/buang', { id: abang });
+  assert.equal((await hantar(`/api/pelajaran?profil=${abang}`)).kod, 404);
+  assert.equal((await hantar('/api/profil')).isi.length, 2);
+});
+
+test('hanya ibu bapa boleh menambah, mengubah atau membuang profil', async (t) => {
+  const { hantar, murid } = await mula(t);
+  const id = await murid();
+  assert.equal((await hantar('/api/profil', { nama: 'X', tahun: 9, wau: 0 })).kod, 400);
+  await hantar('/api/ibubapa/keluar', {});
+  assert.equal((await hantar('/api/profil', { nama: 'X', tahun: 5, wau: 0 })).kod, 401);
+  assert.equal((await hantar('/api/profil/buang', { id })).kod, 401);
 });
 
 test('sengaja salah: jawapan tidak ditunjukkan, soalan berehat, rekod pertama kekal', async (t) => {
   let masa = Date.now();
-  const { hantar } = await mula(t, undefined, () => masa);
-  const j = (jawapan: string, soalan = 'b1') => hantar('/api/jawab', { pelajaran: 'imbuhan-men', soalan, jawapan });
-  for (let i = 0; i < 3; i++) assert.ok(!(await j('mensapu')).teks.includes('menyapu'), 'jawapan tidak bocor');
-
-  const semasaRehat = await j('menyapu');
-  assert.equal(semasaRehat.isi.betul, false, 'tidak disemak semasa rehat');
-  assert.equal(semasaRehat.isi.kemajuan.soalan.b1.cubaan, 3);
-  assert.equal((await hantar('/api/ulang', { pelajaran: 'imbuhan-men' })).kod, 409, 'ulang tidak boleh melangkau rehat');
-
+  const { hantar, murid } = await mula(t, undefined, () => masa);
+  const profil = await murid();
+  const ambil = async () => (await hantar(`/api/pelajaran?profil=${profil}`)).isi.find((x: any) => x.id === 'kata-nama');
+  const set = (await ambil()).soalan.map((s: any) => s.id) as string[];
+  const j = (soalan: string, jawapan = jawapanBagi('kata-nama', soalan)) => hantar('/api/jawab', { profil, pelajaran: 'kata-nama', soalan, jawapan });
+  const a = set[0];
+  for (let i = 0; i < 3; i++) assert.equal((await j(a, 'salah')).isi.betul, false);
+  assert.equal((await j(a)).isi.betul, false, 'tidak disemak semasa rehat');
+  assert.equal((await hantar('/api/ulang', { profil, pelajaran: 'kata-nama' })).kod, 409, 'ulang tidak boleh melangkau rehat');
   masa += 5 * 60 * 1000;
-  for (let i = 0; i < 3; i++) await j('mensapu');
-  assert.equal((await j('x')).isi.kemajuan.soalan.b1.rehatKali, 2);
-  masa += 5 * 60 * 1000;
-  assert.equal((await j('menyapu')).isi.betul, true);
-
-  for (const [id, jwp] of [['b2', 'menulis'], ['b3', 'membaca'], ['b4', 'mengecat'], ['b5', 'memasak']]) await j(jwp, id);
-  const ulang = await hantar('/api/ulang', { pelajaran: 'imbuhan-men' });
-  assert.equal(ulang.isi.betul, 0);
-  const akhir = await j('menyapu');
-  assert.equal(akhir.isi.betul, true);
-  assert.equal(akhir.isi.kemajuan.pertama, 4, 'mengulang tidak menaikkan markah cubaan pertama');
+  let akhir;
+  for (const id of set) akhir = await j(id);
+  assert.equal(akhir!.isi.kemajuan.siap, 1);
+  assert.equal(akhir!.isi.kemajuan.pertama, 7, 'soalan yang sengaja salah tidak dikira cubaan pertama');
+  assert.equal(akhir!.isi.kemajuan.rehat, 1);
+  const ulang = await hantar('/api/ulang', { profil, pelajaran: 'kata-nama' });
+  assert.equal(ulang.isi.kemajuan.betul, 0);
+  const baru = ulang.isi.soalan.map((s: any) => s.id) as string[];
+  assert.ok(['n1','n2','n3','n4','n5','n6','n7','n8','n9','n10'].filter((x) => !set.includes(x)).every((x) => baru.includes(x)), 'soalan belum dilihat didahulukan');
+  assert.equal((await j(set.find((x) => !baru.includes(x))!)).kod, 404, 'soalan luar set ditolak');
 });
 
-test('rekod versi lama boleh dibuka', () => {
+test('rekod sebelum ada profil dipindahkan, bukan dibuang', () => {
   const data = mkdtempSync(join(tmpdir(), 'bd-'));
   try {
     const s = new Stor(data);
-    (s.data.kemajuan as any).x = { terbaik: 1, soalan: { a: { cubaan: 1, betul: true, ditunjuk: false }, b: { cubaan: 3, betul: false, ditunjuk: true } } };
+    const d = s.data as any;
+    delete d.profil;
+    d.kemajuan = { 'kata-adjektif': { soalan: { a1: { cubaan: 1, betul: true }, a2: { cubaan: 3, betul: false } } } };
     s.simpan();
-    const r = new Stor(data).data.kemajuan.x.soalan;
-    assert.equal(r.a.pertama, true);
-    assert.deepEqual(r.b, { cubaan: 3, betul: false, pertama: false, salah: 0, rehatHingga: 0, rehatKali: 0 });
+    const baru = new Stor(data).data;
+    assert.equal(baru.profil[0].nama, 'Rekod lama');
+    assert.equal(baru.kemajuan.lama['kata-adjektif'].soalan.a1.pertama, true);
+    assert.equal(baru.kemajuan.lama['kata-adjektif'].soalan.a2.cubaan, 3);
   } finally { rmSync(data, { recursive: true, force: true }); }
 });
 
@@ -126,16 +190,17 @@ test('lima kata laluan salah mengunci log masuk', async (t) => {
 
 test('AI dimatikan: tutor contoh menjawab tanpa memanggil internet', async (t) => {
   const a = await mula(t);
-  assert.equal((await a.hantar('/api/tutor', tanya)).isi.sumber, 'contoh');
-  assert.equal((await a.hantar('/api/karangan', { pelajaran: 'kata-adjektif', karangan: 'kucing saya comel' })).isi.sumber, 'contoh');
+  const profil = await a.murid();
+  assert.equal((await a.hantar('/api/tutor', { ...tanya, profil })).isi.sumber, 'contoh');
+  assert.equal((await a.hantar('/api/karangan', { profil, pelajaran: 'kata-adjektif', karangan: 'kucing saya comel' })).isi.sumber, 'contoh');
   assert.equal(a.panggilan.length, 0);
 });
 
 test('OpenAI digunakan dahulu, jawapan skema dan data hubungan tidak dihantar', async (t) => {
   const a = await mula(t, () => openai('Cuba cari warna.'));
-  await a.hantar('/api/ibubapa/mula', { kata: 'rahsia-ujian' });
+  const profil = await a.murid();
   await a.hantar('/api/tetapan', tetapan());
-  const r = await a.hantar('/api/tutor', { ...tanya, mesej: 'email saya ali@contoh.my, tel 012-345 6789' });
+  const r = await a.hantar('/api/tutor', { ...tanya, profil, mesej: 'email saya ali@contoh.my, tel 012-345 6789' });
   assert.deepEqual(r.isi, { teks: 'Cuba cari warna.', sumber: 'ai' });
   const [p] = a.panggilan;
   assert.equal(p.url, 'https://api.openai.com/v1/responses');
@@ -148,21 +213,21 @@ test('OpenAI digunakan dahulu, jawapan skema dan data hubungan tidak dihantar', 
 
 test('gagal OpenAI beralih ke Claude; susunan boleh diterbalikkan', async (t) => {
   const a = await mula(t, (p) => (p.url.includes('openai') ? new Response('kunci-openai', { status: 429 }) : claude('Dari Claude')));
-  await a.hantar('/api/ibubapa/mula', { kata: 'rahsia-ujian' });
+  const profil = await a.murid();
   await a.hantar('/api/tetapan', tetapan());
-  assert.equal((await a.hantar('/api/tutor', tanya)).isi.teks, 'Dari Claude');
+  assert.equal((await a.hantar('/api/tutor', { ...tanya, profil })).isi.teks, 'Dari Claude');
   assert.equal(a.panggilan.length, 2);
   await a.hantar('/api/tetapan', tetapan({ susunan: ['claude', 'openai'] }));
-  await a.hantar('/api/tutor', tanya);
+  await a.hantar('/api/tutor', { ...tanya, profil });
   assert.ok(a.panggilan[2].url.includes('anthropic'));
   assert.equal(a.panggilan.length, 3);
 });
 
 test('semua penyedia gagal: kembali ke tutor contoh dan ralat tidak membocorkan key', async (t) => {
   const a = await mula(t, () => new Response('salah: kunci-openai', { status: 401 }));
-  await a.hantar('/api/ibubapa/mula', { kata: 'rahsia-ujian' });
+  const profil = await a.murid();
   await a.hantar('/api/tetapan', tetapan());
-  assert.equal((await a.hantar('/api/tutor', tanya)).isi.sumber, 'contoh');
+  assert.equal((await a.hantar('/api/tutor', { ...tanya, profil })).isi.sumber, 'contoh');
   const r = await a.hantar('/api/tetapan');
   assert.equal(r.isi.ralatAkhir, 'claude: HTTP 401');
   assert.ok(!r.teks.includes('kunci-openai'));
@@ -170,9 +235,9 @@ test('semua penyedia gagal: kembali ke tutor contoh dan ralat tidak membocorkan 
 
 test('had harian menghentikan panggilan AI', async (t) => {
   const a = await mula(t, () => openai('ok'));
-  await a.hantar('/api/ibubapa/mula', { kata: 'rahsia-ujian' });
+  const profil = await a.murid();
   await a.hantar('/api/tetapan', tetapan({ hadHarian: 2 }));
-  const r = await Promise.all([1, 2, 3, 4].map(() => a.hantar('/api/tutor', tanya)));
+  const r = await Promise.all([1, 2, 3, 4].map(() => a.hantar('/api/tutor', { ...tanya, profil })));
   assert.equal(r.filter((x) => x.isi.sumber === 'ai').length, 2);
   assert.equal(a.panggilan.length, 2);
 });

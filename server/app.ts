@@ -2,8 +2,9 @@ import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
-import { betulkah, muatPelajaran, untukMurid } from './kandungan.ts';
-import { PENYEDIA, Stor, type IdPenyedia } from './stor.ts';
+import { betulkah, muatPelajaran, untukMurid, type Pelajaran } from './kandungan.ts';
+import { kiraBintang, MIN_SOALAN, pilihSet, sesuai } from './latihan.ts';
+import { PENYEDIA, Stor, type IdPenyedia, type Profil } from './stor.ts';
 import { gunaHariIni, senaraiModel, tanyaTutor, ulasKarangan, type Mesej } from './tutor.ts';
 
 class Ralat extends Error {
@@ -73,16 +74,37 @@ export function buatApp(opt: { data: string; kandungan: string; web: string; fet
     if (!p) throw new Ralat(404, 'Pelajaran tidak dijumpai.');
     return p;
   };
-  const kemajuan = (id: string) => {
-    const r = stor.data.kemajuan[id];
-    const soalan = pelajaran.get(id)!.soalan;
+  const cariProfil = (id: unknown) => {
+    const p = stor.data.profil.find((x) => x.id === id);
+    if (!p) throw new Ralat(404, 'Profil tidak dijumpai.');
+    return p;
+  };
+  const untuk = (profil: Profil) => [...pelajaran.values()].filter((p) => sesuai(p, profil.tahun).length >= MIN_SOALAN);
+  /** Rekod pelajaran dengan set yang sah. Set baharu dipilih jika tiada atau kandungan telah berubah. */
+  const rekod = (profil: Profil, p: Pelajaran) => {
+    const k = ((stor.data.kemajuan[profil.id] ??= {})[p.id] ??= { soalan: {}, set: [], siap: 0, bintang: 0 });
+    const ada = new Set(sesuai(p, profil.tahun).map((s) => s.id));
+    if (!k.set.length || !k.set.every((id) => ada.has(id))) {
+      k.set = pilihSet(p, profil.tahun, k);
+      stor.simpan();
+    }
+    return k;
+  };
+  const kemajuan = (profil: Profil, p: Pelajaran) => {
+    const k = rekod(profil, p);
+    const semua = Object.values(k.soalan);
     return {
-      soalan: r?.soalan ?? {},
-      betul: soalan.filter((s) => r?.soalan[s.id]?.betul).length,
-      pertama: soalan.filter((s) => r?.soalan[s.id]?.pertama).length,
-      jumlah: soalan.length,
+      soalan: Object.fromEntries(k.set.filter((id) => k.soalan[id]).map((id) => [id, k.soalan[id]])),
+      betul: k.set.filter((id) => k.soalan[id]?.betul).length,
+      jumlah: k.set.length,
+      siap: k.siap,
+      bintang: k.bintang,
+      dijawab: semua.filter((r) => r.cubaan).length,
+      pertama: semua.filter((r) => r.pertama).length,
+      rehat: semua.reduce((n, r) => n + r.rehatKali, 0),
     };
   };
+  const hantarPelajaran = (profil: Profil, p: Pelajaran) => ({ ...untukMurid(p, profil.tahun, rekod(profil, p).set), kemajuan: kemajuan(profil, p) });
   const tetapan = () => {
     const { ai } = stor.data;
     return {
@@ -91,15 +113,24 @@ export function buatApp(opt: { data: string; kandungan: string; web: string; fet
         const p = ai.penyedia[id];
         return [id, { aktif: p.aktif, model: p.model, adaKey: !!p.key }];
       })),
-      kemajuan: [...pelajaran.values()].map((p) => ({ id: p.id, tajuk: p.tajuk, ...kemajuan(p.id) })),
+      profil: stor.data.profil.map((x) => ({
+        ...x,
+        kemajuan: untuk(x).map((p) => {
+          const { soalan, ...k } = kemajuan(x, p);
+          return { id: p.id, tajuk: p.tajuk, ...k };
+        }),
+      })),
     };
   };
 
   async function api(req: IncomingMessage, res: ServerResponse, laluan: string): Promise<unknown> {
     const arah = `${req.method} ${laluan}`;
     if (arah === 'GET /api/status') return { adaIbuBapa: !!stor.data.ibuBapa, ibuBapa: ibuBapa(req) };
-    if (arah === 'GET /api/pelajaran')
-      return [...pelajaran.values()].map((p) => ({ ...untukMurid(p), kemajuan: kemajuan(p.id) }));
+    if (arah === 'GET /api/profil') return stor.data.profil;
+    if (arah === 'GET /api/pelajaran') {
+      const profil = cariProfil(new URL(req.url!, 'http://x').searchParams.get('profil'));
+      return untuk(profil).map((p) => hantarPelajaran(profil, p));
+    }
 
     if (arah === 'GET /api/tetapan') {
       if (!ibuBapa(req)) throw new Ralat(401, 'Sila log masuk sebagai ibu bapa.');
@@ -110,32 +141,42 @@ export function buatApp(opt: { data: string; kandungan: string; web: string; fet
 
     switch (laluan) {
       case '/api/jawab': {
+        const profil = cariProfil(b.profil);
         const p = cari(b.pelajaran);
+        const k = rekod(profil, p);
         const s = p.soalan.find((x) => x.id === b.soalan);
-        if (!s) throw new Ralat(404, 'Soalan tidak dijumpai.');
+        if (!s || !k.set.includes(s.id)) throw new Ralat(404, 'Soalan tiada dalam set ini.');
         const jawapan = teks(b.jawapan, 'Jawapan', 300);
-        const k = (stor.data.kemajuan[p.id] ??= { soalan: {} });
-        const r = (k.soalan[s.id] ??= { cubaan: 0, betul: false, pertama: false, salah: 0, rehatHingga: 0, rehatKali: 0 });
+        const r = (k.soalan[s.id] ??= { cubaan: 0, cubaanSet: 0, betul: false, pertama: false, salah: 0, rehatHingga: 0, rehatKali: 0 });
         // Semasa rehat, jawapan tidak disemak langsung supaya cubaan tidak boleh membocorkan apa-apa.
         if (!r.betul && r.rehatHingga <= sekarang()) {
           r.cubaan++;
+          r.cubaanSet++;
           r.betul = betulkah(s, jawapan);
           if (r.cubaan === 1) r.pertama = r.betul;
           r.salah = r.betul ? 0 : r.salah + 1;
           if (r.salah >= MAKS_SALAH) Object.assign(r, { salah: 0, rehatHingga: sekarang() + REHAT_MS, rehatKali: r.rehatKali + 1 });
+          if (r.betul && k.set.every((id) => k.soalan[id]?.betul)) {
+            k.siap++;
+            k.bintang = Math.max(k.bintang, kiraBintang(k.set.filter((id) => k.soalan[id].cubaanSet === 1).length, k.set.length));
+          }
           stor.simpan();
         }
         // Penerangan mengandungi jawapan, jadi hanya dihantar selepas murid menjawab dengan betul.
-        return { betul: r.betul, mesej: r.betul ? s.terang : s.petunjuk, kemajuan: kemajuan(p.id) };
+        return { betul: r.betul, mesej: r.betul ? s.terang : s.petunjuk, kemajuan: kemajuan(profil, p) };
       }
       case '/api/ulang': {
+        const profil = cariProfil(b.profil);
         const p = cari(b.pelajaran);
-        if (kemajuan(p.id).betul < p.soalan.length) throw new Ralat(409, 'Siapkan semua soalan dahulu.');
-        for (const r of Object.values(stor.data.kemajuan[p.id].soalan)) Object.assign(r, { betul: false, salah: 0 });
+        const k = rekod(profil, p);
+        if (!k.set.every((id) => k.soalan[id]?.betul)) throw new Ralat(409, 'Siapkan semua soalan dahulu.');
+        k.set = pilihSet(p, profil.tahun, k);
+        for (const id of k.set) if (k.soalan[id]) Object.assign(k.soalan[id], { betul: false, salah: 0, cubaanSet: 0 });
         stor.simpan();
-        return kemajuan(p.id);
+        return hantarPelajaran(profil, p);
       }
       case '/api/tutor': {
+        const { tahun } = cariProfil(b.profil);
         const p = cari(b.pelajaran);
         const s = p.soalan.find((x) => x.id === b.soalan);
         const mesej = teks(b.mesej, 'Soalan', 500);
@@ -144,10 +185,10 @@ export function buatApp(opt: { data: string; kandungan: string; web: string; fet
           dari: m?.dari === 'tutor' ? 'tutor' : 'murid',
           teks: teks(m?.teks, 'Mesej', 4000),
         }));
-        return tanyaTutor(stor, f, p, s, sejarah, mesej);
+        return tanyaTutor(stor, f, p, tahun, s, sejarah, mesej);
       }
       case '/api/karangan':
-        return ulasKarangan(stor, f, cari(b.pelajaran), teks(b.karangan, 'Karangan', 2000));
+        return ulasKarangan(stor, f, cari(b.pelajaran), cariProfil(b.profil).tahun, teks(b.karangan, 'Karangan', 2000));
 
       case '/api/ibubapa/mula': {
         if (stor.data.ibuBapa) throw new Ralat(409, 'Kata laluan sudah ditetapkan.');
@@ -178,6 +219,24 @@ export function buatApp(opt: { data: string; kandungan: string; web: string; fet
       case '/api/ibubapa/keluar':
         sesi.delete(token(req)!);
         return { ok: true };
+      case '/api/profil': {
+        const nama = teks(b.nama, 'Nama panggilan', 20).trim();
+        if (!Number.isInteger(b.tahun) || b.tahun < 1 || b.tahun > 6) throw new Ralat(400, 'Pilih Tahun 1 hingga 6.');
+        if (!Number.isInteger(b.wau) || b.wau < 0 || b.wau > 5) throw new Ralat(400, 'Pilih satu wau.');
+        const isi = { nama, tahun: b.tahun as number, wau: b.wau as number };
+        if (b.id) Object.assign(cariProfil(b.id), isi);
+        else if (stor.data.profil.length >= 12) throw new Ralat(400, 'Maksimum 12 profil.');
+        else stor.data.profil.push({ id: randomBytes(6).toString('hex'), ...isi });
+        stor.simpan();
+        return tetapan();
+      }
+      case '/api/profil/buang': {
+        const { id } = cariProfil(b.id);
+        stor.data.profil = stor.data.profil.filter((x) => x.id !== id);
+        delete stor.data.kemajuan[id];
+        stor.simpan();
+        return tetapan();
+      }
       case '/api/tetapan': {
         const { ai } = stor.data;
         const susunan = b.susunan as IdPenyedia[];

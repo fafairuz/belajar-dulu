@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, mesejRalat, type IdPenyedia, type Tetapan } from './api.ts';
+import { Bintang, NAMA_WAU, Wau } from './Wau.tsx';
 
 const NAMA: Record<IdPenyedia, string> = { openai: 'OpenAI', claude: 'Claude' };
 type Borang = { aktif: boolean; susunan: IdPenyedia[]; hadHarian: string; penyedia: Record<IdPenyedia, { aktif: boolean; model: string; key: string; buangKey: boolean }> };
@@ -27,8 +28,72 @@ function Masuk({ baru, siap }: { baru: boolean; siap: () => void }) {
       <label>Kata laluan<input type="password" required minLength={baru ? 8 : undefined} autoComplete={baru ? 'new-password' : 'current-password'} value={kata} onChange={(e) => setKata(e.target.value)} /></label>
       {baru && <label>Ulang kata laluan<input type="password" required autoComplete="new-password" value={ulang} onChange={(e) => setUlang(e.target.value)} /></label>}
       {ralat && <p className="ralat" role="alert">{ralat}</p>}
-      <button className="utama-btn">{baru ? 'Simpan kata laluan' : 'Log masuk'}</button>
+      <button className="btn utama-btn">{baru ? 'Simpan kata laluan' : 'Log masuk'}</button>
     </form>
+  );
+}
+
+type Anak = Tetapan['profil'][number];
+type Draf = { id?: string; nama: string; tahun: number; wau: number };
+
+function BorangAnak({ mula, simpan, batal }: { mula: Draf; simpan: (d: Draf) => Promise<void>; batal: () => void }) {
+  const [d, setD] = useState(mula);
+  const [ralat, setRalat] = useState('');
+  return (
+    <form className="borang-anak" onSubmit={(e) => { e.preventDefault(); simpan(d).catch((x) => setRalat(mesejRalat(x))); }}>
+      <label>Nama panggilan<input required maxLength={20} value={d.nama} autoComplete="off" onChange={(e) => setD({ ...d, nama: e.target.value })} /></label>
+      <label>Tahun persekolahan
+        <select value={d.tahun} onChange={(e) => setD({ ...d, tahun: Number(e.target.value) })}>{[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>Tahun {n}</option>)}</select>
+      </label>
+      <fieldset className="pilih-wau"><legend>Wau</legend>
+        {NAMA_WAU.map((n, i) => <label key={n} title={n}><input type="radio" name="wau" checked={d.wau === i} onChange={() => setD({ ...d, wau: i })} aria-label={n} /><Wau jenis={i} /></label>)}
+      </fieldset>
+      {ralat && <p className="ralat" role="alert">{ralat}</p>}
+      <div className="tindakan"><button className="btn utama-btn">{d.id ? 'Simpan profil' : 'Tambah profil'}</button><button type="button" className="btn" onClick={batal}>Batal</button></div>
+    </form>
+  );
+}
+
+function SenaraiAnak({ profil, kemas }: { profil: Anak[]; kemas: (t: Tetapan) => void }) {
+  const [draf, setDraf] = useState<Draf | null>(null);
+  const [buang, setBuang] = useState<string | null>(null);
+  const [ralat, setRalat] = useState('');
+  const simpan = async (d: Draf) => { kemas(await api<Tetapan>('profil', d)); setDraf(null); };
+  return (
+    <section>
+      <h2>Anak</h2>
+      {profil.length === 0 && !draf && <p>Belum ada profil. Tambah seorang untuk bermula.</p>}
+      {profil.map((a) => draf?.id === a.id ? <BorangAnak key={a.id} mula={draf!} simpan={simpan} batal={() => setDraf(null)} /> : (
+        <article key={a.id} className="anak">
+          <div className="anak-kepala">
+            <Wau jenis={a.wau} /><div><h3>{a.nama}</h3><span>Tahun {a.tahun}</span></div>
+            <button type="button" className="btn kecil" onClick={() => setDraf({ id: a.id, nama: a.nama, tahun: a.tahun, wau: a.wau })}>Ubah</button>
+            <button type="button" className="btn kecil" onClick={() => setBuang(a.id)}>Buang</button>
+          </div>
+          {buang === a.id && (
+            <div className="sahkan" role="alert">
+              <p>Buang {a.nama} dan semua kemajuannya? Ini tidak boleh dipulihkan.</p>
+              <div className="tindakan">
+                <button type="button" className="btn bahaya" onClick={() => api<Tetapan>('profil/buang', { id: a.id }).then((t) => { setBuang(null); kemas(t); }, (x) => setRalat(mesejRalat(x)))}>Buang {a.nama}</button>
+                <button type="button" className="btn" onClick={() => setBuang(null)}>Simpan profil</button>
+              </div>
+            </div>
+          )}
+          {a.kemajuan.length === 0 ? <p>Belum ada pelajaran untuk Tahun {a.tahun}.</p> : (
+            <div className="jadual"><table>
+              <thead><tr><th>Pelajaran</th><th>Bintang</th><th>Betul cubaan pertama</th><th>Kali berehat</th></tr></thead>
+              <tbody>{a.kemajuan.map((k) => (
+                <tr key={k.id}><td>{k.tajuk}</td><td>{k.siap ? <Bintang n={k.bintang} /> : k.dijawab ? 'Sedang dibuat' : 'Belum mula'}</td><td>{k.dijawab ? `${k.pertama} daripada ${k.dijawab}` : '-'}</td><td>{k.rehat}</td></tr>
+              ))}</tbody>
+            </table></div>
+          )}
+        </article>
+      ))}
+      {ralat && <p className="ralat" role="alert">{ralat}</p>}
+      {draf && !draf.id ? <BorangAnak mula={draf} simpan={simpan} batal={() => setDraf(null)} />
+        : !draf && <button type="button" className="btn" onClick={() => setDraf({ nama: '', tahun: 5, wau: profil.length % 6 })}>Tambah anak</button>}
+      {profil.length > 0 && <p className="sub">Soalan berehat 5 minit selepas 3 jawapan salah berturut-turut. Jika kerap, anak mungkin meneka atau perlukan bantuan.</p>}
+    </section>
   );
 }
 
@@ -62,17 +127,8 @@ function Panel({ keluar }: { keluar: () => void }) {
   }
   return (
     <>
-      <div className="tajuk-panel"><h1>Panel ibu bapa</h1><button type="button" onClick={() => api('ibubapa/keluar', {}).then(keluar, gagal)}>Log keluar</button></div>
-      <section>
-        <h2>Kemajuan</h2>
-        <div className="jadual"><table>
-          <thead><tr><th>Pelajaran</th><th>Betul</th><th>Cubaan pertama betul</th><th>Kali berehat</th></tr></thead>
-          <tbody>{t.kemajuan.map((k) => (
-            <tr key={k.id}><td>{k.tajuk}</td><td>{k.betul}/{k.jumlah}</td><td>{k.pertama}/{k.jumlah}</td><td>{Object.values(k.soalan).reduce((n, s) => n + s.rehatKali, 0)}</td></tr>
-          ))}</tbody>
-        </table></div>
-        <p className="sub">Soalan berehat 5 minit selepas 3 jawapan salah berturut-turut. Jika kerap, anak mungkin meneka atau perlukan bantuan.</p>
-      </section>
+      <div className="tajuk-panel"><h1>Panel ibu bapa</h1><button type="button" className="btn kecil" onClick={() => api('ibubapa/keluar', {}).then(keluar, gagal)}>Log keluar</button></div>
+      <SenaraiAnak profil={t.profil} kemas={setT} />
       <form onSubmit={simpan}>
         <h2>Tutor AI</h2>
         <label className="suis"><input type="checkbox" checked={b.aktif} onChange={(e) => { setNota(null); setB({ ...b, aktif: e.target.checked }); }} /> Benarkan tutor AI</label>
@@ -92,19 +148,19 @@ function Panel({ keluar }: { keluar: () => void }) {
                 <input list={`model-${id}`} value={p.model} maxLength={100} autoComplete="off" placeholder="Semak key, kemudian pilih model" onChange={(e) => ubah(id, { model: e.target.value })} />
               </label>
               <datalist id={`model-${id}`}>{model[id]?.map((m) => <option key={m} value={m} />)}</datalist>
-              <button type="button" disabled={p.buangKey || (!p.key && !t.penyedia[id].adaKey)} onClick={() => muatModel(id)}>Semak key dan muat model</button>
+              <button type="button" className="btn" disabled={p.buangKey || (!p.key && !t.penyedia[id].adaKey)} onClick={() => muatModel(id)}>Semak key dan muat model</button>
             </fieldset>
           );
         })}
         <div className="tindakan">
-          <button type="button" onClick={() => { setNota(null); setB({ ...b, susunan: [...b.susunan].reverse() }); }}>Dahulukan {NAMA[b.susunan[1]]}</button>
+          <button type="button" className="btn" onClick={() => { setNota(null); setB({ ...b, susunan: [...b.susunan].reverse() }); }}>Dahulukan {NAMA[b.susunan[1]]}</button>
         </div>
         <label>Had panggilan AI sehari
           <input type="number" min={0} max={1000} required value={b.hadHarian} onChange={(e) => { setNota(null); setB({ ...b, hadHarian: e.target.value }); }} />
         </label>
         <p className="sub">Digunakan hari ini: {t.gunaHariIni}.</p>
         <div role="status">{nota && <p className={nota.ralat ? 'ralat' : 'maklum betul'}>{nota.teks}</p>}</div>
-        <button className="utama-btn">Simpan tetapan</button>
+        <button className="btn utama-btn">Simpan tetapan</button>
       </form>
     </>
   );
@@ -116,7 +172,8 @@ export function IbuBapa() {
   const muat = () => { api<{ adaIbuBapa: boolean; ibuBapa: boolean }>('status').then(setS, (e) => setRalat(mesejRalat(e))); };
   useEffect(muat, []);
   return (
-    <main className="utama panel">
+    <main className="panel">
+      <a className="btn kecil" href="#/">Kembali ke kelas</a>
       {ralat ? <p className="ralat" role="alert">{ralat}</p> : !s ? <p>Memuatkan…</p> : s.ibuBapa ? <Panel keluar={muat} /> : <Masuk baru={!s.adaIbuBapa} siap={muat} />}
     </main>
   );

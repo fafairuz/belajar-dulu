@@ -24,6 +24,8 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 - Ikut topik dan kemahiran buku teks, tetapi tulis petikan dan soalan asli.
   Jangan commit PDF, gambar atau teks buku teks: ada hak cipta, dan halaman DELIMa bertanda air email murid.
 - Setiap jadual Supabase mesti ada Row Level Security.
+- Kemajuan disimpan mengikut profil anak; jangan campurkan antara profil.
+- Setiap soalan ada `tahun`. Set latihan mendahulukan asas tahun sebelumnya (lihat `server/latihan.ts`).
 - Jam belajar disahkan di server, bukan dipercayai dari client.
 - Jangan rekod keystroke atau screenshot.
 - Agent mesti ada cara buka kecemasan untuk ibu bapa.

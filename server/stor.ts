@@ -7,6 +7,8 @@ export type IdPenyedia = (typeof PENYEDIA)[number];
 export type Penyedia = { aktif: boolean; model: string; key: string | null };
 export type RekodSoalan = {
   cubaan: number;
+  /** Cubaan dalam set semasa sahaja. */
+  cubaanSet: number;
   betul: boolean;
   /** Keputusan cubaan pertama sekali. Kekal walaupun latihan diulang. */
   pertama: boolean;
@@ -15,6 +17,9 @@ export type RekodSoalan = {
   rehatHingga: number;
   rehatKali: number;
 };
+
+export type RekodPelajaran = { soalan: Record<string, RekodSoalan>; set: string[]; siap: number; bintang: number };
+export type Profil = { id: string; nama: string; tahun: number; wau: number };
 
 export type Data = {
   ibuBapa: { garam: string; hash: string } | null;
@@ -26,7 +31,9 @@ export type Data = {
     guna: { tarikh: string; kali: number };
     ralatAkhir: string | null;
   };
-  kemajuan: Record<string, { soalan: Record<string, RekodSoalan> }>;
+  profil: Profil[];
+  /** id profil, kemudian id pelajaran. */
+  kemajuan: Record<string, Record<string, RekodPelajaran>>;
 };
 
 const asal = (): Data => ({
@@ -42,6 +49,7 @@ const asal = (): Data => ({
     guna: { tarikh: '', kali: 0 },
     ralatAkhir: null,
   },
+  profil: [],
   kemajuan: {},
 });
 
@@ -61,13 +69,22 @@ export class Stor {
     }
     this.kunci = readFileSync(failKunci);
     this.data = existsSync(this.fail) ? (JSON.parse(readFileSync(this.fail, 'utf8')) as Data) : asal();
-    // Rekod versi lama belum ada medan rehat dan cubaan pertama.
-    for (const k of Object.values(this.data.kemajuan))
-      for (const [id, r] of Object.entries(k.soalan))
-        k.soalan[id] = {
-          cubaan: r.cubaan, betul: r.betul, pertama: r.pertama ?? (r.betul && r.cubaan === 1),
-          salah: r.salah ?? 0, rehatHingga: r.rehatHingga ?? 0, rehatKali: r.rehatKali ?? 0,
-        };
+    // Versi sebelum profil menyimpan kemajuan terus mengikut pelajaran. Simpan sebagai profil supaya tidak hilang.
+    if (!this.data.profil) {
+      const lama = this.data.kemajuan as unknown as Record<string, { soalan: Record<string, Partial<RekodSoalan>> }>;
+      this.data.profil = [];
+      this.data.kemajuan = {};
+      if (Object.keys(lama).length) {
+        this.data.profil.push({ id: 'lama', nama: 'Rekod lama', tahun: 5, wau: 0 });
+        this.data.kemajuan.lama = Object.fromEntries(Object.entries(lama).map(([id, k]) => [id, {
+          set: [], siap: 0, bintang: 0,
+          soalan: Object.fromEntries(Object.entries(k.soalan).map(([s, r]) => [s, {
+            cubaan: r.cubaan ?? 0, cubaanSet: 0, betul: false, pertama: r.pertama ?? (!!r.betul && r.cubaan === 1),
+            salah: 0, rehatHingga: 0, rehatKali: r.rehatKali ?? 0,
+          }])),
+        }]));
+      }
+    }
   }
 
   simpan() {

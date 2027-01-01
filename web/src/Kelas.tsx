@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { api, mesejRalat, type Balasan, type Kemajuan, type Pelajaran, type RekodSoalan, type Soalan } from './api.ts';
+import { api, mesejRalat, type Balasan, type Kemajuan, type Pelajaran, type Profil, type RekodSoalan, type Soalan } from './api.ts';
+import { Bintang, Wau } from './Wau.tsx';
 
 type Bahagian = 'nota' | 'latihan' | 'karangan';
 type Mesej = { dari: 'murid' | 'tutor'; teks: string; sumber?: 'ai' | 'contoh' };
 const selesai = (r?: RekodSoalan) => !!r?.betul;
 
-function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
-  p: Pelajaran; kemas: (id: string, k: Kemajuan) => void; soalanKe: number; setSoalanKe: (n: number) => void;
+function Latihan({ profil, p, kemas, ganti, soalanKe, setSoalanKe }: {
+  profil: Profil; p: Pelajaran; kemas: (id: string, k: Kemajuan) => void; ganti: (p: Pelajaran) => void; soalanKe: number; setSoalanKe: (n: number) => void;
 }) {
   const [jawapan, setJawapan] = useState('');
   const [maklum, setMaklum] = useState<{ mesej: string; betul: boolean } | null>(null);
@@ -24,22 +25,36 @@ function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
   }, [rehatHingga]);
   const rehat = rehatHingga > Date.now();
   const tutup = selesai(rekod) || rehat;
-  const semuaSiap = p.soalan.every((x) => selesai(p.kemajuan.soalan[x.id]));
+  const semuaSiap = p.kemajuan.betul === p.kemajuan.jumlah;
+  const lain = p.soalan.findIndex((x, i) => i !== soalanKe && !selesai(p.kemajuan.soalan[x.id]) && !((p.kemajuan.soalan[x.id]?.rehatHingga ?? 0) > Date.now()));
 
   const pergi = (n: number) => { setSoalanKe(n); setJawapan(''); setMaklum(null); setRalat(''); };
   async function hantar(e: FormEvent) {
     e.preventDefault();
-    if (!jawapan.trim() || sibuk) return;
+    if (!jawapan.trim() || sibuk || tutup) return;
     setSibuk(true); setRalat('');
     try {
-      const r = await api<{ betul: boolean; mesej: string; kemajuan: Kemajuan }>('jawab', { pelajaran: p.id, soalan: s.id, jawapan });
+      const r = await api<{ betul: boolean; mesej: string; kemajuan: Kemajuan }>('jawab', { profil: profil.id, pelajaran: p.id, soalan: s.id, jawapan });
       setMaklum(r);
       kemas(p.id, r.kemajuan);
     } catch (x) { setRalat(mesejRalat(x)); } finally { setSibuk(false); }
   }
   async function ulang() {
     setRalat('');
-    try { kemas(p.id, await api<Kemajuan>('ulang', { pelajaran: p.id })); pergi(0); } catch (x) { setRalat(mesejRalat(x)); }
+    try { ganti(await api<Pelajaran>('ulang', { profil: profil.id, pelajaran: p.id })); pergi(0); } catch (x) { setRalat(mesejRalat(x)); }
+  }
+
+  if (semuaSiap && !maklum) {
+    return (
+      <section className="tamat">
+        <Wau jenis={profil.wau} />
+        <h2>Wau kamu naik lagi!</h2>
+        <Bintang n={p.kemajuan.bintang} />
+        <p>{p.kemajuan.bintang === 3 ? 'Hampir semua betul pada cubaan pertama. Hebat.' : 'Jawab lebih banyak soalan dengan betul pada cubaan pertama untuk tambah bintang.'}</p>
+        {ralat && <p className="ralat" role="alert">{ralat}</p>}
+        <div className="tindakan"><a className="btn utama-btn" href="#/">Kembali ke laluan</a><button className="btn" type="button" onClick={ulang}>Cuba set baharu</button></div>
+      </section>
+    );
   }
 
   return (
@@ -55,13 +70,14 @@ function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
         })}
       </nav>
       <form onSubmit={hantar}>
+        <p className="aras">{s.tahun < profil.tahun ? `Asas Tahun ${s.tahun}` : `Tahun ${s.tahun}`}</p>
         <h2 className="soalan" id="teks-soalan">{s.teks}</h2>
         {s.jenis === 'pilih' ? (
-          <div className="pilihan" role="radiogroup" aria-labelledby="teks-soalan">
-            {s.pilihan!.map((x) => (
-              <label key={x}>
+          <div className={`pilihan ${s.pilihan!.every((x) => x.length < 24) ? 'dua' : ''}`} role="radiogroup" aria-labelledby="teks-soalan">
+            {s.pilihan!.map((x, i) => (
+              <label key={x} className={maklum && jawapan === x ? (maklum.betul ? 'betul' : 'belum') : ''}>
                 <input type="radio" name={s.id} value={x} checked={jawapan === x} disabled={tutup} onChange={() => { setJawapan(x); setMaklum(null); }} />
-                <span>{x}</span>
+                <b aria-hidden="true">{'ABCD'[i]}</b><span>{x}</span>
               </label>
             ))}
           </div>
@@ -70,11 +86,7 @@ function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
             placeholder="Tulis jawapan" disabled={tutup} onChange={(e) => { setJawapan(e.target.value); setMaklum(null); }} />
         )}
         <div role="status">
-          {maklum && (
-            <p className={`maklum ${maklum.betul ? 'betul' : 'belum'}`}>
-              <strong>{maklum.betul ? 'Betul!' : 'Belum tepat.'}</strong> {maklum.mesej}
-            </p>
-          )}
+          {maklum && <p className={`maklum ${maklum.betul ? 'betul' : 'belum'}`}><strong>{maklum.betul ? 'Betul!' : 'Belum tepat.'}</strong> {maklum.mesej}</p>}
           {!maklum && selesai(rekod) && <p className="maklum">Soalan ini sudah dijawab dengan betul.</p>}
           {rehat && (
             <p className="maklum">
@@ -84,22 +96,17 @@ function Latihan({ p, kemas, soalanKe, setSoalanKe }: {
         </div>
         {ralat && <p className="ralat" role="alert">{ralat}</p>}
         <div className="tindakan">
-          {!tutup && <button className="utama-btn" disabled={!jawapan.trim() || sibuk}>{sibuk ? 'Menyemak…' : 'Semak jawapan'}</button>}
-          {tutup && soalanKe < p.soalan.length - 1 && <button type="button" className="utama-btn" onClick={() => pergi(soalanKe + 1)}>Soalan seterusnya</button>}
+          {!tutup && <button className="btn utama-btn" disabled={!jawapan.trim() || sibuk}>{sibuk ? 'Menyemak…' : 'Semak jawapan'}</button>}
+          {tutup && !semuaSiap && lain >= 0 && <button type="button" className="btn utama-btn" onClick={() => pergi(lain)}>Soalan seterusnya</button>}
+          {tutup && semuaSiap && <button type="button" className="btn utama-btn" onClick={() => setMaklum(null)}>Lihat bintang</button>}
         </div>
       </form>
-      {semuaSiap && (
-        <div className="tamat">
-          <p><strong>Latihan siap.</strong> {p.kemajuan.pertama} daripada {p.kemajuan.jumlah} betul pada cubaan pertama.</p>
-          <button type="button" onClick={ulang}>Ulang kaji</button>
-        </div>
-      )}
     </section>
   );
 }
 
-function Karangan({ p }: { p: Pelajaran }) {
-  const simpanan = `karangan:${p.id}`;
+function Karangan({ profil, p }: { profil: Profil; p: Pelajaran }) {
+  const simpanan = `karangan:${profil.id}:${p.id}`;
   const [teks, setTeks] = useState(() => localStorage.getItem(simpanan) ?? '');
   const [ulasan, setUlasan] = useState<Balasan | null>(null);
   const [sibuk, setSibuk] = useState(false);
@@ -108,78 +115,88 @@ function Karangan({ p }: { p: Pelajaran }) {
     e.preventDefault();
     if (!teks.trim() || sibuk) return;
     setSibuk(true); setRalat('');
-    try { setUlasan(await api<Balasan>('karangan', { pelajaran: p.id, karangan: teks })); }
+    try { setUlasan(await api<Balasan>('karangan', { profil: profil.id, pelajaran: p.id, karangan: teks })); }
     catch (x) { setRalat(mesejRalat(x)); } finally { setSibuk(false); }
   }
   return (
     <form onSubmit={hantar}>
       <h2 className="soalan" id="arahan">{p.karangan}</h2>
-      <textarea aria-labelledby="arahan" rows={8} maxLength={2000} value={teks} placeholder="Tulis di sini"
+      <textarea aria-labelledby="arahan" rows={7} maxLength={2000} value={teks} placeholder="Tulis di sini"
         onChange={(e) => { setTeks(e.target.value); localStorage.setItem(simpanan, e.target.value); }} />
       <div role="status">{ulasan && <p className="maklum"><strong>{ulasan.sumber === 'ai' ? 'Ulasan tutor AI.' : 'Semakan asas.'}</strong> {ulasan.teks}</p>}</div>
       {ralat && <p className="ralat" role="alert">{ralat}</p>}
-      <div className="tindakan"><button className="utama-btn" disabled={!teks.trim() || sibuk}>{sibuk ? 'Membaca…' : 'Minta ulasan'}</button></div>
+      <div className="tindakan"><button className="btn utama-btn" disabled={!teks.trim() || sibuk}>{sibuk ? 'Membaca…' : 'Minta ulasan'}</button></div>
     </form>
   );
 }
 
-function Tutor({ p, soalan }: { p: Pelajaran; soalan?: Soalan }) {
+function Tutor({ profil, p, soalan }: { profil: Profil; p: Pelajaran; soalan?: Soalan }) {
+  const [buka, setBuka] = useState(false);
   const [mesej, setMesej] = useState<Mesej[]>([]);
   const [teks, setTeks] = useState('');
   const [sibuk, setSibuk] = useState(false);
   const [ralat, setRalat] = useState('');
   const hujung = useRef<HTMLDivElement>(null);
+  const pembuka = useRef<HTMLButtonElement>(null);
+  const kotak = useRef<HTMLInputElement>(null);
   useEffect(() => { if (hujung.current) hujung.current.scrollTop = hujung.current.scrollHeight; }, [mesej, sibuk]);
+  useEffect(() => { if (buka) kotak.current?.focus(); }, [buka]);
+  const tutup = () => { setBuka(false); setTimeout(() => pembuka.current?.focus()); };
   async function tanya(soal: string) {
     if (!soal.trim() || sibuk) return;
     setSibuk(true); setRalat('');
     try {
       const r = await api<Balasan>('tutor', {
-        pelajaran: p.id, soalan: soalan?.id, mesej: soal, sejarah: mesej.slice(-8).map(({ dari, teks }) => ({ dari, teks })),
+        profil: profil.id, pelajaran: p.id, soalan: soalan?.id, mesej: soal, sejarah: mesej.slice(-8).map(({ dari, teks }) => ({ dari, teks })),
       });
       setMesej((m) => [...m, { dari: 'murid', teks: soal }, { dari: 'tutor', ...r }]);
       setTeks('');
     } catch (x) { setRalat(mesejRalat(x)); } finally { setSibuk(false); }
   }
+  if (!buka) return <button ref={pembuka} type="button" className="btn buka-tutor" onClick={() => setBuka(true)}>Tanya tutor</button>;
   return (
-    <aside className="tutor" aria-label="Tutor">
-      <h2>Tanya tutor</h2>
+    <aside className="tutor" aria-label="Tutor" onKeyDown={(e) => { if (e.key === 'Escape') tutup(); }}>
+      <div className="kepala"><h2>Tutor</h2><button type="button" className="btn kecil" onClick={tutup}>Tutup</button></div>
       <div className="bual" ref={hujung} role="log">
-        {mesej.length === 0 && <p className="kosong">Tersekat? Tutor akan beri petunjuk, bukan jawapan terus.</p>}
+        {mesej.length === 0 && <p>Tersekat? Tutor akan beri petunjuk, bukan jawapan terus.</p>}
         {mesej.map((m, i) => (
-          <div key={i} className={`gelembung dari-${m.dari}`}>
-            {m.sumber && <small>{m.sumber === 'ai' ? 'Tutor AI' : 'Tutor contoh'}</small>}
-            {m.teks}
-          </div>
+          <div key={i} className={`gelembung dari-${m.dari}`}>{m.sumber && <small>{m.sumber === 'ai' ? 'Tutor AI' : 'Tutor contoh'}</small>}{m.teks}</div>
         ))}
-        {sibuk && <p className="kosong">Tutor sedang berfikir…</p>}
+        {sibuk && <p>Tutor sedang berfikir…</p>}
       </div>
       {ralat && <p className="ralat" role="alert">{ralat}</p>}
-      <button type="button" className="pantas" disabled={sibuk} onClick={() => tanya(soalan ? 'Boleh beri petunjuk untuk soalan ini?' : 'Boleh terangkan nota ini dengan cara lain?')}>
+      <button type="button" className="btn" disabled={sibuk} onClick={() => tanya(soalan ? 'Boleh beri petunjuk untuk soalan ini?' : 'Boleh terangkan nota ini dengan cara lain?')}>
         {soalan ? 'Beri petunjuk' : 'Terangkan dengan cara lain'}
       </button>
       <form onSubmit={(e) => { e.preventDefault(); void tanya(teks); }}>
-        <input aria-label="Soalan kepada tutor" value={teks} maxLength={500} placeholder="Tulis soalan kamu" onChange={(e) => setTeks(e.target.value)} />
-        <button disabled={!teks.trim() || sibuk}>Hantar</button>
+        <input ref={kotak} aria-label="Soalan kepada tutor" value={teks} maxLength={500} placeholder="Tulis soalan kamu" onChange={(e) => setTeks(e.target.value)} />
+        <button className="btn" disabled={!teks.trim() || sibuk}>Hantar</button>
       </form>
       <small>Jangan tulis nama penuh, alamat atau nama sekolah.</small>
     </aside>
   );
 }
 
-export function Kelas({ p, kemas }: { p: Pelajaran; kemas: (id: string, k: Kemajuan) => void }) {
-  const [bahagian, setBahagian] = useState<Bahagian>('nota');
-  const [soalanKe, setSoalanKe] = useState(() => Math.max(0, p.soalan.findIndex((s) => !selesai(p.kemajuan.soalan[s.id]))));
+export function Kelas({ profil, p, kemas, ganti }: { profil: Profil; p: Pelajaran; kemas: (id: string, k: Kemajuan) => void; ganti: (p: Pelajaran) => void }) {
+  const k = p.kemajuan;
+  const [bahagian, setBahagian] = useState<Bahagian>(Object.keys(k.soalan).length ? 'latihan' : 'nota');
+  const [soalanKe, setSoalanKe] = useState(() => Math.max(0, p.soalan.findIndex((s) => !selesai(k.soalan[s.id]))));
   return (
     <main className="kelas">
-      <div className="buku">
-        <a href="#/" className="balik">Semua pelajaran</a>
+      <header>
+        <a className="btn kecil" href="#/">Laluan</a>
         <h1>{p.tajuk}</h1>
-        <nav className="tab" aria-label="Bahagian pelajaran">
-          {(['nota', 'latihan', 'karangan'] as const).map((b) => (
-            <button key={b} type="button" aria-current={b === bahagian ? 'page' : undefined} onClick={() => setBahagian(b)}>{b[0].toUpperCase() + b.slice(1)}</button>
-          ))}
-        </nav>
+        <div className="tali-maju" role="progressbar" aria-label="Soalan betul" aria-valuemin={0} aria-valuemax={k.jumlah} aria-valuenow={k.betul}>
+          <div><i style={{ width: `${(k.betul / k.jumlah) * 100}%` }} /><span style={{ left: `${(k.betul / k.jumlah) * 100}%` }}><Wau jenis={profil.wau} /></span></div>
+          <b>{k.betul}/{k.jumlah}</b>
+        </div>
+      </header>
+      <nav className="tab" aria-label="Bahagian pelajaran">
+        {(['nota', 'latihan', 'karangan'] as const).map((b) => (
+          <button key={b} type="button" aria-current={b === bahagian ? 'page' : undefined} onClick={() => setBahagian(b)}>{b[0].toUpperCase() + b.slice(1)}</button>
+        ))}
+      </nav>
+      <div className="kertas">
         {bahagian === 'nota' && (
           <section className="nota">
             {p.nota.map((n) => (
@@ -189,13 +206,13 @@ export function Kelas({ p, kemas }: { p: Pelajaran; kemas: (id: string, k: Kemaj
                 {n.contoh.length > 0 && <ul>{n.contoh.map((c) => <li key={c}>{c}</li>)}</ul>}
               </article>
             ))}
-            <button type="button" className="utama-btn" onClick={() => setBahagian('latihan')}>Mula latihan</button>
+            <div className="tindakan"><button type="button" className="btn utama-btn" onClick={() => setBahagian('latihan')}>Saya faham, mula latihan</button></div>
           </section>
         )}
-        {bahagian === 'latihan' && <Latihan p={p} kemas={kemas} soalanKe={soalanKe} setSoalanKe={setSoalanKe} />}
-        {bahagian === 'karangan' && <Karangan p={p} />}
+        {bahagian === 'latihan' && <Latihan profil={profil} p={p} kemas={kemas} ganti={ganti} soalanKe={soalanKe} setSoalanKe={setSoalanKe} />}
+        {bahagian === 'karangan' && <Karangan profil={profil} p={p} />}
       </div>
-      <Tutor p={p} soalan={bahagian === 'latihan' ? p.soalan[soalanKe] : undefined} />
+      <Tutor profil={profil} p={p} soalan={bahagian === 'latihan' ? p.soalan[soalanKe] : undefined} />
     </main>
   );
 }

@@ -13,15 +13,22 @@
 ## Fasa
 - [x] 1. Repo asas dan GitHub
 - [ ] 2. Kelas virtual: pelajaran, latihan, tutor AI
-  - [x] Versi tempatan: 3 pelajaran BM contoh, latihan, karangan, tutor contoh, panel ibu bapa
+  - [x] Versi tempatan: latihan, karangan, tutor contoh, panel ibu bapa
+  - [x] Profil anak (nama panggilan, tahun, wau) dengan kemajuan berasingan
+  - [x] 7 pelajaran BM gabungan Tahun 4 dan 5, 64 soalan; 4 daripadanya ikut kemahiran Unit 1-5 buku Tahun 4
+  - [ ] Unit 6-27 buku Tahun 4, diikuti kemahiran Tahun 5
+  - [ ] Semak bahagian Tahun 5 dengan buku teks sebenar apabila tersedia
+  - [ ] Pelajaran Tahun 3
   - [ ] Semak syarat penyedia AI, kemudian uji dengan key sebenar
   - [ ] Semakan kandungan oleh ibu bapa dan tambah pelajaran
-- [ ] 3. Login, profil anak, rekod jam, dashboard ibu bapa
+- [ ] 3. Login dan profil dalam talian, rekod jam, dashboard ibu bapa dari telefon
 - [ ] 4. Agent PC: lock/unlock
 - [ ] 5. Auto-update, offline, notifikasi
 
 ## Kelas virtual (fasa 2)
-- Sasaran: Tahun 4-6. Subjek pertama: Bahasa Malaysia.
+- Sasaran: Tahun 3-6. Subjek pertama: Bahasa Malaysia.
+- Murid Tahun 5 yang lemah asas bermula dengan kebanyakan soalan Tahun 4. Apabila sekurang-kurangnya
+  80% asas betul pada cubaan pertama, set seterusnya separuh soalan Tahun 5.
 - Tutor menerangkan dalam BM, dengan bantuan English bila perlu.
 - Aliran: pelajaran pendek, latihan, maklum balas, tutor AI.
 - Tutor beri petunjuk dahulu, bukan terus jawapan.
