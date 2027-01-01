@@ -4,6 +4,21 @@ const WARNA = [
 ] as const;
 export const NAMA_WAU = ['Merah', 'Biru', 'Jingga', 'Hijau', 'Ungu', 'Malam'];
 
+/** Logo: wau yang sayapnya buku terbuka. Bentuk asal ada dalam web/public/logo.svg. */
+export function Logo() {
+  return (
+    <a className="logo" href="#/">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <g transform="rotate(12 32 34)">
+          <path fill="#d9264f" d="M30.6 15.5C24.5 9 13 7 3 12.5 4 23 8 31.5 14.5 37 19.5 33.4 25.5 34 30.6 38.5ZM33.4 15.5C39.5 9 51 7 61 12.5 60 23 56 31.5 49.5 37 44.5 33.4 38.5 34 33.4 38.5Z" />
+          <path fill="#1c2452" d="M13.5 41.5C17.5 48.3 24 51 32 51S46.5 48.3 50.5 41.5C51.5 52.5 43.5 61 32 61S12.5 52.5 13.5 41.5ZM30.6 42.4L32 41 33.4 42.4V52H30.6Z" />
+        </g>
+      </svg>
+      Belajar Dulu
+    </a>
+  );
+}
+
 /** Wau bulan: sayap di atas, ekor bulan sabit di bawah. */
 export function Wau({ jenis, className }: { jenis: number; className?: string }) {
   const [a, b] = WARNA[jenis] ?? WARNA[0];

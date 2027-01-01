@@ -1,0 +1,793 @@
+[
+ {
+  "id": "ayat-majmuk-dan-penyata",
+  "unit": 16,
+  "tema": "Sains, Teknologi dan Inovasi",
+  "tajuk": "Ayat majmuk dan ayat penyata",
+  "ringkas": "Gabung ayat dan sampaikan maklumat.",
+  "rujukan": "Buku teks Tahun 4, Unit 16",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Ayat majmuk",
+    "isi": "Ayat majmuk terdiri daripada dua ayat tunggal atau lebih. Kata hubung menyambungkannya.",
+    "contoh": [
+     "Zara membaca. + Ibu membaca. → Zara dan ibu membaca.",
+     "Dia sakit, tetapi dia tetap hadir."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Ayat penyata",
+    "isi": "Ayat penyata (statement) memberitahu sesuatu. Ayat ini berakhir dengan noktah (.).",
+    "contoh": [
+     "Bulan mengelilingi Bumi.",
+     "Kami menang pertandingan itu."
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Ayat majmuk pancangan \"yang\"",
+    "isi": "Kata \"yang\" boleh menggabungkan dua ayat tentang perkara yang sama.",
+    "contoh": [
+     "Budak itu menang. Budak itu adik saya. → Budak yang menang itu adik saya."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u16-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Gabungkan: \"Ayah memasak.\" \"Ibu membasuh pinggan.\"",
+    "pilihan": [
+     "Ayah memasak atau tetapi ibu membasuh pinggan.",
+     "Ayah memasak manakala ibu membasuh pinggan.",
+     "Ayah memasak ibu dan membasuh.",
+     "Ayah manakala memasak ibu pinggan."
+    ],
+    "jawapan": [
+     "Ayah memasak manakala ibu membasuh pinggan."
+    ],
+    "petunjuk": "Cari kata hubung yang membandingkan dua perbuatan.",
+    "terang": "\"Manakala\" menghubungkan dua ayat itu dengan betul."
+   },
+   {
+    "id": "u16-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat majmuk?",
+    "pilihan": [
+     "Hujan turun, tetapi kami tetap pergi.",
+     "Payung itu besar.",
+     "Kami pergi ke pasar.",
+     "Hujan turun dengan lebat."
+    ],
+    "jawapan": [
+     "Hujan turun, tetapi kami tetap pergi."
+    ],
+    "petunjuk": "Cari ayat yang ada dua subjek dan dua predikat.",
+    "terang": "Dua ayat tunggal dihubungkan oleh \"tetapi\"."
+   },
+   {
+    "id": "u16-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat penyata?",
+    "pilihan": [
+     "Di manakah matahari terbit?",
+     "Amboi, cantiknya matahari!",
+     "Matahari terbit di timur.",
+     "Tolong tutup tingkap."
+    ],
+    "jawapan": [
+     "Matahari terbit di timur."
+    ],
+    "petunjuk": "Cari ayat yang memberitahu maklumat.",
+    "terang": "Ayat itu menyampaikan maklumat dan berakhir dengan noktah."
+   },
+   {
+    "id": "u16-4",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Isi kata hubung: Dia membawa serbuk ____ cuka untuk eksperimen itu.",
+    "jawapan": [
+     "dan"
+    ],
+    "petunjuk": "Dia membawa kedua-duanya sekali.",
+    "terang": "\"Dan\" menghubungkan dua benda yang dibawa bersama-sama."
+   },
+   {
+    "id": "u16-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Singki itu tersumbat ____ sisa makanan masuk ke dalamnya.",
+    "pilihan": [
+     "supaya",
+     "tetapi",
+     "atau",
+     "kerana"
+    ],
+    "jawapan": [
+     "kerana"
+    ],
+    "petunjuk": "Bahagian kedua ialah sebab.",
+    "terang": "\"Kerana\" menunjukkan sebab."
+   },
+   {
+    "id": "u16-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Tanda baca manakah yang mengakhiri ayat penyata?",
+    "pilihan": [
+     "tanda seru (!)",
+     "tanda soal (?)",
+     "koma (,)",
+     "noktah (.)"
+    ],
+    "jawapan": [
+     "noktah (.)"
+    ],
+    "petunjuk": "Ayat penyata hanya memberitahu sesuatu.",
+    "terang": "Ayat penyata berakhir dengan noktah."
+   },
+   {
+    "id": "u16-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Gabungkan: \"Adik lapar.\" \"Adik makan nasi.\"",
+    "pilihan": [
+     "Adik lapar tetapi kerana nasi.",
+     "Adik nasi makan dan lapar.",
+     "Adik makan nasi atau lapar.",
+     "Adik makan nasi kerana lapar."
+    ],
+    "jawapan": [
+     "Adik makan nasi kerana lapar."
+    ],
+    "petunjuk": "Lapar ialah sebab adik makan.",
+    "terang": "\"Kerana\" menghubungkan perbuatan dengan sebabnya."
+   },
+   {
+    "id": "u16-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah percubaan pertama gagal?",
+    "petikan": true,
+    "pilihan": [
+     "Airnya terlalu sejuk",
+     "Penutupnya longgar",
+     "Hujan turun",
+     "Botolnya pecah"
+    ],
+    "jawapan": [
+     "Penutupnya longgar"
+    ],
+    "petunjuk": "Cari perkataan \"kerana\" dalam petikan.",
+    "terang": "Percubaan pertama gagal kerana penutupnya longgar."
+   },
+   {
+    "id": "u16-9",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Anis menggantikan penutup itu dengan apa?",
+    "petikan": true,
+    "jawapan": [
+     "gabus"
+    ],
+    "petunjuk": "Baca ayat selepas percubaan pertama gagal.",
+    "terang": "Anis menggantikan penutup itu dengan gabus."
+   },
+   {
+    "id": "u16-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah yang boleh kita pelajari daripada Rizal dan Anis?",
+    "petikan": true,
+    "pilihan": [
+     "Salahkan kawan apabila gagal",
+     "Berhenti selepas gagal sekali",
+     "Cari punca kegagalan dan cuba lagi",
+     "Jangan membuat eksperimen"
+    ],
+    "jawapan": [
+     "Cari punca kegagalan dan cuba lagi"
+    ],
+    "petunjuk": "Apakah yang mereka buat selepas gagal?",
+    "terang": "Mereka mencari punca, membaikinya dan mencuba semula."
+   },
+   {
+    "id": "u16-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Gabungkan: \"Murid itu menang.\" \"Murid itu kawan saya.\"",
+    "pilihan": [
+     "Murid itu yang kawan menang saya.",
+     "Murid menang itu dan yang saya.",
+     "Yang murid itu menang kawan saya.",
+     "Murid yang menang itu kawan saya."
+    ],
+    "jawapan": [
+     "Murid yang menang itu kawan saya."
+    ],
+    "petunjuk": "Letak \"yang\" selepas \"murid\".",
+    "terang": "\"Yang\" menggabungkan dua ayat tentang murid yang sama."
+   },
+   {
+    "id": "u16-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Dia terus mencuba ____ berjaya.",
+    "pilihan": [
+     "sehingga",
+     "manakala",
+     "walaupun",
+     "atau"
+    ],
+    "jawapan": [
+     "sehingga"
+    ],
+    "petunjuk": "Cari kata hubung yang menunjukkan had.",
+    "terang": "\"Sehingga\" bermaksud sampai berjaya."
+   },
+   {
+    "id": "u16-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah ada makna yang sama dengan \"Dia berjalan dan pada masa yang sama menyanyi.\"?",
+    "pilihan": [
+     "Dia berjalan atau menyanyi.",
+     "Dia berjalan sambil menyanyi.",
+     "Dia berjalan tetapi menyanyi.",
+     "Dia berjalan supaya menyanyi."
+    ],
+    "jawapan": [
+     "Dia berjalan sambil menyanyi."
+    ],
+    "petunjuk": "Dua perbuatan itu berlaku serentak.",
+    "terang": "\"Sambil\" menunjukkan dua perbuatan yang serentak."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Roket botol",
+   "isi": "Rizal dan Anis membina roket daripada botol plastik. Mereka mengisi air ke dalam botol dan mengepam udara. Percubaan pertama gagal kerana penutupnya longgar. Anis menggantikan penutup itu dengan gabus. Kali ini, roket mereka meluncur melebihi bumbung makmal. Cikgu Wong mencatat ketinggiannya."
+  },
+  "karangan": "Terangkan satu eksperimen mudah dalam tiga ayat penyata. Guna satu kata hubung."
+ },
+ {
+  "id": "ayat-tanya-dan-aktif",
+  "unit": 17,
+  "tema": "Sains, Teknologi dan Inovasi",
+  "tajuk": "Ayat tanya dan ayat aktif",
+  "ringkas": "Tanya soalan dan bina ayat aktif.",
+  "rujukan": "Buku teks Tahun 4, Unit 17",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Ayat tanya",
+    "isi": "Ayat tanya (question) digunakan untuk mendapatkan maklumat. Ayat ini berakhir dengan tanda soal (?).",
+    "contoh": [
+     "siapa: orang",
+     "apa: benda",
+     "bila: masa",
+     "di mana: tempat",
+     "mengapa: sebab",
+     "bagaimana: cara",
+     "berapa: jumlah"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Ayat aktif",
+    "isi": "Dalam ayat aktif (active), pelaku berada di depan dan melakukan perbuatan.",
+    "contoh": [
+     "Ayah memasang kipas.",
+     "Hana berbasikal."
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Guna -kah",
+    "isi": "Tambah -kah pada kata tanya jika kata tanya berada di depan ayat.",
+    "contoh": [
+     "Siapakah nama kamu?",
+     "Di manakah rumah kamu?",
+     "Nama kamu siapa?"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u17-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "____ yang memasang alat ini? Ayah yang memasangnya.",
+    "pilihan": [
+     "Di manakah",
+     "Berapakah",
+     "Siapakah",
+     "Bilakah"
+    ],
+    "jawapan": [
+     "Siapakah"
+    ],
+    "petunjuk": "Jawapannya ialah orang.",
+    "terang": "\"Siapakah\" digunakan untuk bertanya tentang orang."
+   },
+   {
+    "id": "u17-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "____ kedai itu dibuka? Pada pukul sembilan pagi.",
+    "pilihan": [
+     "Mengapakah",
+     "Bilakah",
+     "Siapakah",
+     "Di manakah"
+    ],
+    "jawapan": [
+     "Bilakah"
+    ],
+    "petunjuk": "Jawapannya ialah masa.",
+    "terang": "\"Bilakah\" digunakan untuk bertanya tentang masa."
+   },
+   {
+    "id": "u17-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "____ kamu lewat? Saya lewat kerana bas rosak.",
+    "pilihan": [
+     "Di manakah",
+     "Berapakah",
+     "Mengapakah",
+     "Siapakah"
+    ],
+    "jawapan": [
+     "Mengapakah"
+    ],
+    "petunjuk": "Jawapannya ada perkataan \"kerana\".",
+    "terang": "\"Mengapakah\" digunakan untuk bertanya tentang sebab."
+   },
+   {
+    "id": "u17-4",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis kata tanya: Di ____kah kamu menyimpan telefon itu? Saya menyimpannya di dalam laci.",
+    "jawapan": [
+     "mana"
+    ],
+    "petunjuk": "Jawapannya ialah tempat.",
+    "terang": "\"Di manakah\" digunakan untuk bertanya tentang tempat."
+   },
+   {
+    "id": "u17-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat aktif?",
+    "pilihan": [
+     "Basikal dibaiki oleh abang.",
+     "Basikal itu abang baiki.",
+     "Basikal itu rosak.",
+     "Abang membaiki basikal."
+    ],
+    "jawapan": [
+     "Abang membaiki basikal."
+    ],
+    "petunjuk": "Cari ayat yang pelakunya di depan dan melakukan perbuatan.",
+    "terang": "Pelaku \"Abang\" berada di depan dan kata kerjanya \"membaiki\"."
+   },
+   {
+    "id": "u17-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang ditulis dengan betul?",
+    "pilihan": [
+     "Berapakah harga topi ini.",
+     "Berapakah harga topi ini?",
+     "Berapakah harga topi ini!",
+     "berapakah harga topi ini,"
+    ],
+    "jawapan": [
+     "Berapakah harga topi ini?"
+    ],
+    "petunjuk": "Semak tanda baca di hujung ayat tanya.",
+    "terang": "Ayat tanya berakhir dengan tanda soal."
+   },
+   {
+    "id": "u17-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan ayat aktif: Ayah ____ tayar basikal. (pam)",
+    "jawapan": [
+     "mengepam"
+    ],
+    "petunjuk": "\"Pam\" ada satu suku kata, jadi guna menge-.",
+    "terang": "menge- + pam = mengepam."
+   },
+   {
+    "id": "u17-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pada pukul berapakah telefon itu berbunyi?",
+    "petikan": true,
+    "pilihan": [
+     "sembilan pagi",
+     "lapan malam",
+     "lapan pagi",
+     "tujuh pagi"
+    ],
+    "jawapan": [
+     "lapan pagi"
+    ],
+    "petunjuk": "Cari \"Setiap pukul\" dalam petikan.",
+    "terang": "Telefon itu berbunyi pada pukul lapan pagi."
+   },
+   {
+    "id": "u17-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah yang dilakukan oleh datuk selepas makan ubat?",
+    "petikan": true,
+    "pilihan": [
+     "mematikan telefon",
+     "menelefon Irfan",
+     "mengambil gambar",
+     "menekan butang hijau"
+    ],
+    "jawapan": [
+     "menekan butang hijau"
+    ],
+    "petunjuk": "Cari perkataan \"butang\" dalam petikan.",
+    "terang": "Datuk menekan butang hijau selepas makan ubat."
+   },
+   {
+    "id": "u17-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah hati Irfan lega setiap pagi?",
+    "petikan": true,
+    "pilihan": [
+     "Dia tahu datuk sudah makan ubat",
+     "Dia mendapat telefon baharu",
+     "Dia tidak perlu ke sekolah",
+     "Datuk tinggal bersamanya"
+    ],
+    "jawapan": [
+     "Dia tahu datuk sudah makan ubat"
+    ],
+    "petunjuk": "Apakah maksud pemberitahuan yang diterimanya?",
+    "terang": "Pemberitahuan itu menunjukkan datuk sudah makan ubat."
+   },
+   {
+    "id": "u17-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat tanya manakah yang betul?",
+    "pilihan": [
+     "Di kamu manakah tinggal?",
+     "Di mana kamu tinggalkah?",
+     "Manakah di kamu tinggal?",
+     "Di manakah kamu tinggal?"
+    ],
+    "jawapan": [
+     "Di manakah kamu tinggal?"
+    ],
+    "petunjuk": "Letak -kah pada kata tanya di depan ayat.",
+    "terang": "\"Di manakah\" berada di depan dan menerima -kah."
+   },
+   {
+    "id": "u17-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Tukar kepada ayat aktif: \"Surat itu ditulis oleh Mei.\"",
+    "pilihan": [
+     "Mei menulis surat itu.",
+     "Mei ditulis surat itu.",
+     "Surat itu Mei menulis.",
+     "Surat menulis Mei itu."
+    ],
+    "jawapan": [
+     "Mei menulis surat itu."
+    ],
+    "petunjuk": "Bawa pelaku ke depan dan guna meN-.",
+    "terang": "Pelakunya Mei dan kata kerjanya \"menulis\"."
+   },
+   {
+    "id": "u17-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "____ cara menggunakan mesin ini? Tekan butang merah dahulu.",
+    "pilihan": [
+     "Berapakah",
+     "Bagaimanakah",
+     "Bilakah",
+     "Siapakah"
+    ],
+    "jawapan": [
+     "Bagaimanakah"
+    ],
+    "petunjuk": "Jawapannya ialah langkah.",
+    "terang": "\"Bagaimanakah\" digunakan untuk bertanya tentang cara."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Peringatan untuk datuk",
+   "isi": "Datuk Yusof selalu terlupa makan ubat. Cucunya, Irfan, menetapkan penggera pada telefon datuk. Setiap pukul lapan pagi, telefon itu berbunyi dan memaparkan gambar botol ubat. Datuk menekan butang hijau selepas makan ubat. Irfan di Johor akan menerima pemberitahuan. Hatinya lega setiap pagi."
+  },
+  "karangan": "Tulis tiga soalan yang kamu mahu tanya kepada seorang pereka alat. Guna tiga kata tanya yang berlainan."
+ },
+ {
+  "id": "susunan-ayat",
+  "unit": 18,
+  "tema": "Sains, Teknologi dan Inovasi",
+  "tajuk": "Ayat susunan biasa dan songsang",
+  "ringkas": "Ubah susunan tanpa mengubah maksud.",
+  "rujukan": "Buku teks Tahun 4, Unit 18",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Susunan biasa",
+    "isi": "Dalam susunan biasa, subjek di depan dan predikat di belakang.",
+    "contoh": [
+     "Kek itu / sangat sedap.",
+     "Ibu / pergi ke pasar."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Susunan songsang",
+    "isi": "Dalam susunan songsang, predikat dibawa ke depan untuk memberi penekanan.",
+    "contoh": [
+     "Sangat sedap / kek itu.",
+     "Pergi ke pasar / ibu."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Ulang kaji kata nama",
+    "isi": "Ingat semula nama umum, nama khusus dan penjodoh bilangan.",
+    "contoh": [
+     "am: kedai",
+     "khas: Kedai Seri Maju",
+     "setandan pisang",
+     "sesikat pisang",
+     "setongkol jagung"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Ayat seruan",
+    "isi": "Ayat seruan menunjukkan perasaan dan berakhir dengan tanda seru (!).",
+    "contoh": [
+     "Amboi, cantiknya!",
+     "Wah, hebat sungguh ciptaan kamu!"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u18-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat susunan songsang?",
+    "pilihan": [
+     "Beg itu kalis air.",
+     "Ibu menjahit beg.",
+     "Beg itu cantik sungguh.",
+     "Cantik sungguh beg itu."
+    ],
+    "jawapan": [
+     "Cantik sungguh beg itu."
+    ],
+    "petunjuk": "Cari ayat yang bermula dengan predikat.",
+    "terang": "\"Cantik sungguh\" ialah predikat yang dibawa ke depan."
+   },
+   {
+    "id": "u18-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Tukar kepada susunan biasa: \"Rajin sungguh budak itu.\"",
+    "pilihan": [
+     "Budak rajin sungguh itu.",
+     "Budak itu rajin sungguh.",
+     "Sungguh budak rajin itu.",
+     "Rajin budak itu sungguh."
+    ],
+    "jawapan": [
+     "Budak itu rajin sungguh."
+    ],
+    "petunjuk": "Letak subjek \"Budak itu\" di depan.",
+    "terang": "Subjek di depan, predikat di belakang."
+   },
+   {
+    "id": "u18-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Tukar kepada susunan songsang: \"Abang ke sekolah.\"",
+    "pilihan": [
+     "Ke abang sekolah.",
+     "Ke sekolah abang.",
+     "Sekolah ke abang.",
+     "Abang sekolah ke."
+    ],
+    "jawapan": [
+     "Ke sekolah abang."
+    ],
+    "petunjuk": "Bawa predikat \"ke sekolah\" ke depan.",
+    "terang": "Predikat \"ke sekolah\" dibawa ke depan."
+   },
+   {
+    "id": "u18-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah subjek dalam ayat ini? \"Sangat lazat masakan nenek.\"",
+    "pilihan": [
+     "masakan nenek",
+     "sangat",
+     "sangat lazat",
+     "lazat"
+    ],
+    "jawapan": [
+     "masakan nenek"
+    ],
+    "petunjuk": "Apakah yang lazat?",
+    "terang": "Subjeknya \"masakan nenek\", walaupun berada di belakang."
+   },
+   {
+    "id": "u18-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan susunan biasa. \"Besar rumah itu.\" → \"____ itu besar.\"",
+    "jawapan": [
+     "rumah"
+    ],
+    "petunjuk": "Apakah yang besar?",
+    "terang": "Subjeknya \"Rumah itu\"."
+   },
+   {
+    "id": "u18-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ibu membeli ____ pisang.",
+    "pilihan": [
+     "sesikat",
+     "sehelai",
+     "sebatang",
+     "seekor"
+    ],
+    "jawapan": [
+     "sesikat"
+    ],
+    "petunjuk": "Cari penjodoh untuk pisang yang masih melekat sebaris.",
+    "terang": "\"Sesikat\" digunakan untuk sebaris pisang."
+   },
+   {
+    "id": "u18-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pilih ayat yang betul.",
+    "pilihan": [
+     "kami membeli-belah di Pasar Raya Maju Jaya.",
+     "Kami membeli-belah di Pasar Raya Maju Jaya.",
+     "Kami membeli-belah di pasar raya maju jaya.",
+     "Kami membeli-belah di Pasar raya Maju jaya."
+    ],
+    "jawapan": [
+     "Kami membeli-belah di Pasar Raya Maju Jaya."
+    ],
+    "petunjuk": "Semak huruf besar pada nama khas dan awal ayat.",
+    "terang": "\"Pasar Raya Maju Jaya\" ialah kata nama khas."
+   },
+   {
+    "id": "u18-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Beg itu dibuat daripada apa?",
+    "petikan": true,
+    "pilihan": [
+     "kain rentang",
+     "daun",
+     "kulit",
+     "kertas"
+    ],
+    "jawapan": [
+     "kain rentang"
+    ],
+    "petunjuk": "Apakah yang dibawa pulang oleh Puan Kamala?",
+    "terang": "Puan Kamala menjahit beg daripada kain rentang terpakai."
+   },
+   {
+    "id": "u18-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Untuk siapakah lima buah beg yang pertama?",
+    "petikan": true,
+    "pilihan": [
+     "anak jiran",
+     "guru",
+     "anak Puan Kamala",
+     "tiga buah sekolah"
+    ],
+    "jawapan": [
+     "anak jiran"
+    ],
+    "petunjuk": "Cari \"Mula-mula\" dalam petikan.",
+    "terang": "Dia membuat lima buah beg untuk anak jiran."
+   },
+   {
+    "id": "u18-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah kebaikan idea Puan Kamala?",
+    "petikan": true,
+    "pilihan": [
+     "Menjadikan sekolah lebih jauh",
+     "Mengurangkan sampah dan menambah pendapatan",
+     "Menyebabkan beg mahal",
+     "Menambah kain rentang di jalan"
+    ],
+    "jawapan": [
+     "Mengurangkan sampah dan menambah pendapatan"
+    ],
+    "petunjuk": "Fikirkan dua perkara: barang yang dibuang dan tempahan yang diterima.",
+    "terang": "Bahan buangan digunakan semula dan dia mendapat pendapatan."
+   },
+   {
+    "id": "u18-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat seruan?",
+    "pilihan": [
+     "Adakah itu idea kamu?",
+     "Tulis idea kamu.",
+     "Idea kamu bijak.",
+     "Wah, bijaknya idea kamu!"
+    ],
+    "jawapan": [
+     "Wah, bijaknya idea kamu!"
+    ],
+    "petunjuk": "Cari ayat yang menunjukkan perasaan kagum.",
+    "terang": "Ayat itu bermula dengan kata seru \"Wah\" dan berakhir dengan tanda seru."
+   },
+   {
+    "id": "u18-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Tukar kepada susunan songsang: \"Penemuan itu sungguh hebat.\"",
+    "pilihan": [
+     "Itu penemuan sungguh hebat.",
+     "Penemuan hebat sungguh itu.",
+     "Hebat itu penemuan sungguh.",
+     "Sungguh hebat penemuan itu."
+    ],
+    "jawapan": [
+     "Sungguh hebat penemuan itu."
+    ],
+    "petunjuk": "Bawa seluruh predikat ke depan.",
+    "terang": "Predikat \"sungguh hebat\" dibawa ke depan."
+   },
+   {
+    "id": "u18-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah penulis menggunakan ayat songsang?",
+    "pilihan": [
+     "untuk menyembunyikan subjek",
+     "untuk bertanya",
+     "untuk memberi penekanan",
+     "untuk memendekkan ayat"
+    ],
+    "jawapan": [
+     "untuk memberi penekanan"
+    ],
+    "petunjuk": "Perhatikan bahagian yang dibaca dahulu.",
+    "terang": "Bahagian yang dibawa ke depan mendapat penekanan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Beg daripada banner",
+   "isi": "Selepas pilihan raya, banyak kain rentang dibuang. Puan Kamala membawa pulang beberapa helai. Dia mencuci dan memotongnya, lalu menjahit beg sekolah yang kalis air. Mula-mula, dia membuat lima buah beg untuk anak jiran. Kini dia menerima tempahan daripada tiga buah sekolah."
+  },
+  "karangan": "Cadangkan satu barang baharu yang dibuat daripada barang terpakai. Tulis tiga ayat."
+ }
+]

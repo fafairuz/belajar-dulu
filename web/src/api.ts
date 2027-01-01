@@ -1,10 +1,11 @@
 export type RekodSoalan = { cubaan: number; betul: boolean; rehatHingga: number };
 type Ringkasan = { betul: number; jumlah: number; siap: number; bintang: number; dijawab: number; pertama: number; rehat: number };
 export type Kemajuan = Ringkasan & { soalan: Record<string, RekodSoalan> };
-export type Soalan = { id: string; tahun: number; jenis: 'pilih' | 'isi'; teks: string; pilihan?: string[] };
+export type Soalan = { id: string; tahun: number; jenis: 'pilih' | 'isi'; teks: string; pilihan?: string[]; petikan?: boolean };
 export type Pelajaran = {
-  id: string; tajuk: string; ringkas: string; rujukan: string; karangan: string;
+  id: string; unit: number; tema: string; tajuk: string; ringkas: string; rujukan: string; karangan: string;
   nota: { tahun: number; tajuk: string; isi: string; contoh: string[] }[];
+  petikan?: { tajuk: string; isi: string };
   soalan: Soalan[]; kemajuan: Kemajuan;
 };
 export type Profil = { id: string; nama: string; tahun: number; wau: number };
@@ -13,7 +14,7 @@ export type IdPenyedia = 'openai' | 'claude';
 export type Tetapan = {
   aktif: boolean; susunan: IdPenyedia[]; hadHarian: number; gunaHariIni: number; ralatAkhir: string | null;
   penyedia: Record<IdPenyedia, { aktif: boolean; model: string; adaKey: boolean }>;
-  profil: (Profil & { kemajuan: (Ringkasan & { id: string; tajuk: string })[] })[];
+  profil: (Profil & { kemajuan: (Ringkasan & { id: string; unit: number; tajuk: string })[] })[];
 };
 
 export async function api<T>(laluan: string, badan?: unknown): Promise<T> {

@@ -1,0 +1,783 @@
+[
+ {
+  "id": "ulang-kaji-tanya-penyata",
+  "unit": 25,
+  "tema": "Integriti",
+  "tajuk": "Ulang kaji ayat tanya, penyata dan aktif",
+  "ringkas": "Bertanya, menjawab dan bercerita.",
+  "rujukan": "Buku teks Tahun 4, Unit 25",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Satu maklumat, dua ayat",
+    "isi": "Ayat penyata memberikan maklumat. Ayat tanya meminta maklumat yang sama.",
+    "contoh": [
+     "Bomba memadamkan api.",
+     "Siapakah yang memadamkan api?"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Cerita dengan ayat aktif",
+    "isi": "Dalam cerita, mulakan dengan pelaku supaya pembaca tahu siapa yang bertindak.",
+    "contoh": [
+     "Hakim memulangkan dompet itu."
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Ayat perintah",
+    "isi": "Ayat perintah (command) menyuruh, melarang atau meminta.",
+    "contoh": [
+     "Tutup pintu itu.",
+     "Jangan buang sampah.",
+     "Tolong ambil buku itu."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u25-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Tukar kepada ayat tanya: \"Polis menjaga keselamatan kita.\"",
+    "pilihan": [
+     "Siapakah yang menjaga keselamatan kita?",
+     "Bilakah polis itu?",
+     "Di manakah keselamatan polis?",
+     "Polis menjaga keselamatan kita?!"
+    ],
+    "jawapan": [
+     "Siapakah yang menjaga keselamatan kita?"
+    ],
+    "petunjuk": "Ayat itu perlu dijawab dengan \"Polis\".",
+    "terang": "\"Siapakah\" digunakan kerana jawapannya ialah orang."
+   },
+   {
+    "id": "u25-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Jawapan yang sesuai bagi \"Di manakah guru bekerja?\" ialah ____.",
+    "pilihan": [
+     "Guru bekerja pada pagi.",
+     "Guru mengajar kerana minat.",
+     "Guru bekerja di sekolah.",
+     "Guru bernama Cikgu Lina."
+    ],
+    "jawapan": [
+     "Guru bekerja di sekolah."
+    ],
+    "petunjuk": "\"Di manakah\" bertanya tentang tempat.",
+    "terang": "\"Di sekolah\" ialah tempat."
+   },
+   {
+    "id": "u25-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat penyata?",
+    "pilihan": [
+     "Adakah tentera di sempadan?",
+     "Siapakah yang mengawal sempadan?",
+     "Kawal sempadan itu!",
+     "Tentera mengawal sempadan negara."
+    ],
+    "jawapan": [
+     "Tentera mengawal sempadan negara."
+    ],
+    "petunjuk": "Cari ayat yang memberitahu maklumat.",
+    "terang": "Ayat itu memberitahu tugas tentera."
+   },
+   {
+    "id": "u25-4",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Isi kata tanya: ____kah tugas seorang doktor? Dia merawat pesakit.",
+    "jawapan": [
+     "apa"
+    ],
+    "petunjuk": "Soalan ini bertanya tentang benda atau perkara.",
+    "terang": "\"Apakah\" digunakan untuk bertanya tentang perkara."
+   },
+   {
+    "id": "u25-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat aktif?",
+    "pilihan": [
+     "Sampah itu kami kutip.",
+     "Sampah dikutip oleh pekerja.",
+     "Pekerja mengutip sampah.",
+     "Sampah itu banyak."
+    ],
+    "jawapan": [
+     "Pekerja mengutip sampah."
+    ],
+    "petunjuk": "Cari ayat yang pelakunya di depan.",
+    "terang": "Pelaku \"Pekerja\" berada di depan dan kata kerjanya \"mengutip\"."
+   },
+   {
+    "id": "u25-6",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan ayat aktif: Juruwang itu ____ pelanggan yang tertinggal barang. (panggil)",
+    "jawapan": [
+     "memanggil"
+    ],
+    "petunjuk": "Huruf p gugur selepas mem-.",
+    "terang": "panggil → memanggil."
+   },
+   {
+    "id": "u25-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Berapakah ayat tanya di sini? \"Siapakah nama kamu? Saya Devi. Di manakah kamu tinggal?\"",
+    "pilihan": [
+     "satu",
+     "tiga",
+     "tiada",
+     "dua"
+    ],
+    "jawapan": [
+     "dua"
+    ],
+    "petunjuk": "Kira tanda soal.",
+    "terang": "Ada dua ayat yang berakhir dengan tanda soal."
+   },
+   {
+    "id": "u25-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Berapakah harga dua buah pen itu?",
+    "petikan": true,
+    "pilihan": [
+     "RM10",
+     "RM4",
+     "RM16",
+     "RM6"
+    ],
+    "jawapan": [
+     "RM4"
+    ],
+    "petunjuk": "Baca ayat kedua petikan.",
+    "terang": "Petikan menyatakan harganya RM4."
+   },
+   {
+    "id": "u25-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah yang dilakukan oleh Amin selepas mengira wang?",
+    "petikan": true,
+    "pilihan": [
+     "Dia pulang ke rumah",
+     "Dia membeli pen lagi",
+     "Dia menyimpan wang itu",
+     "Dia memulangkan RM10"
+    ],
+    "jawapan": [
+     "Dia memulangkan RM10"
+    ],
+    "petunjuk": "Baca ayat yang ada perkataan \"kemudian\".",
+    "terang": "Amin kembali ke kaunter dan memulangkan RM10."
+   },
+   {
+    "id": "u25-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Berapakah baki yang sebenar untuk Amin?",
+    "petikan": true,
+    "pilihan": [
+     "RM16",
+     "RM4",
+     "RM6",
+     "RM10"
+    ],
+    "jawapan": [
+     "RM6"
+    ],
+    "petunjuk": "Tolak harga pen daripada wang yang dibayar.",
+    "terang": "RM10 tolak RM4 ialah RM6."
+   },
+   {
+    "id": "u25-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat perintah?",
+    "pilihan": [
+     "Siapakah yang menutup lampu?",
+     "Lampu itu terang.",
+     "Wah, terangnya lampu!",
+     "Tolong tutup lampu."
+    ],
+    "jawapan": [
+     "Tolong tutup lampu."
+    ],
+    "petunjuk": "Cari ayat yang meminta seseorang membuat sesuatu.",
+    "terang": "\"Tolong\" digunakan untuk meminta dengan sopan."
+   },
+   {
+    "id": "u25-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "____ bercakap semasa guru mengajar.",
+    "pilihan": [
+     "Jangan",
+     "Silakan",
+     "Bukan",
+     "Siapakah"
+    ],
+    "jawapan": [
+     "Jangan"
+    ],
+    "petunjuk": "Cari perkataan yang melarang.",
+    "terang": "\"Jangan\" digunakan untuk melarang."
+   },
+   {
+    "id": "u25-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang paling sopan?",
+    "pilihan": [
+     "Kamu mesti duduk sini!",
+     "Duduk!",
+     "Sila duduk di sini.",
+     "Jangan berdiri di situ!"
+    ],
+    "jawapan": [
+     "Sila duduk di sini."
+    ],
+    "petunjuk": "Cari kata yang digunakan untuk menjemput.",
+    "terang": "\"Sila\" digunakan untuk menjemput dengan sopan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Baki wang",
+   "isi": "Hari itu, Amin membeli dua buah pen di koperasi sekolah. Harganya RM4. Dia membayar RM10, tetapi penjaga kaunter memulangkan RM16. Amin mengira wang itu dua kali. Dia kemudian kembali ke kaunter dan memulangkan RM10. \"Terima kasih, Amin. Kamu sungguh jujur,\" kata penjaga kaunter."
+  },
+  "karangan": "Ceritakan tugas kamu di rumah dalam tiga ayat aktif."
+ },
+ {
+  "id": "ulang-kaji-susunan-kerja",
+  "unit": 26,
+  "tema": "Integriti",
+  "tajuk": "Ulang kaji susunan ayat dan kata kerja",
+  "ringkas": "Songsangkan ayat dan pilih kata kerja yang tepat.",
+  "rujukan": "Buku teks Tahun 4, Unit 26",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Cari pemisahnya",
+    "isi": "Cari tempat subjek berakhir dan predikat bermula. Kemudian, tukar kedudukannya.",
+    "contoh": [
+     "Ketua kelas itu / Abdul Hakim. → Abdul Hakim / ketua kelas itu."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata kerja yang tepat",
+    "isi": "Baca keseluruhan ayat sebelum memilih. Kata kerja yang hampir sama boleh membawa maksud yang berlainan.",
+    "contoh": [
+     "menaikkan bendera",
+     "menurunkan muatan",
+     "mengunci pintu"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Kata bantu",
+    "isi": "Kata bantu (auxiliary) berada di depan kata kerja untuk menunjukkan masa atau keadaan.",
+    "contoh": [
+     "sudah makan",
+     "sedang tidur",
+     "akan pergi",
+     "boleh berenang"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u26-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat susunan biasa?",
+    "pilihan": [
+     "Ke bilik guru Azim.",
+     "Dari kantin mereka.",
+     "Azim pergi ke bilik guru.",
+     "Sangat cantik beg itu."
+    ],
+    "jawapan": [
+     "Azim pergi ke bilik guru."
+    ],
+    "petunjuk": "Cari ayat yang bermula dengan subjek.",
+    "terang": "Subjek \"Azim\" berada di depan."
+   },
+   {
+    "id": "u26-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat susunan songsang?",
+    "pilihan": [
+     "Zara ke perpustakaan.",
+     "Perlu membersihkan kelas semua murid.",
+     "Semua murid perlu membersihkan kelas.",
+     "Guru itu ibunya."
+    ],
+    "jawapan": [
+     "Perlu membersihkan kelas semua murid."
+    ],
+    "petunjuk": "Cari ayat yang subjeknya di belakang.",
+    "terang": "Subjek \"semua murid\" berada di belakang."
+   },
+   {
+    "id": "u26-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Tukar kepada susunan songsang: \"Cerita buku itu sungguh menyeronokkan.\"",
+    "pilihan": [
+     "Buku itu cerita sungguh menyeronokkan.",
+     "Sungguh menyeronokkan cerita buku itu.",
+     "Menyeronokkan buku sungguh cerita itu.",
+     "Cerita sungguh buku itu menyeronokkan."
+    ],
+    "jawapan": [
+     "Sungguh menyeronokkan cerita buku itu."
+    ],
+    "petunjuk": "Bawa predikat ke depan.",
+    "terang": "Predikat \"sungguh menyeronokkan\" dibawa ke depan."
+   },
+   {
+    "id": "u26-4",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan susunan biasa. \"Sangat rajin murid itu.\" → \"____ itu sangat rajin.\"",
+    "jawapan": [
+     "murid"
+    ],
+    "petunjuk": "Siapakah yang rajin?",
+    "terang": "Subjeknya \"Murid itu\"."
+   },
+   {
+    "id": "u26-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pengawal itu ____ pagar selepas semua orang pulang.",
+    "pilihan": [
+     "terkunci oleh",
+     "kuncian",
+     "dikunci",
+     "mengunci"
+    ],
+    "jawapan": [
+     "mengunci"
+    ],
+    "petunjuk": "Pengawal melakukan perbuatan pada pagar.",
+    "terang": "\"Mengunci\" ialah kata kerja aktif transitif."
+   },
+   {
+    "id": "u26-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Jam besar itu ____ oleh Encik Zul setiap minggu.",
+    "pilihan": [
+     "membersihkan",
+     "dibersihkan",
+     "pembersih",
+     "bersih"
+    ],
+    "jawapan": [
+     "dibersihkan"
+    ],
+    "petunjuk": "Ada perkataan \"oleh\".",
+    "terang": "\"Dibersihkan\" ialah kata kerja pasif."
+   },
+   {
+    "id": "u26-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Selepas bekerja selama empat puluh tahun, beliau ____.",
+    "pilihan": [
+     "bersaran",
+     "bersarang",
+     "menyarakan",
+     "bersara"
+    ],
+    "jawapan": [
+     "bersara"
+    ],
+    "petunjuk": "Dalam English, \"retire\".",
+    "terang": "\"Bersara\" bermaksud berhenti kerja setelah cukup umur."
+   },
+   {
+    "id": "u26-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Berapa lamakah Encik Muthu bekerja di stesen itu?",
+    "petikan": true,
+    "pilihan": [
+     "tiga puluh tahun",
+     "tiga tahun",
+     "lima puluh tahun",
+     "lima tahun"
+    ],
+    "jawapan": [
+     "tiga puluh tahun"
+    ],
+    "petunjuk": "Baca ayat pertama petikan.",
+    "terang": "Dia menjaga pintu stesen selama tiga puluh tahun."
+   },
+   {
+    "id": "u26-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Bilakah Encik Muthu membuka mangga kunci?",
+    "petikan": true,
+    "pilihan": [
+     "setiap subuh",
+     "pada hari Ahad",
+     "setiap malam",
+     "setiap petang"
+    ],
+    "jawapan": [
+     "setiap subuh"
+    ],
+    "petunjuk": "Cari perkataan \"membuka\" dalam petikan.",
+    "terang": "Dia membuka lima buah mangga setiap subuh."
+   },
+   {
+    "id": "u26-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah maksud \"Matanya berkaca-kaca\"?",
+    "petikan": true,
+    "pilihan": [
+     "Dia mengantuk",
+     "Dia hampir menangis kerana terharu",
+     "Matanya sakit",
+     "Dia memakai cermin mata"
+    ],
+    "jawapan": [
+     "Dia hampir menangis kerana terharu"
+    ],
+    "petunjuk": "Fikirkan rupa mata yang dipenuhi air.",
+    "terang": "Ungkapan itu menunjukkan dia terharu."
+   },
+   {
+    "id": "u26-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Jangan bising. Adik ____ tidur.",
+    "pilihan": [
+     "pernah",
+     "mesti",
+     "sudah akan",
+     "sedang"
+    ],
+    "jawapan": [
+     "sedang"
+    ],
+    "petunjuk": "Perbuatan itu berlaku sekarang.",
+    "terang": "\"Sedang\" menunjukkan perbuatan yang masih berlaku."
+   },
+   {
+    "id": "u26-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Esok, kami ____ melawat muzium.",
+    "pilihan": [
+     "pernah",
+     "sudah",
+     "telah",
+     "akan"
+    ],
+    "jawapan": [
+     "akan"
+    ],
+    "petunjuk": "Esok belum tiba.",
+    "terang": "\"Akan\" menunjukkan perkara yang belum berlaku."
+   },
+   {
+    "id": "u26-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Tukar kepada susunan songsang: \"Mereka dari Sabah.\"",
+    "pilihan": [
+     "Sabah dari mereka.",
+     "Mereka Sabah dari.",
+     "Dari mereka Sabah.",
+     "Dari Sabah mereka."
+    ],
+    "jawapan": [
+     "Dari Sabah mereka."
+    ],
+    "petunjuk": "Bawa predikat \"dari Sabah\" ke depan.",
+    "terang": "Predikatnya ialah frasa sendi nama \"dari Sabah\"."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Jurukunci stesen",
+   "isi": "Encik Muthu menjaga pintu stesen kereta api lama selama tiga puluh tahun. Setiap subuh, dia membuka lima buah mangga kunci. Setiap malam, semua pintu dikunci semula olehnya. Dia tidak pernah lewat. Pada hari terakhirnya bekerja, rakan-rakannya menghadiahkan sebatang anak kunci emas. Matanya berkaca-kaca."
+  },
+  "karangan": "Ceritakan tentang seorang pekerja yang rajin dalam tiga ayat. Guna satu ayat susunan songsang."
+ },
+ {
+  "id": "ulang-kaji-akhir",
+  "unit": 27,
+  "tema": "Integriti",
+  "tajuk": "Ulang kaji akhir",
+  "ringkas": "Satukan kata nafi, sajak dan kemahiran seluruh buku.",
+  "rujukan": "Buku teks Tahun 4, Unit 27",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata nafi sekali lagi",
+    "isi": "\"Bukan\" untuk kata nama dan kata sendi nama. \"Tidak\" untuk kata kerja dan kata adjektif.",
+    "contoh": [
+     "bukan seorang",
+     "bukan untuk saya",
+     "tidak gagal",
+     "tidak takut"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Maksud rangkap sajak",
+    "isi": "Cari kata penting dalam rangkap. Tulis maksudnya dengan ayat sendiri tanpa menyalin.",
+    "contoh": [
+     "\"Daki bukit walau berliku\" → teruskan usaha walaupun sukar"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Semak sebelum hantar",
+    "isi": "Sebelum menghantar karangan, semak huruf besar, tanda baca, ejaan dan imbuhan.",
+    "contoh": [
+     "Huruf besar pada nama?",
+     "Noktah di hujung ayat?",
+     "\"di\" berjarak untuk tempat?"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Kata pemeri",
+    "isi": "\"Ialah\" digunakan di depan kata nama. \"Adalah\" digunakan di depan kata adjektif atau kata sendi nama.",
+    "contoh": [
+     "Cita-cita saya ialah doktor.",
+     "Hadiah itu adalah untuk kamu."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u27-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Dia ____ orang yang mudah berputus asa.",
+    "pilihan": [
+     "belum",
+     "jangan",
+     "bukan",
+     "tidak"
+    ],
+    "jawapan": [
+     "bukan"
+    ],
+    "petunjuk": "\"Orang\" ialah kata nama.",
+    "terang": "Guna \"bukan\" di depan kata nama."
+   },
+   {
+    "id": "u27-2",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Isi dengan kata nafi: Saya ____ takut mencuba perkara baharu.",
+    "jawapan": [
+     "tidak"
+    ],
+    "petunjuk": "\"Takut\" ialah kata adjektif.",
+    "terang": "Guna \"tidak\" di depan kata adjektif."
+   },
+   {
+    "id": "u27-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Kejayaan itu bukan datang sendiri tidak.",
+     "Kejayaan itu tidak untuk saya seorang.",
+     "Kejayaan itu bukan untuk saya seorang.",
+     "Kejayaan itu tidak milik saya seorang."
+    ],
+    "jawapan": [
+     "Kejayaan itu bukan untuk saya seorang."
+    ],
+    "petunjuk": "\"Untuk\" ialah kata sendi nama.",
+    "terang": "Guna \"bukan\" di depan kata sendi nama."
+   },
+   {
+    "id": "u27-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang ditulis dengan betul?",
+    "pilihan": [
+     "Saya belajar disekolah kebangsaan seri indah.",
+     "Saya belajar di sekolah kebangsaan Seri indah.",
+     "saya belajar di Sekolah Kebangsaan Seri Indah",
+     "Saya belajar di Sekolah Kebangsaan Seri Indah."
+    ],
+    "jawapan": [
+     "Saya belajar di Sekolah Kebangsaan Seri Indah."
+    ],
+    "petunjuk": "Semak huruf besar, jarak pada \"di\" dan noktah.",
+    "terang": "Nama sekolah ialah kata nama khas dan \"di\" untuk tempat ditulis berjarak."
+   },
+   {
+    "id": "u27-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pilih kata hubung: Dia berlatih setiap hari ____ menjadi juara.",
+    "pilihan": [
+     "atau",
+     "supaya",
+     "tetapi",
+     "walaupun"
+    ],
+    "jawapan": [
+     "supaya"
+    ],
+    "petunjuk": "Juara ialah tujuannya.",
+    "terang": "\"Supaya\" menunjukkan tujuan."
+   },
+   {
+    "id": "u27-6",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Kami ____ sampah di padang. (kutip)",
+    "jawapan": [
+     "mengutip"
+    ],
+    "petunjuk": "Huruf k gugur. Sebut \"meng...\".",
+    "terang": "kutip → mengutip."
+   },
+   {
+    "id": "u27-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata majmuk mantap?",
+    "pilihan": [
+     "jam tangan",
+     "nasi lemak",
+     "kerjasama",
+     "kerusi roda"
+    ],
+    "jawapan": [
+     "kerjasama"
+    ],
+    "petunjuk": "Cari perkataan yang ditulis rapat.",
+    "terang": "\"Kerjasama\" ditulis rapat."
+   },
+   {
+    "id": "u27-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah maksud \"aku bangun dan mendaki semula\"?",
+    "petikan": true,
+    "pilihan": [
+     "Dia berhenti berusaha",
+     "Dia mencuba lagi selepas gagal",
+     "Dia bangun daripada tidur",
+     "Dia turun dari tangga"
+    ],
+    "jawapan": [
+     "Dia mencuba lagi selepas gagal"
+    ],
+    "petunjuk": "\"Mendaki\" dalam sajak ini ialah kiasan bagi usaha.",
+    "terang": "Baris itu bermaksud mencuba lagi selepas gagal."
+   },
+   {
+    "id": "u27-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Berapa lamakah Arif berlatih setiap malam?",
+    "petikan": true,
+    "pilihan": [
+     "satu jam",
+     "dua minit",
+     "sepuluh minit",
+     "dua bulan"
+    ],
+    "jawapan": [
+     "sepuluh minit"
+    ],
+    "petunjuk": "Jangan keliru antara masa setiap malam dengan jumlah tempoh.",
+    "terang": "Arif berlatih sepuluh minit setiap malam."
+   },
+   {
+    "id": "u27-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah yang dilambangkan oleh \"anak tangga\" dalam sajak itu?",
+    "petikan": true,
+    "pilihan": [
+     "kawan yang ramai",
+     "usaha sedikit demi sedikit",
+     "ujian yang mudah",
+     "rumah yang tinggi"
+    ],
+    "jawapan": [
+     "usaha sedikit demi sedikit"
+    ],
+    "petunjuk": "Dia mendaki \"satu demi satu\".",
+    "terang": "Setiap anak tangga melambangkan satu langkah kecil ke arah kejayaan."
+   },
+   {
+    "id": "u27-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Cita-cita saya ____ seorang jurutera.",
+    "pilihan": [
+     "adalah",
+     "oleh",
+     "ialah",
+     "daripada"
+    ],
+    "jawapan": [
+     "ialah"
+    ],
+    "petunjuk": "\"Seorang jurutera\" ialah frasa nama.",
+    "terang": "Guna kata pemeri \"ialah\" di depan frasa nama."
+   },
+   {
+    "id": "u27-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Hadiah itu ____ daripada pihak sekolah.",
+    "pilihan": [
+     "ialah",
+     "supaya",
+     "para",
+     "adalah"
+    ],
+    "jawapan": [
+     "adalah"
+    ],
+    "petunjuk": "\"Daripada\" ialah kata sendi nama.",
+    "terang": "Guna kata pemeri \"adalah\" di depan kata sendi nama."
+   },
+   {
+    "id": "u27-13",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Lengkapkan peribahasa: Di mana ada kemahuan, di situ ada ____.",
+    "jawapan": [
+     "jalan"
+    ],
+    "petunjuk": "Kita menggunakannya untuk sampai ke sesuatu tempat.",
+    "terang": "Peribahasa ini bermaksud usaha membawa kejayaan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Tangga",
+   "isi": "Sajak pendek: \"Aku mendaki anak tangga, / satu demi satu, tidak tergesa. / Jika kakiku tersilap langkah, / aku bangun dan mendaki semula.\" Sajak ini ditulis oleh Arif selepas dia gagal dalam ujian sifir. Dia berlatih sepuluh minit setiap malam. Dua bulan kemudian, dia menghafal semuanya."
+  },
+  "karangan": "Tulis lima ayat tentang cita-cita kamu dan cara kamu mahu mencapainya."
+ }
+]

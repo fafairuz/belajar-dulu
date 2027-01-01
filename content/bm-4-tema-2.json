@@ -1,0 +1,766 @@
+[
+ {
+  "id": "penjodoh-dan-kata-kerja",
+  "unit": 4,
+  "tema": "Kesihatan dan Kebersihan",
+  "tajuk": "Penjodoh bilangan dan kata kerja transitif",
+  "ringkas": "Kira benda dengan betul dan cari objek ayat.",
+  "rujukan": "Buku teks Tahun 4, Unit 4",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Penjodoh bilangan",
+    "isi": "Penjodoh bilangan (classifier) berada di antara bilangan dengan kata nama. Pilih mengikut bentuk atau jenis benda.",
+    "contoh": [
+     "dua orang doktor",
+     "tiga ekor kucing",
+     "sebiji telur",
+     "sehelai baju",
+     "sebatang pensel",
+     "sebuah kereta",
+     "sekeping roti"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata kerja transitif",
+    "isi": "Kata kerja transitif memerlukan objek (object), iaitu orang atau benda yang menerima perbuatan.",
+    "contoh": [
+     "Kakak melipat baju. (objek: baju)",
+     "Abang mencuci kereta. (objek: kereta)"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Lagi penjodoh bilangan",
+    "isi": "Beberapa benda ada penjodoh bilangan yang khas.",
+    "contoh": [
+     "sebilah pisau",
+     "sepucuk surat",
+     "sebentuk cincin",
+     "seutas rantai",
+     "sekaki payung"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u4-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayah membeli dua ____ ikan di pasar.",
+    "pilihan": [
+     "buah",
+     "batang",
+     "ekor",
+     "orang"
+    ],
+    "jawapan": [
+     "ekor"
+    ],
+    "petunjuk": "Ikan ialah haiwan.",
+    "terang": "Guna \"ekor\" untuk haiwan."
+   },
+   {
+    "id": "u4-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Terdapat tiga ____ jururawat di klinik itu.",
+    "pilihan": [
+     "biji",
+     "buah",
+     "ekor",
+     "orang"
+    ],
+    "jawapan": [
+     "orang"
+    ],
+    "petunjuk": "Jururawat ialah manusia.",
+    "terang": "Guna \"orang\" untuk manusia."
+   },
+   {
+    "id": "u4-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pilih frasa yang betul.",
+    "pilihan": [
+     "sehelai baju",
+     "sebiji baju",
+     "seekor baju",
+     "sebatang baju"
+    ],
+    "jawapan": [
+     "sehelai baju"
+    ],
+    "petunjuk": "Baju nipis dan boleh dilipat, seperti kertas.",
+    "terang": "Guna \"helai\" untuk benda nipis seperti baju, kain dan kertas."
+   },
+   {
+    "id": "u4-4",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Isi penjodoh bilangan: Adik makan se____ telur rebus.",
+    "jawapan": [
+     "biji"
+    ],
+    "petunjuk": "Ia digunakan untuk benda kecil yang bulat, seperti guli.",
+    "terang": "Sebiji telur. Guna \"biji\" untuk benda kecil dan bulat."
+   },
+   {
+    "id": "u4-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah objek dalam ayat ini? \"Ibu menggoreng ikan.\"",
+    "pilihan": [
+     "tiada objek",
+     "ikan",
+     "Ibu",
+     "menggoreng"
+    ],
+    "jawapan": [
+     "ikan"
+    ],
+    "petunjuk": "Ibu menggoreng apa?",
+    "terang": "Ikan menerima perbuatan menggoreng."
+   },
+   {
+    "id": "u4-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah ada kata kerja transitif?",
+    "pilihan": [
+     "Kakak melukis pemandangan.",
+     "Datuk berehat.",
+     "Mereka bersenam.",
+     "Bayi itu tidur."
+    ],
+    "jawapan": [
+     "Kakak melukis pemandangan."
+    ],
+    "petunjuk": "Cari ayat yang ada objek.",
+    "terang": "\"Melukis\" menerima objek \"pemandangan\"."
+   },
+   {
+    "id": "u4-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis objek dalam ayat ini: \"Pekebun itu menyiram bunga.\"",
+    "jawapan": [
+     "bunga"
+    ],
+    "petunjuk": "Pekebun itu menyiram apa?",
+    "terang": "Bunga menerima perbuatan menyiram."
+   },
+   {
+    "id": "u4-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah yang diberikan oleh doktor?",
+    "petikan": true,
+    "pilihan": [
+     "semangkuk bubur",
+     "sebotol ubat batuk",
+     "sehelai tuala",
+     "sebiji buah"
+    ],
+    "jawapan": [
+     "sebotol ubat batuk"
+    ],
+    "petunjuk": "Cari perkataan \"memberikan\" dalam petikan.",
+    "terang": "Doktor memberikan sebotol ubat batuk."
+   },
+   {
+    "id": "u4-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Siapakah yang menyediakan bubur?",
+    "petikan": true,
+    "pilihan": [
+     "Wei Jie",
+     "doktor",
+     "kakak",
+     "ibu"
+    ],
+    "jawapan": [
+     "kakak"
+    ],
+    "petunjuk": "Lihat ayat tentang apa yang berlaku di rumah.",
+    "terang": "Petikan menyatakan kakak menyediakan semangkuk bubur."
+   },
+   {
+    "id": "u4-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah Wei Jie kembali sihat?",
+    "petikan": true,
+    "pilihan": [
+     "Dia pergi ke sekolah",
+     "Dia mengikut nasihat doktor dan dijaga keluarganya",
+     "Dia bermain di luar rumah",
+     "Dia tidak makan langsung"
+    ],
+    "jawapan": [
+     "Dia mengikut nasihat doktor dan dijaga keluarganya"
+    ],
+    "petunjuk": "Gabungkan pesan doktor dengan apa yang berlaku di rumah.",
+    "terang": "Dia makan ubat, berehat dan dijaga dengan baik."
+   },
+   {
+    "id": "u4-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Posmen menghantar ____ surat kepada nenek.",
+    "pilihan": [
+     "sekaki",
+     "sebentuk",
+     "sepucuk",
+     "sebilah"
+    ],
+    "jawapan": [
+     "sepucuk"
+    ],
+    "petunjuk": "Penjodoh ini juga digunakan untuk senapang.",
+    "terang": "Penjodoh bilangan bagi surat ialah \"pucuk\"."
+   },
+   {
+    "id": "u4-12",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Isi penjodoh bilangan: Ibu memakai se____ cincin emas.",
+    "jawapan": [
+     "bentuk"
+    ],
+    "petunjuk": "Maksud lain perkataan ini ialah \"shape\".",
+    "terang": "Penjodoh bilangan bagi cincin ialah \"bentuk\"."
+   },
+   {
+    "id": "u4-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Pilih ayat yang betul.",
+    "pilihan": [
+     "Kakak membawa sebentuk payung.",
+     "Kakak membawa sebilah payung.",
+     "Kakak membawa sepucuk payung.",
+     "Kakak membawa sekaki payung."
+    ],
+    "jawapan": [
+     "Kakak membawa sekaki payung."
+    ],
+    "petunjuk": "Tangkai payung berdiri seperti sebelah anggota badan.",
+    "terang": "Penjodoh bilangan bagi payung ialah \"kaki\"."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Demam Wei Jie",
+   "isi": "Wei Jie demam sejak malam tadi. Ibunya membawa dia ke klinik. Doktor memeriksa tekak Wei Jie dan memberikan sebotol ubat batuk. \"Minum air kosong dan berehat,\" pesan doktor. Di rumah, kakak menyediakan semangkuk bubur. Dua hari kemudian, Wei Jie kembali sihat."
+  },
+  "karangan": "Ceritakan apa yang kamu buat apabila ahli keluarga sakit. Tulis tiga ayat dan guna satu penjodoh bilangan."
+ },
+ {
+  "id": "kata-kerja-tak-transitif",
+  "unit": 5,
+  "tema": "Kesihatan dan Kebersihan",
+  "tajuk": "Kata kerja tak transitif",
+  "ringkas": "Kenal kata kerja yang tidak perlukan objek.",
+  "rujukan": "Buku teks Tahun 4, Unit 5",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Tanpa pelengkap",
+    "isi": "Kata kerja tak transitif tidak memerlukan objek. Ada yang sudah lengkap dengan sendirinya.",
+    "contoh": [
+     "Bayi itu ketawa.",
+     "Burung terbang."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Dengan pelengkap",
+    "isi": "Ada kata kerja yang perlukan pelengkap supaya maksudnya lengkap. Pelengkap bukan objek.",
+    "contoh": [
+     "Ayah berada di pejabat.",
+     "Dia menjadi ketua kelas.",
+     "Baju itu beransur kering."
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Ber- dan meN-",
+    "isi": "Awalan ber- biasanya membentuk kata kerja tak transitif. Awalan meN- selalunya membentuk kata kerja transitif.",
+    "contoh": [
+     "berkumpul (tiada objek)",
+     "mengumpulkan buku (ada objek)"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u5-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah ada kata kerja tak transitif?",
+    "pilihan": [
+     "Abang membaca akhbar.",
+     "Ayah membaiki kipas.",
+     "Emak memotong sayur.",
+     "Adik menangis."
+    ],
+    "jawapan": [
+     "Adik menangis."
+    ],
+    "petunjuk": "Cari ayat yang lengkap tanpa objek.",
+    "terang": "\"Menangis\" tidak memerlukan objek."
+   },
+   {
+    "id": "u5-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah pelengkap dalam ayat ini? \"Kucing itu berada di bawah meja.\"",
+    "pilihan": [
+     "itu berada",
+     "berada",
+     "Kucing itu",
+     "di bawah meja"
+    ],
+    "jawapan": [
+     "di bawah meja"
+    ],
+    "petunjuk": "Kucing itu berada di mana?",
+    "terang": "\"Di bawah meja\" melengkapkan maksud \"berada\"."
+   },
+   {
+    "id": "u5-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Murid-murid ____ di dewan sebelum program bermula.",
+    "pilihan": [
+     "mengumpulkan",
+     "berkumpul",
+     "dikumpulkan",
+     "pengumpul"
+    ],
+    "jawapan": [
+     "berkumpul"
+    ],
+    "petunjuk": "Mereka sendiri datang ke situ, dan tiada objek selepas tempat kosong.",
+    "terang": "\"Berkumpul\" ialah kata kerja tak transitif, jadi ia tidak memerlukan objek."
+   },
+   {
+    "id": "u5-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah memerlukan pelengkap supaya lengkap?",
+    "pilihan": [
+     "Burung terbang ...",
+     "Abang menjadi ...",
+     "Datuk ketawa ...",
+     "Adik tidur ..."
+    ],
+    "jawapan": [
+     "Abang menjadi ..."
+    ],
+    "petunjuk": "Ayat manakah terasa tergantung jika berhenti di situ?",
+    "terang": "\"Menjadi\" perlukan pelengkap, contohnya \"Abang menjadi jurulatih.\""
+   },
+   {
+    "id": "u5-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis kata kerja dalam ayat ini: \"Daun kering itu gugur.\"",
+    "jawapan": [
+     "gugur"
+    ],
+    "petunjuk": "Apakah yang berlaku kepada daun itu?",
+    "terang": "\"Gugur\" ialah kata kerja tak transitif tanpa pelengkap."
+   },
+   {
+    "id": "u5-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pilih perkataan yang sesuai: Kami ____ di taman setiap petang.",
+    "pilihan": [
+     "bersenam",
+     "membawa",
+     "mencuci",
+     "menyenamkan"
+    ],
+    "jawapan": [
+     "bersenam"
+    ],
+    "petunjuk": "Ayat itu tidak ada objek.",
+    "terang": "\"Bersenam\" lengkap tanpa objek."
+   },
+   {
+    "id": "u5-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang tidak ada objek?",
+    "pilihan": [
+     "Ibu melipat tuala.",
+     "Ibu membasuh pinggan.",
+     "Ibu menyiram pokok.",
+     "Ibu duduk di beranda."
+    ],
+    "jawapan": [
+     "Ibu duduk di beranda."
+    ],
+    "petunjuk": "Cuba tanya \"apa?\" selepas setiap kata kerja.",
+    "terang": "\"Di beranda\" ialah tempat, bukan objek."
+   },
+   {
+    "id": "u5-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Bilakah mereka mengutip sampah?",
+    "petikan": true,
+    "pilihan": [
+     "sekali setahun",
+     "setiap pagi",
+     "pada hari Ahad",
+     "setiap hari Sabtu"
+    ],
+    "jawapan": [
+     "setiap hari Sabtu"
+    ],
+    "petunjuk": "Cari nama hari dalam petikan.",
+    "terang": "Mereka berkumpul setiap hari Sabtu."
+   },
+   {
+    "id": "u5-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah tanda sungai itu sudah bersih?",
+    "petikan": true,
+    "pilihan": [
+     "Airnya berbau",
+     "Tiada murid di situ",
+     "Plastik terapung",
+     "Airnya jernih dan ada anak ikan"
+    ],
+    "jawapan": [
+     "Airnya jernih dan ada anak ikan"
+    ],
+    "petunjuk": "Baca dua ayat terakhir petikan.",
+    "terang": "Air jernih dan anak ikan menunjukkan sungai itu sudah bersih."
+   },
+   {
+    "id": "u5-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah pengajaran petikan ini?",
+    "petikan": true,
+    "pilihan": [
+     "Sungai tidak perlu dijaga",
+     "Usaha bersama-sama boleh memulihkan alam",
+     "Sekolah perlu dibina jauh dari sungai",
+     "Ikan suka plastik"
+    ],
+    "jawapan": [
+     "Usaha bersama-sama boleh memulihkan alam"
+    ],
+    "petunjuk": "Bandingkan keadaan sungai dahulu dengan sekarang.",
+    "terang": "Sungai itu pulih kerana semua orang berusaha bersama-sama."
+   },
+   {
+    "id": "u5-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah menggunakan kata kerja transitif?",
+    "pilihan": [
+     "Kami berehat sebentar.",
+     "Murid berkumpul di padang.",
+     "Mereka bersorak dengan gembira.",
+     "Cikgu mengumpulkan buku latihan."
+    ],
+    "jawapan": [
+     "Cikgu mengumpulkan buku latihan."
+    ],
+    "petunjuk": "Cari ayat yang ada objek.",
+    "terang": "Objek bagi \"mengumpulkan\" ialah \"buku latihan\"."
+   },
+   {
+    "id": "u5-12",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Tambah awalan ber-: Kanak-kanak itu ____ di taman. (main)",
+    "jawapan": [
+     "bermain"
+    ],
+    "petunjuk": "Letak ber- di depan kata \"main\".",
+    "terang": "ber- + main = bermain."
+   },
+   {
+    "id": "u5-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Pilih ayat yang betul.",
+    "pilihan": [
+     "Ali belajar di bilik.",
+     "Ali berlajar di bilik.",
+     "Ali berajar di bilik.",
+     "Ali beajar di bilik."
+    ],
+    "jawapan": [
+     "Ali belajar di bilik."
+    ],
+    "petunjuk": "Kata ini istimewa: huruf r pada ber- bertukar.",
+    "terang": "ber- + ajar menjadi \"belajar\"."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Sungai di belakang sekolah",
+   "isi": "Sungai di belakang sekolah kami dahulu berbau busuk. Plastik terapung di mana-mana. Pada bulan Mac, kami menyertai projek sungai bersih. Kami berkumpul setiap hari Sabtu dan mengutip sampah di tebing. Kini air sungai kembali jernih. Anak ikan berenang di celah batu."
+  },
+  "karangan": "Ceritakan satu aktiviti menjaga kebersihan di kawasan rumah atau sekolah kamu dalam tiga ayat."
+ },
+ {
+  "id": "ayat-pasif",
+  "unit": 6,
+  "tema": "Kesihatan dan Kebersihan",
+  "tajuk": "Kata kerja pasif",
+  "ringkas": "Tukar ayat aktif kepada ayat pasif.",
+  "rujukan": "Buku teks Tahun 4, Unit 6",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Apa itu ayat pasif?",
+    "isi": "Dalam ayat pasif (passive), objek dibawa ke depan. Kata kerjanya menerima awalan di-.",
+    "contoh": [
+     "Kakak melipat baju. → Baju dilipat oleh kakak."
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Cari kata dasar dahulu",
+    "isi": "Buang meN- untuk mendapat kata dasar, kemudian tambah di-. Tulis di- rapat dengan kata kerja.",
+    "contoh": [
+     "memasak → masak → dimasak",
+     "menyapu → sapu → disapu",
+     "menolong → tolong → ditolong"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Pasif dengan \"saya\"",
+    "isi": "Jika pelakunya \"saya\", \"kami\", \"kita\", \"awak\" atau \"kamu\", jangan guna di- dan \"oleh\".",
+    "contoh": [
+     "Saya melipat baju itu. → Baju itu saya lipat."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u6-1",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan ayat pasif. Ibu memasak gulai. → Gulai ____ oleh ibu.",
+    "jawapan": [
+     "dimasak"
+    ],
+    "petunjuk": "Cari kata dasar \"memasak\", kemudian tambah di-.",
+    "terang": "Kata dasarnya \"masak\", jadi dimasak."
+   },
+   {
+    "id": "u6-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah ayat pasif bagi \"Ali menendang bola.\"?",
+    "pilihan": [
+     "Ali ditendang oleh bola.",
+     "Bola menendang oleh Ali.",
+     "Bola ditendang oleh Ali.",
+     "Bola menendang Ali."
+    ],
+    "jawapan": [
+     "Bola ditendang oleh Ali."
+    ],
+    "petunjuk": "Bawa objek ke depan, kemudian tukar meN- kepada di-.",
+    "terang": "Objek \"bola\" di depan dan \"menendang\" menjadi \"ditendang\"."
+   },
+   {
+    "id": "u6-3",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Pokok itu ____ oleh pekerja semalam. (tebang)",
+    "jawapan": [
+     "ditebang"
+    ],
+    "petunjuk": "Ada perkataan \"oleh\". Apakah imbuhan untuk ayat pasif?",
+    "terang": "di- + tebang = ditebang. Tulis rapat."
+   },
+   {
+    "id": "u6-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata kerja pasif?",
+    "pilihan": [
+     "bacaan",
+     "pembaca",
+     "membaca",
+     "dibaca"
+    ],
+    "jawapan": [
+     "dibaca"
+    ],
+    "petunjuk": "Cari perkataan yang bermula dengan di-.",
+    "terang": "\"Dibaca\" menerima awalan di-."
+   },
+   {
+    "id": "u6-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang ditulis dengan betul?",
+    "pilihan": [
+     "Lantai di sapu oleh abang.",
+     "Lantai disapu abang oleh.",
+     "Lantai disapu oleh abang.",
+     "Lantai menyapu oleh abang."
+    ],
+    "jawapan": [
+     "Lantai disapu oleh abang."
+    ],
+    "petunjuk": "Kata kerja pasif ditulis rapat dengan di-.",
+    "terang": "\"Disapu\" ialah kata kerja, jadi di- ditulis rapat."
+   },
+   {
+    "id": "u6-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Dalam ayat \"Kuih itu dimakan oleh adik.\", siapakah yang makan?",
+    "pilihan": [
+     "ibu",
+     "adik",
+     "kuih itu",
+     "tiada sesiapa"
+    ],
+    "jawapan": [
+     "adik"
+    ],
+    "petunjuk": "Lihat perkataan selepas \"oleh\".",
+    "terang": "Selepas \"oleh\" ialah pelaku, iaitu adik."
+   },
+   {
+    "id": "u6-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah ayat aktif bagi \"Pinggan dicuci oleh kakak.\"?",
+    "pilihan": [
+     "Kakak pencuci pinggan.",
+     "Pinggan mencuci kakak.",
+     "Kakak dicuci pinggan.",
+     "Kakak mencuci pinggan."
+    ],
+    "jawapan": [
+     "Kakak mencuci pinggan."
+    ],
+    "petunjuk": "Bawa pelaku ke depan dan guna meN-.",
+    "terang": "Pelakunya kakak, jadi \"Kakak mencuci pinggan.\""
+   },
+   {
+    "id": "u6-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Siapakah yang menyediakan bekal Amira?",
+    "petikan": true,
+    "pilihan": [
+     "Amira",
+     "ayah",
+     "pekerja kantin",
+     "guru"
+    ],
+    "jawapan": [
+     "ayah"
+    ],
+    "petunjuk": "Cari perkataan selepas \"disediakan oleh\".",
+    "terang": "Bekalnya disediakan oleh ayah."
+   },
+   {
+    "id": "u6-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah Amira berhenti membeli minuman manis?",
+    "petikan": true,
+    "pilihan": [
+     "Ayahnya marah",
+     "Kantin sudah tutup",
+     "Dia tahu minuman itu banyak gula",
+     "Dia tiada wang"
+    ],
+    "jawapan": [
+     "Dia tahu minuman itu banyak gula"
+    ],
+    "petunjuk": "Apakah yang ditunjukkan oleh gurunya?",
+    "terang": "Gurunya menunjukkan bahawa minuman itu mengandungi banyak gula."
+   },
+   {
+    "id": "u6-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah menunjukkan kesan tabiat baharu Amira?",
+    "petikan": true,
+    "pilihan": [
+     "Amira selalu membeli minuman manis.",
+     "Gurunya menunjukkan sebotol minuman.",
+     "Dia bermain bola jaring di kantin.",
+     "Badannya kini lebih cergas."
+    ],
+    "jawapan": [
+     "Badannya kini lebih cergas."
+    ],
+    "petunjuk": "Kesan ialah sesuatu yang berlaku selepas perubahan.",
+    "terang": "Selepas menukar tabiat, badan Amira menjadi lebih cergas."
+   },
+   {
+    "id": "u6-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah ayat pasif yang betul bagi \"Saya membaca buku itu.\"?",
+    "pilihan": [
+     "Buku itu saya membaca.",
+     "Buku itu dibaca oleh saya.",
+     "Buku itu membaca saya.",
+     "Buku itu saya baca."
+    ],
+    "jawapan": [
+     "Buku itu saya baca."
+    ],
+    "petunjuk": "Pelakunya \"saya\". Lihat nota terakhir.",
+    "terang": "Dengan \"saya\", guna kata dasar tanpa di- dan \"oleh\"."
+   },
+   {
+    "id": "u6-12",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Lengkapkan ayat pasif. Kami menanam pokok itu. → Pokok itu kami ____.",
+    "jawapan": [
+     "tanam"
+    ],
+    "petunjuk": "Pelakunya \"kami\", jadi guna kata dasar \"menanam\".",
+    "terang": "Kata dasarnya \"tanam\": Pokok itu kami tanam."
+   },
+   {
+    "id": "u6-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah kata dasar bagi \"disiram\" dan \"menyiram\"?",
+    "pilihan": [
+     "nyiram",
+     "siram",
+     "siraman",
+     "iram"
+    ],
+    "jawapan": [
+     "siram"
+    ],
+    "petunjuk": "Buang awalannya. Ingat bahawa huruf s gugur selepas meny-.",
+    "terang": "Kata dasar kedua-duanya ialah \"siram\"."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Bekal Amira",
+   "isi": "Amira selalu membeli minuman manis di kantin. Gurunya menunjukkan bahawa sebotol minuman itu mengandungi banyak gula. Sejak hari itu, Amira membawa bekal. Bekalnya disediakan oleh ayah: nasi, telur dan hirisan timun. Dia juga membawa air kosong. Badannya kini lebih cergas semasa bermain bola jaring."
+  },
+  "karangan": "Tulis tiga ayat tentang cara kamu menjaga kesihatan. Guna sekurang-kurangnya satu ayat pasif."
+ }
+]

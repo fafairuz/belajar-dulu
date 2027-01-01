@@ -15,8 +15,10 @@
 - [ ] 2. Kelas virtual: pelajaran, latihan, tutor AI
   - [x] Versi tempatan: latihan, karangan, tutor contoh, panel ibu bapa
   - [x] Profil anak (nama panggilan, tahun, wau) dengan kemajuan berasingan
-  - [x] 7 pelajaran BM gabungan Tahun 4 dan 5, 64 soalan; 4 daripadanya ikut kemahiran Unit 1-5 buku Tahun 4
-  - [ ] Unit 6-27 buku Tahun 4, diikuti kemahiran Tahun 5
+  - [x] Buku teks BM Tahun 4 lengkap: 27 unit ikut turutan, 351 soalan (243 Tahun 4, 108 Tahun 5),
+        satu petikan asli dan satu karangan setiap unit
+  - [x] Logo, favicon dan nota jenama (`docs/JENAMA.md`)
+  - [ ] Bahagian buku yang belum ada: lisan dan dengar, tulisan Jawi, nyanyian dan lakonan
   - [ ] Semak bahagian Tahun 5 dengan buku teks sebenar apabila tersedia
   - [ ] Pelajaran Tahun 3
   - [ ] Semak syarat penyedia AI, kemudian uji dengan key sebenar
@@ -35,6 +37,7 @@
 - Sengaja salah tidak memberi kelebihan: jawapan tidak pernah ditunjukkan, soalan berehat 5 minit
   selepas 3 kali salah, dan markah cubaan pertama kekal walaupun latihan diulang.
 - Fasa 3: jam belajar dikira daripada kemajuan sebenar; masa meneka atau berehat tidak dikira.
+- Unit 18-27 dalam buku banyak mengulang kemahiran Unit 1-17, jadi beberapa pelajaran bertajuk "Ulang kaji".
 - Latihan sebenar ikut topik buku teks sekolah anak, dengan ayat dan soalan asli. Disimpan di `content/`.
 - Jawapan objektif disemak oleh kod server, bukan AI. AI beri komen untuk karangan.
 - Kelas tetap berfungsi bila AI dimatikan atau gagal.

@@ -21,7 +21,7 @@ const REHAT_MS = 5 * 60 * 1000;
 const HOS = new Set(['localhost', '127.0.0.1']);
 const JENIS: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
 };
 
 const hosDari = (url: string) => {
@@ -117,7 +117,7 @@ export function buatApp(opt: { data: string; kandungan: string; web: string; fet
         ...x,
         kemajuan: untuk(x).map((p) => {
           const { soalan, ...k } = kemajuan(x, p);
-          return { id: p.id, tajuk: p.tajuk, ...k };
+          return { id: p.id, unit: p.unit, tajuk: p.tajuk, ...k };
         }),
       })),
     };

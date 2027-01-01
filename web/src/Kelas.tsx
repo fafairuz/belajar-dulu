@@ -70,7 +70,7 @@ function Latihan({ profil, p, kemas, ganti, soalanKe, setSoalanKe }: {
         })}
       </nav>
       <form onSubmit={hantar}>
-        <p className="aras">{s.tahun < profil.tahun ? `Asas Tahun ${s.tahun}` : `Tahun ${s.tahun}`}</p>
+        {s.petikan && p.petikan && <article className="petikan"><h3>{p.petikan.tajuk}</h3><p>{p.petikan.isi}</p></article>}
         <h2 className="soalan" id="teks-soalan">{s.teks}</h2>
         {s.jenis === 'pilih' ? (
           <div className={`pilihan ${s.pilihan!.every((x) => x.length < 24) ? 'dua' : ''}`} role="radiogroup" aria-labelledby="teks-soalan">
@@ -185,7 +185,7 @@ export function Kelas({ profil, p, kemas, ganti }: { profil: Profil; p: Pelajara
     <main className="kelas">
       <header>
         <a className="btn kecil" href="#/">Laluan</a>
-        <h1>{p.tajuk}</h1>
+        <div><h1>{p.tajuk}</h1><p className="sub">Unit {p.unit}, {p.tema}</p></div>
         <div className="tali-maju" role="progressbar" aria-label="Soalan betul" aria-valuemin={0} aria-valuemax={k.jumlah} aria-valuenow={k.betul}>
           <div><i style={{ width: `${(k.betul / k.jumlah) * 100}%` }} /><span style={{ left: `${(k.betul / k.jumlah) * 100}%` }}><Wau jenis={profil.wau} /></span></div>
           <b>{k.betul}/{k.jumlah}</b>
@@ -207,6 +207,7 @@ export function Kelas({ profil, p, kemas, ganti }: { profil: Profil; p: Pelajara
               </article>
             ))}
             <div className="tindakan"><button type="button" className="btn utama-btn" onClick={() => setBahagian('latihan')}>Saya faham, mula latihan</button></div>
+            <p className="sub rujukan">{p.rujukan}</p>
           </section>
         )}
         {bahagian === 'latihan' && <Latihan profil={profil} p={p} kemas={kemas} ganti={ganti} soalanKe={soalanKe} setSoalanKe={setSoalanKe} />}

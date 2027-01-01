@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, mesejRalat, type IdPenyedia, type Tetapan } from './api.ts';
-import { Bintang, NAMA_WAU, Wau } from './Wau.tsx';
+import { Bintang, Logo, NAMA_WAU, Wau } from './Wau.tsx';
 
 const NAMA: Record<IdPenyedia, string> = { openai: 'OpenAI', claude: 'Claude' };
 type Borang = { aktif: boolean; susunan: IdPenyedia[]; hadHarian: string; penyedia: Record<IdPenyedia, { aktif: boolean; model: string; key: string; buangKey: boolean }> };
@@ -80,19 +80,20 @@ function SenaraiAnak({ profil, kemas }: { profil: Anak[]; kemas: (t: Tetapan) =>
             </div>
           )}
           {a.kemajuan.length === 0 ? <p>Belum ada pelajaran untuk Tahun {a.tahun}.</p> : (
-            <div className="jadual"><table>
-              <thead><tr><th>Pelajaran</th><th>Bintang</th><th>Betul cubaan pertama</th><th>Kali berehat</th></tr></thead>
-              <tbody>{a.kemajuan.map((k) => (
-                <tr key={k.id}><td>{k.tajuk}</td><td>{k.siap ? <Bintang n={k.bintang} /> : k.dijawab ? 'Sedang dibuat' : 'Belum mula'}</td><td>{k.dijawab ? `${k.pertama} daripada ${k.dijawab}` : '-'}</td><td>{k.rehat}</td></tr>
+            <><p>{a.kemajuan.filter((k) => k.siap).length} daripada {a.kemajuan.length} unit siap.{a.kemajuan.some((k) => k.dijawab) ? '' : ' Jadual muncul selepas latihan pertama.'}</p>
+            {a.kemajuan.some((k) => k.dijawab) && <div className="jadual"><table>
+              <thead><tr><th>Unit</th><th>Bintang</th><th>Betul terus</th><th>Rehat</th></tr></thead>
+              <tbody>{a.kemajuan.filter((k) => k.dijawab).map((k) => (
+                <tr key={k.id}><td>{k.unit}. {k.tajuk}</td><td>{k.siap ? <Bintang n={k.bintang} /> : 'Sedang dibuat'}</td><td>{k.pertama}/{k.dijawab}</td><td>{k.rehat}</td></tr>
               ))}</tbody>
-            </table></div>
+            </table></div>}</>
           )}
         </article>
       ))}
       {ralat && <p className="ralat" role="alert">{ralat}</p>}
       {draf && !draf.id ? <BorangAnak mula={draf} simpan={simpan} batal={() => setDraf(null)} />
         : !draf && <button type="button" className="btn" onClick={() => setDraf({ nama: '', tahun: 5, wau: profil.length % 6 })}>Tambah anak</button>}
-      {profil.length > 0 && <p className="sub">Soalan berehat 5 minit selepas 3 jawapan salah berturut-turut. Jika kerap, anak mungkin meneka atau perlukan bantuan.</p>}
+      {profil.length > 0 && <p className="sub">"Betul terus" ialah jawapan betul pada cubaan pertama. Soalan berehat 5 minit selepas 3 jawapan salah berturut-turut. Jika kerap, anak mungkin meneka atau perlukan bantuan.</p>}
     </section>
   );
 }
@@ -173,7 +174,7 @@ export function IbuBapa() {
   useEffect(muat, []);
   return (
     <main className="panel">
-      <a className="btn kecil" href="#/">Kembali ke kelas</a>
+      <div className="bar"><Logo /><a className="btn kecil" href="#/">Kembali ke kelas</a></div>
       {ralat ? <p className="ralat" role="alert">{ralat}</p> : !s ? <p>Memuatkan…</p> : s.ibuBapa ? <Panel keluar={muat} /> : <Masuk baru={!s.adaIbuBapa} siap={muat} />}
     </main>
   );

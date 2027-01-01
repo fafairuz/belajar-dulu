@@ -20,6 +20,7 @@ const peraturan = (tahun: number) => `Kamu tutor Bahasa Melayu untuk murid sekol
 
 const konteks = (p: Pelajaran, tahun: number, s?: Soalan) =>
   `${peraturan(tahun)}\n\nPelajaran: ${p.tajuk}\n${p.nota.map((n) => `${n.tajuk}: ${n.isi} ${n.contoh.join('; ')}`).join('\n')}` +
+  (s?.petikan ? `\n\nPetikan: ${p.petikan!.isi}` : '') +
   (s ? `\n\nSoalan semasa: ${s.teks}${s.pilihan ? `\nPilihan: ${s.pilihan.join(' | ')}` : ''}\nPetunjuk guru: ${s.petunjuk}` : '');
 
 const KEPALA = {

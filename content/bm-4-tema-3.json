@@ -1,0 +1,797 @@
+[
+ {
+  "id": "adjektif-cara-perasaan",
+  "unit": 7,
+  "tema": "Keselamatan",
+  "tajuk": "Kata adjektif cara dan perasaan",
+  "ringkas": "Terangkan bagaimana sesuatu dibuat dan dirasa.",
+  "rujukan": "Buku teks Tahun 4, Unit 7",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata adjektif cara",
+    "isi": "Kata adjektif (adjective) cara menerangkan bagaimana sesuatu dibuat.",
+    "contoh": [
+     "berjalan laju",
+     "bercakap jelas",
+     "makan dengan gopoh"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata adjektif perasaan",
+    "isi": "Kata adjektif perasaan menerangkan apa yang dirasa oleh seseorang.",
+    "contoh": [
+     "gembira",
+     "risau",
+     "sedih",
+     "kecewa",
+     "rindu"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Membandingkan",
+    "isi": "Guna \"lebih ... daripada\" untuk dua perkara. Guna \"paling\" untuk tiga atau lebih.",
+    "contoh": [
+     "Hana lebih tenang daripada Ali.",
+     "Antara kami bertiga, Hana paling tenang."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u7-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Jurulatih memberikan arahan dengan ____ supaya semua orang faham.",
+    "pilihan": [
+     "biru",
+     "bulat",
+     "masam",
+     "jelas"
+    ],
+    "jawapan": [
+     "jelas"
+    ],
+    "petunjuk": "Bagaimanakah arahan yang mudah difahami?",
+    "terang": "\"Jelas\" ialah kata adjektif cara."
+   },
+   {
+    "id": "u7-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata adjektif perasaan?",
+    "pilihan": [
+     "licin",
+     "laju",
+     "risau",
+     "tinggi"
+    ],
+    "jawapan": [
+     "risau"
+    ],
+    "petunjuk": "Cari sesuatu yang dirasa di dalam hati.",
+    "terang": "\"Risau\" menerangkan perasaan."
+   },
+   {
+    "id": "u7-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Adik berasa ____ kerana mendapat hadiah.",
+    "pilihan": [
+     "takut",
+     "gembira",
+     "kecewa",
+     "sedih"
+    ],
+    "jawapan": [
+     "gembira"
+    ],
+    "petunjuk": "Apakah perasaan orang yang mendapat hadiah?",
+    "terang": "\"Gembira\" ialah kata adjektif perasaan."
+   },
+   {
+    "id": "u7-4",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis kata adjektif dalam ayat ini: \"Kereta api itu bergerak laju.\"",
+    "jawapan": [
+     "laju"
+    ],
+    "petunjuk": "Bagaimanakah kereta api itu bergerak?",
+    "terang": "\"Laju\" menerangkan cara kereta api itu bergerak."
+   },
+   {
+    "id": "u7-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Rumah Puan Lina dimasuki pencuri. Dia berasa ____.",
+    "pilihan": [
+     "bimbang",
+     "riang",
+     "lucu",
+     "bangga"
+    ],
+    "jawapan": [
+     "bimbang"
+    ],
+    "petunjuk": "Apakah perasaan orang yang tidak berasa selamat?",
+    "terang": "\"Bimbang\" menerangkan perasaan risau."
+   },
+   {
+    "id": "u7-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah menggunakan kata adjektif cara?",
+    "pilihan": [
+     "Baju itu berwarna hijau.",
+     "Dia rindu akan neneknya.",
+     "Dia menulis dengan kemas.",
+     "Kotak itu berat."
+    ],
+    "jawapan": [
+     "Dia menulis dengan kemas."
+    ],
+    "petunjuk": "Cari ayat yang menjawab \"bagaimanakah dia membuatnya?\"",
+    "terang": "\"Kemas\" menerangkan cara dia menulis."
+   },
+   {
+    "id": "u7-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis lawan bagi \"cepat\": Kura-kura berjalan dengan ____.",
+    "jawapan": [
+     "lambat",
+     "perlahan"
+    ],
+    "petunjuk": "Dalam English, lawannya ialah \"slow\".",
+    "terang": "Lawan bagi \"cepat\" ialah \"lambat\"."
+   },
+   {
+    "id": "u7-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah Rafiq menarik beg Haikal?",
+    "petikan": true,
+    "pilihan": [
+     "Dia mahu meminjam beg itu",
+     "Beg itu terbuka",
+     "Haikal hampir melintas tanpa melihat",
+     "Mereka sedang bergurau"
+    ],
+    "jawapan": [
+     "Haikal hampir melintas tanpa melihat"
+    ],
+    "petunjuk": "Apakah pesan Rafiq selepas menarik beg itu?",
+    "terang": "Haikal berlari ke jalan raya tanpa melihat kiri dan kanan."
+   },
+   {
+    "id": "u7-9",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Kenderaan apakah yang melintas laju?",
+    "petikan": true,
+    "jawapan": [
+     "lori",
+     "sebuah lori"
+    ],
+    "petunjuk": "Kenderaan ini besar dan membawa barang.",
+    "terang": "Petikan menyebut sebuah lori melintas laju di depan mereka."
+   },
+   {
+    "id": "u7-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah perasaan Haikal selepas kenderaan itu melintas?",
+    "petikan": true,
+    "pilihan": [
+     "terkejut dan takut",
+     "bosan",
+     "bangga",
+     "marah akan Rafiq"
+    ],
+    "jawapan": [
+     "terkejut dan takut"
+    ],
+    "petunjuk": "Dia terdiam dan mukanya pucat.",
+    "terang": "Muka yang pucat dan diam menunjukkan dia terkejut dan takut."
+   },
+   {
+    "id": "u7-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Antara tiga beradik itu, Amir ____ cermat.",
+    "pilihan": [
+     "dengan",
+     "paling",
+     "lebih",
+     "daripada"
+    ],
+    "jawapan": [
+     "paling"
+    ],
+    "petunjuk": "Ada tiga orang yang dibandingkan.",
+    "terang": "\"Paling\" digunakan apabila membandingkan tiga atau lebih."
+   },
+   {
+    "id": "u7-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Kereta ini ____ perlahan daripada motosikal itu.",
+    "pilihan": [
+     "lebih",
+     "amat",
+     "paling",
+     "sekali"
+    ],
+    "jawapan": [
+     "lebih"
+    ],
+    "petunjuk": "Ada dua benda dan perkataan \"daripada\".",
+    "terang": "Pasangannya ialah \"lebih ... daripada\"."
+   },
+   {
+    "id": "u7-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Dia paling risau sekali.",
+     "Dia risau sangat sekali.",
+     "Dia sangat risau.",
+     "Dia sangat risau sekali."
+    ],
+    "jawapan": [
+     "Dia sangat risau."
+    ],
+    "petunjuk": "Kira berapa kata penguat dalam setiap ayat.",
+    "terang": "Satu kata penguat sudah cukup, iaitu \"sangat\"."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Di lintasan",
+   "isi": "Loceng sekolah berbunyi. Haikal berlari gopoh ke arah jalan raya. Rafiq menarik beg Haikal. \"Tengok kiri dan kanan dahulu,\" kata Rafiq dengan tegas. Tiba-tiba sebuah lori melintas laju di depan mereka. Haikal terdiam. Mukanya pucat. Selepas itu, mereka melintas dengan cermat bersama pengawal lalu lintas."
+  },
+  "karangan": "Ceritakan satu kejadian yang membuat kamu berasa takut atau risau. Tulis tiga ayat."
+ },
+ {
+  "id": "adjektif-pancaindera-waktu",
+  "unit": 8,
+  "tema": "Keselamatan",
+  "tajuk": "Kata adjektif pancaindera dan waktu",
+  "ringkas": "Terangkan rasa, bau, bunyi, rupa dan masa.",
+  "rujukan": "Buku teks Tahun 4, Unit 8",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata adjektif pancaindera",
+    "isi": "Kata ini menerangkan apa yang dirasa oleh pancaindera (the five senses).",
+    "contoh": [
+     "rasa: pahit, manis",
+     "bau: wangi, busuk",
+     "dengar: bising, merdu",
+     "sentuh: licin, kasar",
+     "pandang: cantik, kemas"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata adjektif waktu",
+    "isi": "Kata ini menerangkan masa.",
+    "contoh": [
+     "awal",
+     "lewat",
+     "lama",
+     "baharu",
+     "segera",
+     "kini"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Kata penguat",
+    "isi": "Kata penguat (intensifier) menguatkan maksud. Pilih satu sahaja dalam satu frasa.",
+    "contoh": [
+     "sangat merdu",
+     "merdu sekali",
+     "sungguh wangi"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u8-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Suara penyanyi itu sungguh ____.",
+    "pilihan": [
+     "merdu",
+     "licin",
+     "harum",
+     "pahit"
+    ],
+    "jawapan": [
+     "merdu"
+    ],
+    "petunjuk": "Deria apakah yang kita guna untuk suara?",
+    "terang": "\"Merdu\" ialah kata adjektif untuk bunyi yang sedap didengar."
+   },
+   {
+    "id": "u8-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ubat itu terasa ____.",
+    "pilihan": [
+     "pahit",
+     "kasar",
+     "bising",
+     "wangi"
+    ],
+    "jawapan": [
+     "pahit"
+    ],
+    "petunjuk": "Cari perkataan untuk rasa.",
+    "terang": "\"Pahit\" ialah kata adjektif rasa."
+   },
+   {
+    "id": "u8-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata adjektif bau?",
+    "pilihan": [
+     "licin",
+     "merdu",
+     "masin",
+     "wangi"
+    ],
+    "jawapan": [
+     "wangi"
+    ],
+    "petunjuk": "Yang mana dikesan dengan hidung?",
+    "terang": "\"Wangi\" menerangkan bau."
+   },
+   {
+    "id": "u8-4",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lantai yang basah terasa ____. Berhati-hati supaya tidak tergelincir.",
+    "jawapan": [
+     "licin"
+    ],
+    "petunjuk": "Dalam English, \"slippery\".",
+    "terang": "\"Licin\" menerangkan permukaan yang disentuh."
+   },
+   {
+    "id": "u8-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah kata adjektif waktu?",
+    "pilihan": [
+     "lewat",
+     "cantik",
+     "busuk",
+     "kasar"
+    ],
+    "jawapan": [
+     "lewat"
+    ],
+    "petunjuk": "Cari perkataan tentang masa.",
+    "terang": "\"Lewat\" menerangkan waktu."
+   },
+   {
+    "id": "u8-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kami datang ____ supaya dapat tempat duduk di depan.",
+    "pilihan": [
+     "masam",
+     "lama",
+     "lewat",
+     "awal"
+    ],
+    "jawapan": [
+     "awal"
+    ],
+    "petunjuk": "Bilakah patut datang untuk mendapat tempat yang baik?",
+    "terang": "\"Awal\" bermaksud sebelum waktunya."
+   },
+   {
+    "id": "u8-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Tulis lawan bagi \"lama\": Ayah membeli telefon ____ kerana telefonnya sudah rosak.",
+    "jawapan": [
+     "baharu",
+     "baru"
+    ],
+    "petunjuk": "Dalam English, \"new\".",
+    "terang": "Lawan bagi \"lama\" ialah \"baharu\"."
+   },
+   {
+    "id": "u8-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Apakah yang ditawarkan oleh lelaki itu?",
+    "petikan": true,
+    "pilihan": [
+     "buku",
+     "aiskrim",
+     "gula-gula",
+     "wang"
+    ],
+    "jawapan": [
+     "gula-gula"
+    ],
+    "petunjuk": "Cari perkataan \"menawarkan\" dalam petikan.",
+    "terang": "Lelaki itu menawarkan gula-gula."
+   },
+   {
+    "id": "u8-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ke manakah Farah berlari?",
+    "petikan": true,
+    "pilihan": [
+     "ke dalam kereta",
+     "ke kedai Mak Cik Rohani",
+     "ke rumah lelaki itu",
+     "ke sekolah"
+    ],
+    "jawapan": [
+     "ke kedai Mak Cik Rohani"
+    ],
+    "petunjuk": "Cari perkataan \"berlari\" dalam petikan.",
+    "terang": "Farah berlari masuk ke kedai Mak Cik Rohani."
+   },
+   {
+    "id": "u8-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah tindakan Farah bijak?",
+    "petikan": true,
+    "pilihan": [
+     "Dia pulang tanpa memberitahu sesiapa",
+     "Dia bercakap lama dengan lelaki itu",
+     "Dia menjauhkan diri dan meminta bantuan orang dewasa",
+     "Dia mengambil gula-gula itu"
+    ],
+    "jawapan": [
+     "Dia menjauhkan diri dan meminta bantuan orang dewasa"
+    ],
+    "petunjuk": "Senaraikan apa yang dia buat selepas berundur.",
+    "terang": "Dia berkata tidak, menjauhkan diri dan mendapatkan bantuan."
+   },
+   {
+    "id": "u8-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Bunga itu wangi sangat sekali.",
+     "Bunga itu amat sangat wangi sekali.",
+     "Bunga itu sangat wangi.",
+     "Bunga itu sangat wangi sekali."
+    ],
+    "jawapan": [
+     "Bunga itu sangat wangi."
+    ],
+    "petunjuk": "Pilih ayat yang ada satu kata penguat sahaja.",
+    "terang": "Satu kata penguat sudah cukup, iaitu \"sangat\"."
+   },
+   {
+    "id": "u8-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ibu terlebih letak garam. Sup itu terasa ____.",
+    "pilihan": [
+     "tawar",
+     "kesat",
+     "merdu",
+     "masin"
+    ],
+    "jawapan": [
+     "masin"
+    ],
+    "petunjuk": "Apakah rasa garam?",
+    "terang": "\"Masin\" ialah kata adjektif rasa."
+   },
+   {
+    "id": "u8-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ambulans tiba dengan ____ selepas panggilan dibuat.",
+    "pilihan": [
+     "lewat",
+     "lama",
+     "lampau",
+     "segera"
+    ],
+    "jawapan": [
+     "segera"
+    ],
+    "petunjuk": "Cari perkataan yang bermaksud \"immediately\".",
+    "terang": "\"Segera\" bermaksud tanpa bertangguh."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Kedai di hujung jalan",
+   "isi": "Setiap petang, Farah berjalan pulang melalui jalan yang terang. Pada suatu hari, seorang lelaki yang tidak dikenali menawarkan gula-gula dan mengajak dia menaiki kereta. Farah segera berundur. Dia menjerit \"Tidak!\" dan berlari masuk ke kedai Mak Cik Rohani. Mak Cik Rohani menelefon ibu Farah dan polis."
+  },
+  "karangan": "Tulis tiga ayat tentang cara menjaga diri semasa berjalan pulang dari sekolah."
+ },
+ {
+  "id": "kata-hubung-dan-sendi",
+  "unit": 9,
+  "tema": "Keselamatan",
+  "tajuk": "Kata hubung dan kata sendi nama",
+  "ringkas": "Sambung ayat dan guna di, ke, dari dan daripada.",
+  "rujukan": "Buku teks Tahun 4, Unit 9",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata hubung",
+    "isi": "Kata hubung (conjunction) menghubungkan dua perkataan atau dua ayat.",
+    "contoh": [
+     "dan: tambah",
+     "tetapi: berlawanan",
+     "atau: pilihan",
+     "kerana: sebab",
+     "supaya: tujuan"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Kata sendi nama",
+    "isi": "Kata sendi nama (preposition) berada di depan kata nama. Jika \"di\" dan \"ke\" menunjukkan tempat, tulis jarak.",
+    "contoh": [
+     "di dapur",
+     "ke sekolah",
+     "oleh ibu",
+     "dalam almari",
+     "pada hari Isnin"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Dari atau daripada?",
+    "isi": "Guna \"dari\" untuk tempat dan masa. Guna \"daripada\" untuk orang, bahan atau perbandingan.",
+    "contoh": [
+     "dari Ipoh",
+     "dari pagi",
+     "hadiah daripada ayah",
+     "dibuat daripada kayu"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Lagi kata hubung",
+    "isi": "Kata hubung ini biasa digunakan dalam karangan.",
+    "contoh": [
+     "walaupun: bertentangan",
+     "sambil: serentak",
+     "sehingga: had atau akibat"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u9-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kakak suka durian ____ abang tidak suka buah itu.",
+    "pilihan": [
+     "dan",
+     "supaya",
+     "atau",
+     "tetapi"
+    ],
+    "jawapan": [
+     "tetapi"
+    ],
+    "petunjuk": "Dua bahagian ayat itu berlawanan.",
+    "terang": "\"Tetapi\" menghubungkan dua perkara yang berlawanan."
+   },
+   {
+    "id": "u9-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pakai topi keledar ____ kepala kamu selamat.",
+    "pilihan": [
+     "supaya",
+     "tetapi",
+     "dari",
+     "atau"
+    ],
+    "jawapan": [
+     "supaya"
+    ],
+    "petunjuk": "Bahagian kedua ialah tujuan.",
+    "terang": "\"Supaya\" menunjukkan tujuan."
+   },
+   {
+    "id": "u9-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Saya tidak hadir ____ demam.",
+    "pilihan": [
+     "kerana",
+     "supaya",
+     "tetapi",
+     "atau"
+    ],
+    "jawapan": [
+     "kerana"
+    ],
+    "petunjuk": "Dalam English, \"because\".",
+    "terang": "\"Kerana\" menunjukkan sebab."
+   },
+   {
+    "id": "u9-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Hadiah ini ____ nenek saya.",
+    "pilihan": [
+     "dari",
+     "di",
+     "ke",
+     "daripada"
+    ],
+    "jawapan": [
+     "daripada"
+    ],
+    "petunjuk": "Nenek ialah orang, bukan tempat.",
+    "terang": "Guna \"daripada\" untuk orang."
+   },
+   {
+    "id": "u9-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang ditulis dengan betul?",
+    "pilihan": [
+     "Ibu pergi kepasar.",
+     "Ibu pergi dari ke pasar.",
+     "Ibu pergi di pasar.",
+     "Ibu pergi ke pasar."
+    ],
+    "jawapan": [
+     "Ibu pergi ke pasar."
+    ],
+    "petunjuk": "\"Ke\" untuk tempat ditulis berjarak.",
+    "terang": "\"Ke\" ialah kata sendi nama, jadi tulis \"ke pasar\"."
+   },
+   {
+    "id": "u9-6",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Isi kata sendi nama: Buku itu berada ____ atas meja.",
+    "jawapan": [
+     "di"
+    ],
+    "petunjuk": "Ia menunjukkan tempat dan ada dua huruf sahaja.",
+    "terang": "\"Di\" menunjukkan tempat. Tulis \"di atas\" dengan jarak."
+   },
+   {
+    "id": "u9-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kereta api itu bertolak ____ Ipoh ke Kuala Lumpur.",
+    "pilihan": [
+     "daripada",
+     "oleh",
+     "pada",
+     "dari"
+    ],
+    "jawapan": [
+     "dari"
+    ],
+    "petunjuk": "Ipoh ialah tempat.",
+    "terang": "Guna \"dari\" untuk tempat."
+   },
+   {
+    "id": "u9-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah murid-murid tidak membawa beg?",
+    "petikan": true,
+    "pilihan": [
+     "supaya dapat bergerak dengan cepat",
+     "supaya beg tidak basah",
+     "kerana sekolah sudah tamat",
+     "kerana beg itu hilang"
+    ],
+    "jawapan": [
+     "supaya dapat bergerak dengan cepat"
+    ],
+    "petunjuk": "Cari kata hubung yang menunjukkan tujuan.",
+    "terang": "Petikan menyatakan \"supaya dapat bergerak dengan cepat\"."
+   },
+   {
+    "id": "u9-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Di manakah Cikgu Nora mengira murid?",
+    "petikan": true,
+    "pilihan": [
+     "di kantin",
+     "di dewan",
+     "di kelas",
+     "di padang"
+    ],
+    "jawapan": [
+     "di padang"
+    ],
+    "petunjuk": "Cari perkataan \"mengira\" dalam petikan.",
+    "terang": "Cikgu Nora mengira murid di padang."
+   },
+   {
+    "id": "u9-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah guru perlu mengira murid?",
+    "petikan": true,
+    "pilihan": [
+     "untuk memastikan tiada yang tertinggal",
+     "untuk memberi hadiah",
+     "untuk memulakan kelas muzik",
+     "untuk memilih ketua kelas"
+    ],
+    "jawapan": [
+     "untuk memastikan tiada yang tertinggal"
+    ],
+    "petunjuk": "Apakah bahaya jika seseorang masih berada di dalam bangunan?",
+    "terang": "Guru mahu memastikan semua murid sudah keluar dengan selamat."
+   },
+   {
+    "id": "u9-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "____ hujan turun, latihan tetap diteruskan.",
+    "pilihan": [
+     "Atau",
+     "Supaya",
+     "Walaupun",
+     "Kerana"
+    ],
+    "jawapan": [
+     "Walaupun"
+    ],
+    "petunjuk": "Hujan biasanya menghalang, tetapi latihan tidak berhenti.",
+    "terang": "\"Walaupun\" menghubungkan dua perkara yang bertentangan."
+   },
+   {
+    "id": "u9-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Kakak menyanyi ____ memasak.",
+    "pilihan": [
+     "sehingga",
+     "tetapi",
+     "sambil",
+     "atau"
+    ],
+    "jawapan": [
+     "sambil"
+    ],
+    "petunjuk": "Dua perbuatan itu berlaku serentak.",
+    "terang": "\"Sambil\" menunjukkan dua perbuatan pada masa yang sama."
+   },
+   {
+    "id": "u9-13",
+    "tahun": 5,
+    "jenis": "isi",
+    "teks": "Isi dengan kata sendi nama: Kerusi itu dibuat ____ rotan.",
+    "jawapan": [
+     "daripada"
+    ],
+    "petunjuk": "Rotan ialah bahan, bukan tempat.",
+    "terang": "Guna \"daripada\" untuk asal bahan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Latihan kebakaran",
+   "isi": "Pagi tadi, sekolah kami mengadakan latihan kebakaran. Apabila siren berbunyi, kami berhenti menulis dan beratur di luar kelas. Kami tidak membawa beg supaya dapat bergerak dengan cepat. Cikgu Nora mengira murid di padang. \"Kamu keluar dalam masa tiga minit,\" katanya sambil tersenyum."
+  },
+  "karangan": "Tulis tiga peraturan keselamatan di sekolah. Guna \"supaya\" atau \"kerana\" dalam setiap ayat."
+ }
+]

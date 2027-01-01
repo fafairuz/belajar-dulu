@@ -1,0 +1,776 @@
+[
+ {
+  "id": "ulang-kaji-nafi-imbuhan",
+  "unit": 22,
+  "tema": "Ekonomi, Keusahawanan dan Pengurusan Kewangan",
+  "tajuk": "Ulang kaji kata nafi, bilangan dan imbuhan",
+  "ringkas": "Campurkan kemahiran Unit 10, 11 dan 12.",
+  "rujukan": "Buku teks Tahun 4, Unit 22",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Semak kata selepasnya",
+    "isi": "Sebelum memilih \"bukan\" atau \"tidak\", lihat jenis kata selepas tempat kosong.",
+    "contoh": [
+     "bukan + peniaga (kata nama)",
+     "tidak + menjual (kata kerja)",
+     "tidak + murah (kata adjektif)"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Tiga tempat imbuhan",
+    "isi": "Awalan di depan, akhiran di belakang dan apitan di kedua-dua belah.",
+    "contoh": [
+     "awalan: berjual",
+     "akhiran: jualan",
+     "apitan: penjualan"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Satu kata dasar, banyak perkataan",
+    "isi": "Imbuhan yang berlainan memberikan maksud yang berlainan.",
+    "contoh": [
+     "niaga: berniaga, peniaga, perniagaan"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u22-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Peniaga itu ____ menaikkan harga barangnya.",
+    "pilihan": [
+     "bukan",
+     "tidak",
+     "para",
+     "setiap"
+    ],
+    "jawapan": [
+     "tidak"
+    ],
+    "petunjuk": "\"Menaikkan\" ialah kata kerja.",
+    "terang": "Guna \"tidak\" di depan kata kerja."
+   },
+   {
+    "id": "u22-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Gerai itu ____ gerai Pak Abu. Gerainya di sebelah kanan.",
+    "pilihan": [
+     "bukan",
+     "semua",
+     "tidak",
+     "jangan"
+    ],
+    "jawapan": [
+     "bukan"
+    ],
+    "petunjuk": "\"Gerai Pak Abu\" ialah frasa nama.",
+    "terang": "Guna \"bukan\" di depan frasa nama."
+   },
+   {
+    "id": "u22-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "____ peniaga sedang menyusun barang. Kita tidak tahu jumlahnya yang tepat.",
+    "pilihan": [
+     "Seratus orang",
+     "Dua",
+     "Sepuluh orang",
+     "Beberapa"
+    ],
+    "jawapan": [
+     "Beberapa"
+    ],
+    "petunjuk": "Cari kata bilangan tak tentu.",
+    "terang": "\"Beberapa\" ialah kata bilangan tak tentu."
+   },
+   {
+    "id": "u22-4",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Orang yang berniaga ialah seorang ____. (niaga)",
+    "jawapan": [
+     "peniaga"
+    ],
+    "petunjuk": "Tambah awalan pe- untuk orang.",
+    "terang": "pe- + niaga = peniaga."
+   },
+   {
+    "id": "u22-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ada imbuhan akhiran?",
+    "pilihan": [
+     "dijual",
+     "jualan",
+     "menjual",
+     "penjual"
+    ],
+    "jawapan": [
+     "jualan"
+    ],
+    "petunjuk": "Lihat bahagian belakang setiap perkataan.",
+    "terang": "jual + -an = jualan."
+   },
+   {
+    "id": "u22-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ibu saya menjalankan ____ kuih di rumah. (niaga)",
+    "pilihan": [
+     "berniaga",
+     "perniagaan",
+     "peniaga",
+     "niagakan"
+    ],
+    "jawapan": [
+     "perniagaan"
+    ],
+    "petunjuk": "Cari kata nama dengan imbuhan apitan.",
+    "terang": "per- + niaga + -an = perniagaan."
+   },
+   {
+    "id": "u22-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Dia ____ barangnya di atas meja. (letak, meN-...-kan)",
+    "jawapan": [
+     "meletakkan"
+    ],
+    "petunjuk": "Huruf l menerima me-. Tambah -kan di belakang.",
+    "terang": "me- + letak + -kan = meletakkan. Ada dua huruf k."
+   },
+   {
+    "id": "u22-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah mereka pergi pada awal pagi?",
+    "petikan": true,
+    "pilihan": [
+     "Nenek mahu membeli sayur yang segar",
+     "Mereka mahu mencari budak perempuan itu",
+     "Pasar tutup pada pukul lapan",
+     "Danish perlu ke sekolah"
+    ],
+    "jawapan": [
+     "Nenek mahu membeli sayur yang segar"
+    ],
+    "petunjuk": "Cari perkataan \"kerana\" dalam petikan.",
+    "terang": "Petikan menyatakan nenek mahu membeli sayur yang masih segar."
+   },
+   {
+    "id": "u22-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah budak perempuan itu menangis?",
+    "petikan": true,
+    "pilihan": [
+     "Dia lapar",
+     "Dia terpisah daripada ibunya",
+     "Dia terjatuh",
+     "Dia kehilangan wang"
+    ],
+    "jawapan": [
+     "Dia terpisah daripada ibunya"
+    ],
+    "petunjuk": "Baca ayat selepas perkataan \"menangis\".",
+    "terang": "Budak itu menangis kerana terpisah daripada ibunya."
+   },
+   {
+    "id": "u22-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Mengapakah wajar mereka membawa budak itu ke kaunter pertanyaan?",
+    "petikan": true,
+    "pilihan": [
+     "Petugas boleh membuat pengumuman untuk mencari ibunya",
+     "Kaunter itu menjual makanan",
+     "Budak itu boleh membeli sayur di situ",
+     "Nenek mahu berehat di situ"
+    ],
+    "jawapan": [
+     "Petugas boleh membuat pengumuman untuk mencari ibunya"
+    ],
+    "petunjuk": "Apakah bantuan yang ada di kaunter pertanyaan?",
+    "terang": "Petugas di kaunter dapat membantu mencari ibunya dengan cepat."
+   },
+   {
+    "id": "u22-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Pilih perkataan yang sesuai: ____ tiket bermula pukul lapan pagi.",
+    "pilihan": [
+     "Menjual",
+     "Dijual",
+     "Penjual",
+     "Penjualan"
+    ],
+    "jawapan": [
+     "Penjualan"
+    ],
+    "petunjuk": "Tempat kosong itu perlukan kata nama tentang proses.",
+    "terang": "pen- + jual + -an = penjualan, iaitu proses menjual."
+   },
+   {
+    "id": "u22-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah kata dasar bagi \"pendapatan\"?",
+    "pilihan": [
+     "dapatan",
+     "dapat",
+     "endapat",
+     "pendapat"
+    ],
+    "jawapan": [
+     "dapat"
+    ],
+    "petunjuk": "Buang imbuhan di depan dan di belakang.",
+    "terang": "pen- + dapat + -an = pendapatan."
+   },
+   {
+    "id": "u22-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Dia bukan peniaga, tetapi pembeli.",
+     "Dia bukan berniaga setiap hari tidak.",
+     "Dia tidak pembeli.",
+     "Dia tidak peniaga, tetapi pembeli."
+    ],
+    "jawapan": [
+     "Dia bukan peniaga, tetapi pembeli."
+    ],
+    "petunjuk": "\"Peniaga\" ialah kata nama.",
+    "terang": "Guna \"bukan\" di depan kata nama."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Di pasar tani",
+   "isi": "Pada hari Sabtu, Danish mengikut neneknya ke pasar tani. Mereka pergi pada awal pagi kerana nenek mahu membeli sayur yang masih segar. Di sana, Danish ternampak seorang budak perempuan sedang menangis. Budak itu terpisah daripada ibunya. Danish dan nenek membawa budak itu ke kaunter pertanyaan. Tidak lama kemudian, ibu budak itu datang dan mengucapkan terima kasih."
+  },
+  "karangan": "Jika kamu membuka gerai, apakah yang akan kamu jual? Tulis tiga ayat."
+ },
+ {
+  "id": "ulang-kaji-majmuk",
+  "unit": 23,
+  "tema": "Ekonomi, Keusahawanan dan Pengurusan Kewangan",
+  "tajuk": "Ulang kaji kata majmuk",
+  "ringkas": "Eja kata majmuk bebas dan mantap dengan betul.",
+  "rujukan": "Buku teks Tahun 4, Unit 23",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Terpisah atau rapat?",
+    "isi": "Kebanyakan kata majmuk ditulis terpisah. Hafal senarai pendek yang ditulis rapat.",
+    "contoh": [
+     "terpisah: kaki lima, air mata, kapal terbang",
+     "rapat: kakitangan, olahraga, jawatankuasa, beritahu"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Jangan keliru",
+    "isi": "\"Kakitangan\" bermaksud pekerja. \"Kaki tangan\" bermaksud kaki dan tangan pada badan.",
+    "contoh": [
+     "Kilang itu ada 20 orang kakitangan."
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Imbuhan pada kata majmuk",
+    "isi": "Apabila kata majmuk bebas menerima imbuhan apitan, ia ditulis rapat.",
+    "contoh": [
+     "ambil alih → pengambilalihan",
+     "campur aduk → mencampuradukkan"
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u23-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kilang itu menggaji tiga puluh orang ____.",
+    "pilihan": [
+     "kakitangan",
+     "tangankaki",
+     "kaki-tangan",
+     "kaki tangan"
+    ],
+    "jawapan": [
+     "kakitangan"
+    ],
+    "petunjuk": "Perkataan ini bermaksud pekerja.",
+    "terang": "\"Kakitangan\" ditulis rapat apabila bermaksud pekerja."
+   },
+   {
+    "id": "u23-2",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ejaan manakah yang betul?",
+    "pilihan": [
+     "olahraga",
+     "olah-raga",
+     "ola raga",
+     "olah raga"
+    ],
+    "jawapan": [
+     "olahraga"
+    ],
+    "petunjuk": "Ini kata majmuk mantap.",
+    "terang": "\"Olahraga\" ditulis rapat."
+   },
+   {
+    "id": "u23-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ejaan manakah yang betul?",
+    "pilihan": [
+     "kapal terbang",
+     "kapal-terbang",
+     "kapalter bang",
+     "kapalterbang"
+    ],
+    "jawapan": [
+     "kapal terbang"
+    ],
+    "petunjuk": "Ini kata majmuk bebas.",
+    "terang": "\"Kapal terbang\" ditulis terpisah."
+   },
+   {
+    "id": "u23-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Kami berjalan di ____ kedai kerana hujan.",
+    "pilihan": [
+     "kaki ayam",
+     "kaki lima",
+     "air mata",
+     "ibu jari"
+    ],
+    "jawapan": [
+     "kaki lima"
+    ],
+    "petunjuk": "Tempat ini berbumbung dan berada di depan kedai.",
+    "terang": "\"Kaki lima\" ialah laluan di depan kedai."
+   },
+   {
+    "id": "u23-5",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Gabungkan menjadi kata majmuk mantap: jawatan + kuasa",
+    "jawapan": [
+     "jawatankuasa"
+    ],
+    "petunjuk": "Tulis rapat tanpa jarak.",
+    "terang": "\"Jawatankuasa\" ialah kata majmuk mantap."
+   },
+   {
+    "id": "u23-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Dalam ayat \"Abang membeli paku tekan.\", yang manakah kata majmuk?",
+    "pilihan": [
+     "Abang",
+     "paku tekan",
+     "membeli paku",
+     "Abang membeli"
+    ],
+    "jawapan": [
+     "paku tekan"
+    ],
+    "petunjuk": "Cari nama satu benda yang terdiri daripada dua perkataan.",
+    "terang": "\"Paku tekan\" ialah nama satu benda."
+   },
+   {
+    "id": "u23-7",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan kata majmuk: Dia mengesat air ____ kerana terharu.",
+    "jawapan": [
+     "mata"
+    ],
+    "petunjuk": "Air ini keluar apabila kita menangis.",
+    "terang": "\"Air mata\" ialah kata majmuk bebas."
+   },
+   {
+    "id": "u23-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Bingkai kompang dibuat daripada apa?",
+    "petikan": true,
+    "pilihan": [
+     "kulit kambing",
+     "kayu halban",
+     "besi",
+     "buluh"
+    ],
+    "jawapan": [
+     "kayu halban"
+    ],
+    "petunjuk": "Cari perkataan \"Bingkai\" dalam petikan.",
+    "terang": "Bingkai kompang dibuat daripada kayu halban."
+   },
+   {
+    "id": "u23-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Berapakah bilangan kakitangan bengkel itu sekarang?",
+    "petikan": true,
+    "pilihan": [
+     "enam puluh orang",
+     "seorang",
+     "enam orang",
+     "tiga orang"
+    ],
+    "jawapan": [
+     "enam orang"
+    ],
+    "petunjuk": "Cari ayat yang bermula dengan \"Kini\".",
+    "terang": "Bengkelnya kini ada enam orang kakitangan."
+   },
+   {
+    "id": "u23-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah bukti bahawa perusahaan Pak Ngah berkembang?",
+    "petikan": true,
+    "pilihan": [
+     "Bengkelnya di belakang rumah",
+     "Kakitangannya bertambah dan jualannya sampai ke Brunei",
+     "Kulit kambing diregang",
+     "Dia bekerja seorang diri"
+    ],
+    "jawapan": [
+     "Kakitangannya bertambah dan jualannya sampai ke Brunei"
+    ],
+    "petunjuk": "Bandingkan keadaan pada mulanya dengan sekarang.",
+    "terang": "Bilangan pekerja dan kawasan jualannya sudah bertambah."
+   },
+   {
+    "id": "u23-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah bentuk ganda yang betul bagi \"jawatankuasa\"?",
+    "pilihan": [
+     "jawatan-jawatan kuasa",
+     "jawatankuasa-kuasa",
+     "jawatan-jawatankuasa",
+     "jawatankuasa-jawatankuasa"
+    ],
+    "jawapan": [
+     "jawatankuasa-jawatankuasa"
+    ],
+    "petunjuk": "Ini kata majmuk mantap.",
+    "terang": "Kata majmuk mantap digandakan sepenuhnya."
+   },
+   {
+    "id": "u23-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ayat manakah yang betul?",
+    "pilihan": [
+     "Tolong beritahu ibu.",
+     "Tolong beri tahu-tahu ibu.",
+     "Tolong berita hu ibu.",
+     "Tolong beri-tahu ibu."
+    ],
+    "jawapan": [
+     "Tolong beritahu ibu."
+    ],
+    "petunjuk": "Semak ejaan kata majmuk mantap.",
+    "terang": "\"Beritahu\" ditulis rapat."
+   },
+   {
+    "id": "u23-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Ejaan manakah yang betul?",
+    "pilihan": [
+     "mencampur-adukkan",
+     "mencampuradukkan",
+     "mencampur adukkan",
+     "mencampuradukan"
+    ],
+    "jawapan": [
+     "mencampuradukkan"
+    ],
+    "petunjuk": "Ada imbuhan apitan, jadi tulis rapat. Kira huruf k.",
+    "terang": "campur aduk + meN-...-kan ditulis rapat: mencampuradukkan."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Kompang Pak Ngah",
+   "isi": "Pak Ngah mengusahakan bengkel kompang di belakang rumahnya. Bingkai kompang dibuat daripada kayu halban. Kulit kambing diregang dan dipaku pada bingkai itu. Pada mulanya, Pak Ngah bekerja seorang diri. Kini, bengkelnya ada enam orang kakitangan. Kompang mereka dijual hingga ke Brunei."
+  },
+  "karangan": "Ceritakan tentang satu perusahaan kecil di kawasan kamu dalam tiga ayat. Guna dua kata majmuk."
+ },
+ {
+  "id": "ganda-dan-jenis-ayat",
+  "unit": 24,
+  "tema": "Ekonomi, Keusahawanan dan Pengurusan Kewangan",
+  "tajuk": "Kata ganda berimbuhan dan jenis ayat",
+  "ringkas": "Guna kata ganda dan bezakan ayat tunggal dengan majmuk.",
+  "rujukan": "Buku teks Tahun 4, Unit 24",
+  "nota": [
+   {
+    "tahun": 4,
+    "tajuk": "Kata ganda separa berimbuhan",
+    "isi": "Kata ganda boleh menerima akhiran atau apitan.",
+    "contoh": [
+     "akhiran: sayur-sayuran, buah-buahan",
+     "apitan: bersalam-salaman, kemerah-merahan"
+    ]
+   },
+   {
+    "tahun": 4,
+    "tajuk": "Tunggal atau majmuk?",
+    "isi": "Kira subjek dan predikatnya. Ayat majmuk boleh dipecahkan kepada dua ayat tunggal.",
+    "contoh": [
+     "Saya menabung setiap hari. (tunggal)",
+     "Saya menabung kerana mahu membeli basikal. (majmuk)"
+    ]
+   },
+   {
+    "tahun": 5,
+    "tajuk": "Kata hubung syarat",
+    "isi": "Guna \"jika\" atau \"kalau\" untuk syarat.",
+    "contoh": [
+     "Jika saya berjimat, duit saya cukup."
+    ]
+   }
+  ],
+  "soalan": [
+   {
+    "id": "u24-1",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Ibu membeli ____ seperti epal, betik dan tembikai.",
+    "pilihan": [
+     "berbuah-buah",
+     "buahan-buah",
+     "sebuah-buah",
+     "buah-buahan"
+    ],
+    "jawapan": [
+     "buah-buahan"
+    ],
+    "petunjuk": "Cari kata ganda yang berakhir dengan -an.",
+    "terang": "\"Buah-buahan\" bermaksud pelbagai jenis buah."
+   },
+   {
+    "id": "u24-2",
+    "tahun": 4,
+    "jenis": "isi",
+    "teks": "Lengkapkan kata ganda: Pak Din menjual sayur-____ segar.",
+    "jawapan": [
+     "sayuran",
+     "mayur"
+    ],
+    "petunjuk": "Ulang perkataan pertama dan tambah -an.",
+    "terang": "\"Sayur-sayuran\" bermaksud pelbagai jenis sayur."
+   },
+   {
+    "id": "u24-3",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Langit petang itu kelihatan ____.",
+    "pilihan": [
+     "kemerah-merahan",
+     "merah-kemerahan-merah",
+     "pemerah-merah",
+     "bermerah-merahkan"
+    ],
+    "jawapan": [
+     "kemerah-merahan"
+    ],
+    "petunjuk": "Cari apitan ke-...-an pada kata ganda.",
+    "terang": "\"Kemerah-merahan\" bermaksud agak merah."
+   },
+   {
+    "id": "u24-4",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Selepas majlis, para tetamu ____ dengan tuan rumah.",
+    "pilihan": [
+     "salam-bersalam-salam",
+     "bersalam-salaman",
+     "disalam-salam",
+     "penyalam-salam"
+    ],
+    "jawapan": [
+     "bersalam-salaman"
+    ],
+    "petunjuk": "Cari apitan ber-...-an pada kata ganda.",
+    "terang": "\"Bersalam-salaman\" bermaksud saling bersalam."
+   },
+   {
+    "id": "u24-5",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat tunggal?",
+    "pilihan": [
+     "Kakak menyimpan wang di bank.",
+     "Kakak berjimat, tetapi adik boros.",
+     "Kakak menyimpan wang kerana mahu melancong.",
+     "Kakak bekerja dan abang belajar."
+    ],
+    "jawapan": [
+     "Kakak menyimpan wang di bank."
+    ],
+    "petunjuk": "Cari ayat tanpa kata hubung ayat.",
+    "terang": "Ayat itu ada satu subjek dan satu predikat."
+   },
+   {
+    "id": "u24-6",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Pecahkan ayat ini: \"Saya letih, tetapi saya gembira.\"",
+    "pilihan": [
+     "Saya letih gembira.",
+     "Letih tetapi. Gembira saya.",
+     "Saya tetapi letih. Saya.",
+     "Saya letih. Saya gembira."
+    ],
+    "jawapan": [
+     "Saya letih. Saya gembira."
+    ],
+    "petunjuk": "Buang kata hubung dan tulis dua ayat.",
+    "terang": "Ayat majmuk itu terdiri daripada dua ayat tunggal."
+   },
+   {
+    "id": "u24-7",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Gabungkan: \"Ramai pelanggan datang.\" \"Kedai itu sesak.\"",
+    "pilihan": [
+     "Ramai pelanggan datang sehingga kedai itu sesak.",
+     "Ramai pelanggan datang atau kedai itu sesak.",
+     "Ramai kedai datang pelanggan sesak.",
+     "Ramai pelanggan datang walaupun supaya sesak."
+    ],
+    "jawapan": [
+     "Ramai pelanggan datang sehingga kedai itu sesak."
+    ],
+    "petunjuk": "Kedai sesak ialah akibat.",
+    "terang": "\"Sehingga\" menunjukkan akibat."
+   },
+   {
+    "id": "u24-8",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Berapakah wang yang disimpan oleh Syafiq setiap hari pada mulanya?",
+    "petikan": true,
+    "pilihan": [
+     "RM6",
+     "RM2",
+     "RM5",
+     "RM240"
+    ],
+    "jawapan": [
+     "RM2"
+    ],
+    "petunjuk": "Jangan keliru antara wang saku dengan simpanan.",
+    "terang": "Dia menerima RM5 dan menyimpan RM2."
+   },
+   {
+    "id": "u24-9",
+    "tahun": 4,
+    "jenis": "pilih",
+    "teks": "Mengapakah Syafiq terkejut?",
+    "petikan": true,
+    "pilihan": [
+     "Ibunya memberikan wang",
+     "Basikal itu sudah dijual",
+     "Dia membelanjakan banyak wang untuk gula-gula",
+     "Bukunya hilang"
+    ],
+    "jawapan": [
+     "Dia membelanjakan banyak wang untuk gula-gula"
+    ],
+    "petunjuk": "Apakah yang dilihatnya di dalam buku kecil?",
+    "terang": "Dia melihat RM6 seminggu habis untuk gula-gula."
+   },
+   {
+    "id": "u24-10",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Apakah kebaikan mencatat perbelanjaan?",
+    "petikan": true,
+    "pilihan": [
+     "Wang bertambah sendiri",
+     "Kita boleh membeli semua benda",
+     "Kita tahu ke mana wang dibelanjakan",
+     "Harga barang menjadi murah"
+    ],
+    "jawapan": [
+     "Kita tahu ke mana wang dibelanjakan"
+    ],
+    "petunjuk": "Bagaimanakah Syafiq tahu tentang gula-gula itu?",
+    "terang": "Catatan menunjukkan perbelanjaan yang boleh dikurangkan."
+   },
+   {
+    "id": "u24-11",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "____ kamu menabung setiap hari, kamu boleh membeli buku itu.",
+    "pilihan": [
+     "Tetapi",
+     "Walaupun",
+     "Manakala",
+     "Jika"
+    ],
+    "jawapan": [
+     "Jika"
+    ],
+    "petunjuk": "Menabung ialah syarat.",
+    "terang": "\"Jika\" menunjukkan syarat."
+   },
+   {
+    "id": "u24-12",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Yang manakah ayat majmuk?",
+    "pilihan": [
+     "Kami bermain di dalam rumah.",
+     "Jika hujan turun, kami bermain di dalam rumah.",
+     "Permainan itu sangat seronok.",
+     "Hujan turun pada petang itu."
+    ],
+    "jawapan": [
+     "Jika hujan turun, kami bermain di dalam rumah."
+    ],
+    "petunjuk": "Cari ayat yang ada kata hubung syarat.",
+    "terang": "\"Jika\" menghubungkan dua ayat."
+   },
+   {
+    "id": "u24-13",
+    "tahun": 5,
+    "jenis": "pilih",
+    "teks": "Pilih ayat yang betul.",
+    "pilihan": [
+     "Semua-semua sayuran itu segar.",
+     "Setiap sayur-sayuran itu-itu segar.",
+     "Para sayur-sayuran itu segar.",
+     "Semua sayur-sayuran itu segar."
+    ],
+    "jawapan": [
+     "Semua sayur-sayuran itu segar."
+    ],
+    "petunjuk": "\"Para\" digunakan untuk orang sahaja.",
+    "terang": "\"Semua sayur-sayuran\" bermaksud kesemua jenis sayur itu."
+   }
+  ],
+  "petikan": {
+   "tajuk": "Basikal Syafiq",
+   "isi": "Syafiq mahu membeli basikal berharga RM240. Dia menerima wang saku RM5 sehari dan menyimpan RM2. Ibunya menyuruh dia menulis semua perbelanjaan di dalam buku kecil. Syafiq terkejut apabila melihat dia membelanjakan RM6 seminggu untuk gula-gula. Dia berhenti membeli gula-gula dan menyimpan wang itu juga."
+  },
+  "karangan": "Ceritakan rancangan kamu untuk menyimpan wang dalam tiga ayat. Guna satu ayat majmuk."
+ }
+]

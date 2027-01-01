@@ -1,4 +1,4 @@
-import { StrictMode, useCallback, useEffect, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/baloo-2/latin-600.css';
 import '@fontsource/baloo-2/latin-700.css';
@@ -8,16 +8,24 @@ import '@fontsource/lexend/latin-600.css';
 import { api, mesejRalat, type Kemajuan, type Pelajaran, type Profil } from './api.ts';
 import { Kelas } from './Kelas.tsx';
 import { IbuBapa } from './IbuBapa.tsx';
-import { Bintang, Bukit, Wau } from './Wau.tsx';
+import { Bintang, Bukit, Logo, Wau } from './Wau.tsx';
 import './gaya.css';
 
 const bacaHash = () => location.hash.replace(/^#\/?/, '');
-const LANGKAH = 176;
-const KIRI = [50, 72, 60, 32, 28, 52, 74];
+/** Kedudukan tiga unit dalam satu tema: [x, y] pada skrin lebar (% dan px) dan pada telefon (% dan px). */
+const TINGGI = 320;
+const LEBAR = [[16.5, 128], [50, 158], [83.5, 128]];
+const SEMPIT = [[13, 148], [19, 244], [13, 340]];
+const TINGGI_SEMPIT = 398;
+const lengkung = (titik: number[][]) => titik.slice(1).reduce((d, [x, y], i) => {
+  const [x0, y0] = titik[i];
+  return Math.abs(x - x0) > 20 ? `${d}C${x0 + (x - x0) / 2} ${y0} ${x0 + (x - x0) / 2} ${y} ${x} ${y}` : `${d}C${x0} ${(y0 + y) / 2} ${x} ${(y0 + y) / 2} ${x} ${y}`;
+}, `M${titik[0].join(' ')}`);
 
 function PilihProfil({ senarai, pilih }: { senarai: Profil[]; pilih: (id: string) => void }) {
   return (
     <main className="langit pilih">
+      <Logo />
       <h1>{senarai.length ? 'Siapa nak belajar?' : 'Selamat datang'}</h1>
       {senarai.length ? (
         <ul>
@@ -32,20 +40,48 @@ function PilihProfil({ senarai, pilih }: { senarai: Profil[]; pilih: (id: string
   );
 }
 
+function Tema({ nama, ke, akhir, pelajaran, kini, wau }: { nama: string; ke: number; akhir: boolean; pelajaran: Pelajaran[]; kini?: Pelajaran; wau: number }) {
+  // Laluan berpatah balik: tema ganjil ke kanan, tema genap ke kiri.
+  const susun = ke % 2 ? [...LEBAR].reverse() : LEBAR;
+  const titik = pelajaran.map((_, i) => susun[i % 3]);
+  const jalan = (t: number[][], tinggi: number) => lengkung([...(ke ? [[t[0][0], 0]] : []), ...t, ...(akhir ? [] : [[t[t.length - 1][0], tinggi]])]);
+  const siap = pelajaran.filter((p) => p.kemajuan.siap).length;
+  return (
+    <section className="tema" aria-labelledby={`tema-${ke}`}>
+      <svg className="lebar" viewBox={`0 0 100 ${TINGGI}`} preserveAspectRatio="none" aria-hidden="true"><path className="tepi" d={jalan(titik, TINGGI)} /><path className="tanah" d={jalan(titik, TINGGI)} /></svg>
+      <svg className="sempit" viewBox={`0 0 100 ${TINGGI_SEMPIT}`} preserveAspectRatio="none" aria-hidden="true"><path className="tepi" d={jalan(SEMPIT, TINGGI_SEMPIT)} /><path className="tanah" d={jalan(SEMPIT, TINGGI_SEMPIT)} /></svg>
+      <div className="papan"><h2 id={`tema-${ke}`}>{nama}</h2><span>{siap} daripada {pelajaran.length} siap</span></div>
+      <ol>
+        {pelajaran.map((p, i) => {
+          const k = p.kemajuan;
+          const letak = { '--x': `${titik[i][0]}%`, '--y': `${titik[i][1]}px`, '--mx': `${SEMPIT[i % 3][0]}%`, '--my': `${SEMPIT[i % 3][1]}px` } as CSSProperties;
+          return (
+            <li key={p.id} style={letak} className={`${k.siap ? 'siap' : ''} ${p === kini ? 'kini' : ''}`}>
+              <a href={`#/kelas/${p.id}`} aria-label={`Unit ${p.unit}: ${p.tajuk}${k.siap ? `, ${k.bintang} bintang` : p === kini ? ', seterusnya' : ''}`}>
+                <span className="nod">{p.unit}{p === kini && <Wau jenis={wau} />}</span>
+                <span className="label">
+                  <strong>{p.tajuk}</strong>
+                  {k.siap ? <Bintang n={k.bintang} /> : k.betul > 0 && <small>{k.betul} daripada {k.jumlah} betul</small>}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
 function Peta({ profil, senarai, tukar }: { profil: Profil; senarai: Pelajaran[]; tukar: () => void }) {
   const siap = senarai.filter((p) => p.kemajuan.siap > 0).length;
   const seterusnya = senarai.find((p) => p.kemajuan.siap === 0) ?? senarai.find((p) => p.kemajuan.bintang < 3);
-  const titik = senarai.map((_, i) => ({ x: KIRI[i % KIRI.length], y: i * LANGKAH + 60 }));
-  const jalan = titik.map((t, i) => {
-    if (!i) return `M${t.x} ${t.y}`;
-    const s = titik[i - 1];
-    return `C${s.x} ${s.y + LANGKAH / 2} ${t.x} ${t.y - LANGKAH / 2} ${t.x} ${t.y}`;
-  }).join('');
+  const tema = [...new Set(senarai.map((p) => p.tema))];
   const tinggi = senarai.length ? siap / senarai.length : 0;
   return (
     <main className="peta">
       <section className="langit hero">
         <div className="bar">
+          <Logo />
           <button className="btn kecil" onClick={tukar}>Tukar murid</button>
           <a href="#/ibubapa">Ibu bapa</a>
         </div>
@@ -53,40 +89,22 @@ function Peta({ profil, senarai, tukar }: { profil: Profil; senarai: Pelajaran[]
           <h1>Hai, {profil.nama}!</h1>
           {senarai.length > 0 ? (
             <>
-              <p>{siap === 0 ? 'Siapkan pelajaran pertama untuk naikkan wau kamu.' : siap < senarai.length ? `${siap} daripada ${senarai.length} pelajaran siap. Wau kamu semakin tinggi.` : 'Semua pelajaran siap. Wau kamu di puncak!'}</p>
-              {seterusnya && <a className="btn utama-btn" href={`#/kelas/${seterusnya.id}`}>{seterusnya.kemajuan.siap ? 'Kejar 3 bintang' : Object.keys(seterusnya.kemajuan.soalan).length ? 'Sambung' : 'Mula'}: {seterusnya.tajuk}</a>}
+              <p>{siap === 0 ? 'Siapkan unit pertama untuk naikkan wau kamu.' : siap < senarai.length ? `${siap} daripada ${senarai.length} unit siap. Wau kamu semakin tinggi.` : 'Semua unit siap. Wau kamu di puncak!'}</p>
+              {seterusnya && <a className="btn utama-btn" href={`#/kelas/${seterusnya.id}`}>{seterusnya.kemajuan.siap ? 'Kejar 3 bintang' : Object.keys(seterusnya.kemajuan.soalan).length ? 'Sambung' : 'Mula'} Unit {seterusnya.unit}</a>}
             </>
           ) : <p>Pelajaran untuk Tahun {profil.tahun} belum ada lagi. Beritahu ibu atau ayah.</p>}
         </div>
         <div className="terbang" style={{ bottom: `${22 + tinggi * 34}%` }}>
           <Wau jenis={profil.wau} />
-          <svg className="tali" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C34 130 4 260 12 400" /></svg>
+          <svg className="tali" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C30 130 10 260 20 400" /></svg>
         </div>
         <Bukit />
+        <svg className="gelendong" viewBox="0 0 48 40" aria-hidden="true"><path d="M8 8h32v24H8z" fill="#fff" /><path d="M8 14h32M8 20h32M8 26h32" stroke="#c9dcea" strokeWidth="2" /><path d="M6 5v30M42 5v30" stroke="#6b4423" strokeWidth="8" strokeLinecap="round" /></svg>
       </section>
       {senarai.length > 0 && (
-        <section className="sawah" aria-label="Laluan pelajaran">
-          <div className="laluan" style={{ height: senarai.length * LANGKAH + 30 }}>
-            <svg viewBox={`0 0 100 ${senarai.length * LANGKAH + 30}`} preserveAspectRatio="none" aria-hidden="true"><path className="tepi" d={jalan} /><path className="tanah" d={jalan} /></svg>
-            <ol>
-              {senarai.map((p, i) => {
-                const k = p.kemajuan;
-                const kini = p === seterusnya;
-                return (
-                  <li key={p.id} style={{ left: `${titik[i].x}%`, top: titik[i].y }} className={`${k.siap ? 'siap' : ''} ${kini ? 'kini' : ''} ${titik[i].x > 50 ? 'label-kiri' : ''}`}>
-                    <a href={`#/kelas/${p.id}`}>
-                      <span className="nod">{i + 1}</span>
-                      <span className="label">
-                        <strong>{p.tajuk}</strong>
-                        {k.siap ? <Bintang n={k.bintang} /> : <small>{k.betul ? `${k.betul}/${k.jumlah} betul` : p.rujukan}</small>}
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
+        <div className="sawah">
+          {tema.map((t, i) => <Tema key={t} nama={t} ke={i} akhir={i === tema.length - 1} pelajaran={senarai.filter((p) => p.tema === t)} kini={seterusnya} wau={profil.wau} />)}
+        </div>
       )}
     </main>
   );

@@ -1,0 +1,13 @@
+{
+  "name": "Belajar Dulu",
+  "short_name": "Belajar Dulu",
+  "lang": "ms",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e3f5fc",
+  "theme_color": "#7fcdf0",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/ikon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
