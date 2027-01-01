@@ -138,9 +138,16 @@ function Tutor({ profil, p, soalan }: { profil: Profil; p: Pelajaran; soalan?: S
   const [ralat, setRalat] = useState('');
   const hujung = useRef<HTMLDivElement>(null);
   const pembuka = useRef<HTMLButtonElement>(null);
-  const kotak = useRef<HTMLInputElement>(null);
+  const kotak = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { if (hujung.current) hujung.current.scrollTop = hujung.current.scrollHeight; }, [mesej, sibuk]);
   useEffect(() => { if (buka) kotak.current?.focus(); }, [buka]);
+  // Kotak membesar mengikut teks; had tinggi ditetapkan dalam CSS.
+  useEffect(() => {
+    const k = kotak.current;
+    if (!k) return;
+    k.style.height = 'auto';
+    k.style.height = `${k.scrollHeight + k.offsetHeight - k.clientHeight}px`;
+  }, [teks, buka]);
   const tutup = () => { setBuka(false); setTimeout(() => pembuka.current?.focus()); };
   async function tanya(soal: string) {
     if (!soal.trim() || sibuk) return;
@@ -165,12 +172,13 @@ function Tutor({ profil, p, soalan }: { profil: Profil; p: Pelajaran; soalan?: S
         {sibuk && <p>Tutor sedang berfikir…</p>}
       </div>
       {ralat && <p className="ralat" role="alert">{ralat}</p>}
-      <button type="button" className="btn" disabled={sibuk} onClick={() => tanya(soalan ? 'Boleh beri petunjuk untuk soalan ini?' : 'Boleh terangkan nota ini dengan cara lain?')}>
-        {soalan ? 'Beri petunjuk' : 'Terangkan dengan cara lain'}
-      </button>
       <form onSubmit={(e) => { e.preventDefault(); void tanya(teks); }}>
-        <input ref={kotak} aria-label="Soalan kepada tutor" value={teks} maxLength={500} placeholder="Tulis soalan kamu" onChange={(e) => setTeks(e.target.value)} />
-        <button className="btn" disabled={!teks.trim() || sibuk}>Hantar</button>
+        <textarea ref={kotak} aria-label="Soalan kepada tutor" rows={2} value={teks} maxLength={500} placeholder="Tulis soalan kamu" onChange={(e) => setTeks(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void tanya(teks); } }} />
+        <button type="button" className="btn" disabled={sibuk} onClick={() => tanya(soalan ? 'Boleh beri petunjuk untuk soalan ini?' : 'Boleh terangkan nota ini dengan cara lain?')}>
+          {soalan ? 'Beri petunjuk' : 'Terangkan lagi'}
+        </button>
+        <button className="btn utama-btn" disabled={!teks.trim() || sibuk}>Hantar</button>
       </form>
       <small>Jangan tulis nama penuh, alamat atau nama sekolah.</small>
     </aside>
