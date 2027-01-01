@@ -30,7 +30,8 @@
   - [ ] Semakan kandungan oleh ibu bapa dan tambah pelajaran
 - [ ] 3. Login dan profil dalam talian, rekod jam, dashboard ibu bapa dari telefon
   - [x] Skema Supabase, Worker dan login Google; diuji tempatan dengan Postgres sebenar dan login palsu
-  - [ ] Daftar akaun dan pasang (`docs/AWAN.md`), kemudian uji login Google sebenar
+  - [x] Akaun didaftarkan dan app dipasang di Cloudflare (`docs/AWAN.md`)
+  - [ ] Uji login Google sebenar pada telefon dan laptop kedua
   - [ ] Rekod jam belajar
 - [ ] 4. Agent PC: lock/unlock
 - [ ] 5. Auto-update, offline, notifikasi
