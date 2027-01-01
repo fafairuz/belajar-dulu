@@ -34,6 +34,7 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 ## Cara kerja
 - Mula dengan `git pull`. Satu branch untuk satu kerja, kemudian PR ke `main`.
 - Jangan dua orang/AI ubah fail yang sama serentak.
+- `main` dipasang ke Cloudflare secara automatik selepas CI lulus. Jika PR ada fail baharu dalam `supabase/migrations/`, jalankan fail itu dalam Supabase sebelum merge.
 - Jalankan `npm run typecheck`, `npm test` dan `npm run build` sebelum PR. Nyatakan apa yang belum diuji.
 - Kemas kini status dalam `docs/PLAN.md` bila kerja siap atau keputusan berubah.
 - Balas pengguna dalam Bahasa Melayu santai.

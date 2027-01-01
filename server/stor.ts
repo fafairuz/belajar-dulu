@@ -22,6 +22,7 @@ export class Stor implements Simpanan {
     }
     this.kunci = readFileSync(failKunci);
     this.data = existsSync(this.fail) ? (JSON.parse(readFileSync(this.fail, 'utf8')) as Data) : asal();
+    this.data.masa ??= {};
     // Versi sebelum profil menyimpan kemajuan terus mengikut pelajaran. Simpan sebagai profil supaya tidak hilang.
     if (!this.data.profil) {
       const lama = this.data.kemajuan as unknown as Record<string, { soalan: Record<string, Partial<RekodSoalan>> }>;

@@ -112,6 +112,7 @@ test('kelas penuh: kata laluan, profil, jawapan, peranti kedua dan keluarga lain
   }
   const lihat = (await ibu.hantar('/api/tetapan')).isi.profil[0].kemajuan[0];
   assert.deepEqual([lihat.siap, lihat.bintang], [1, 3]);
+  assert.equal((await ayah.hantar('/api/profil')).isi[0].masa.saat >= 120, true, 'masa disimpan dalam Supabase');
 
   assert.deepEqual((await jiran.hantar('/api/profil')).isi, []);
   assert.equal((await jiran.hantar(`/api/pelajaran?profil=${id}`)).kod, 404);

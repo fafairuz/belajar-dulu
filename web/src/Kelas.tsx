@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { api, mesejRalat, type Balasan, type Kemajuan, type Pelajaran, type Profil, type RekodSoalan, type Soalan } from './api.ts';
+import { api, mesejRalat, type Balasan, type Kemajuan, type Masa, type Pelajaran, type Profil, type RekodSoalan, type Soalan } from './api.ts';
 import { Bintang, Wau } from './Wau.tsx';
 
 type Bahagian = 'nota' | 'latihan' | 'karangan';
 type Mesej = { dari: 'murid' | 'tutor'; teks: string; sumber?: 'ai' | 'contoh' };
+/** Dibundarkan ke bawah supaya "cukup" tidak dipaparkan sebelum server mengesahkannya. */
+export const teksMasa = (m: Masa) => {
+  const minit = Math.floor(m.saat / 60);
+  if (!m.sasaran) return `Belajar hari ini: ${minit} minit. Tiada minit wajib.`;
+  return m.cukup ? `Masa belajar hari ini cukup: ${minit} minit.` : `Belajar hari ini: ${minit} daripada ${m.sasaran} minit.`;
+};
 const selesai = (r?: RekodSoalan) => !!r?.betul;
 
-function Latihan({ profil, p, kemas, ganti, soalanKe, setSoalanKe }: {
-  profil: Profil; p: Pelajaran; kemas: (id: string, k: Kemajuan) => void; ganti: (p: Pelajaran) => void; soalanKe: number; setSoalanKe: (n: number) => void;
+function Latihan({ profil, p, kemas, kemasMasa, ganti, soalanKe, setSoalanKe }: {
+  profil: Profil; p: Pelajaran; kemas: (id: string, k: Kemajuan) => void; kemasMasa: (m: Masa) => void; ganti: (p: Pelajaran) => void; soalanKe: number; setSoalanKe: (n: number) => void;
 }) {
   const [jawapan, setJawapan] = useState('');
   const [maklum, setMaklum] = useState<{ mesej: string; betul: boolean } | null>(null);
@@ -34,9 +40,10 @@ function Latihan({ profil, p, kemas, ganti, soalanKe, setSoalanKe }: {
     if (!jawapan.trim() || sibuk || tutup) return;
     setSibuk(true); setRalat('');
     try {
-      const r = await api<{ betul: boolean; mesej: string; kemajuan: Kemajuan }>('jawab', { profil: profil.id, pelajaran: p.id, soalan: s.id, jawapan });
+      const r = await api<{ betul: boolean; mesej: string; kemajuan: Kemajuan; masa: Masa }>('jawab', { profil: profil.id, pelajaran: p.id, soalan: s.id, jawapan });
       setMaklum(r);
       kemas(p.id, r.kemajuan);
+      kemasMasa(r.masa);
     } catch (x) { setRalat(mesejRalat(x)); } finally { setSibuk(false); }
   }
   async function ulang() {
@@ -185,7 +192,7 @@ function Tutor({ profil, p, soalan }: { profil: Profil; p: Pelajaran; soalan?: S
   );
 }
 
-export function Kelas({ profil, p, kemas, ganti }: { profil: Profil; p: Pelajaran; kemas: (id: string, k: Kemajuan) => void; ganti: (p: Pelajaran) => void }) {
+export function Kelas({ profil, p, kemas, kemasMasa, ganti }: { profil: Profil; p: Pelajaran; kemas: (id: string, k: Kemajuan) => void; kemasMasa: (m: Masa) => void; ganti: (p: Pelajaran) => void }) {
   const k = p.kemajuan;
   const [bahagian, setBahagian] = useState<Bahagian>(Object.keys(k.soalan).length ? 'latihan' : 'nota');
   const [soalanKe, setSoalanKe] = useState(() => Math.max(0, p.soalan.findIndex((s) => !selesai(k.soalan[s.id]))));
@@ -193,7 +200,7 @@ export function Kelas({ profil, p, kemas, ganti }: { profil: Profil; p: Pelajara
     <main className="kelas">
       <header>
         <a className="btn kecil" href="#/">Laluan</a>
-        <div><h1>{p.tajuk}</h1><p className="sub">Unit {p.unit}, {p.tema}</p></div>
+        <div><h1>{p.tajuk}</h1><p className="sub">Unit {p.unit}, {p.tema}</p><p className="sub">{teksMasa(profil.masa)}</p></div>
         <div className="tali-maju" role="progressbar" aria-label="Soalan betul" aria-valuemin={0} aria-valuemax={k.jumlah} aria-valuenow={k.betul}>
           <div><i style={{ width: `${(k.betul / k.jumlah) * 100}%` }} /><span style={{ left: `${(k.betul / k.jumlah) * 100}%` }}><Wau jenis={profil.wau} /></span></div>
           <b>{k.betul}/{k.jumlah}</b>
@@ -218,7 +225,7 @@ export function Kelas({ profil, p, kemas, ganti }: { profil: Profil; p: Pelajara
             <p className="sub rujukan">{p.rujukan}</p>
           </section>
         )}
-        {bahagian === 'latihan' && <Latihan profil={profil} p={p} kemas={kemas} ganti={ganti} soalanKe={soalanKe} setSoalanKe={setSoalanKe} />}
+        {bahagian === 'latihan' && <Latihan profil={profil} p={p} kemas={kemas} kemasMasa={kemasMasa} ganti={ganti} soalanKe={soalanKe} setSoalanKe={setSoalanKe} />}
         {bahagian === 'karangan' && <Karangan profil={profil} p={p} />}
       </div>
       <Tutor profil={profil} p={p} soalan={bahagian === 'latihan' ? p.soalan[soalanKe] : undefined} />

@@ -1,5 +1,5 @@
 import type { Pelajaran, Soalan } from './kandungan.ts';
-import { buka, type Data, type IdPenyedia, type Simpanan } from './data.ts';
+import { buka, tarikh, type Data, type IdPenyedia, type Simpanan } from './data.ts';
 
 export type Mesej = { dari: 'murid' | 'tutor'; teks: string };
 export type Balasan = { teks: string; sumber: 'ai' | 'contoh' };
@@ -69,8 +69,7 @@ async function jana(f: Fetch, id: IdPenyedia, key: string, model: string, sistem
   return teks.trim();
 }
 
-/** Tarikh Malaysia (UTC+8). Dikira terus kerana Intl lambat pada panggilan pertama dalam Worker. */
-const hariIni = () => new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
+const hariIni = () => tarikh(Date.now());
 
 export const gunaHariIni = ({ ai: { guna } }: Data) => (guna.tarikh === hariIni() ? guna.kali : 0);
 

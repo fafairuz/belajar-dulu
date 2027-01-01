@@ -17,7 +17,17 @@ export type RekodSoalan = {
 };
 
 export type RekodPelajaran = { soalan: Record<string, RekodSoalan>; set: string[]; siap: number; bintang: number };
-export type Profil = { id: string; nama: string; tahun: number; wau: number };
+export type Profil = {
+  id: string; nama: string; tahun: number; wau: number;
+  /** Minit wajib bagi setiap hari, bermula Ahad. */
+  jadual?: number[];
+  /** Minit wajib pada tarikh tertentu sahaja, contohnya hari ada kelas petang. */
+  khas?: Record<string, number>;
+};
+/** Masa belajar yang disahkan: jawapan betul terakhir (ms) dan jumlah saat setiap hari. */
+export type Masa = { akhir: number; hari: Record<string, number> };
+/** Tarikh Malaysia (UTC+8). Dikira terus kerana Intl lambat pada panggilan pertama dalam Worker. */
+export const tarikh = (ms: number) => new Date(ms + 8 * 3_600_000).toISOString().slice(0, 10);
 
 export type Data = {
   ibuBapa: { garam: string; hash: string } | null;
@@ -32,6 +42,7 @@ export type Data = {
   /** Kata laluan salah berturut-turut. */
   log?: { gagal: number; kunciHingga: number };
   profil: Profil[];
+  masa: Record<string, Masa>;
   /** id profil, kemudian id pelajaran. */
   kemajuan: Record<string, Record<string, RekodPelajaran>>;
 };
@@ -50,6 +61,7 @@ export const asal = (): Data => ({
     ralatAkhir: null,
   },
   profil: [],
+  masa: {},
   kemajuan: {},
 });
 

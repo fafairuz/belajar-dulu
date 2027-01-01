@@ -8,13 +8,15 @@ export type Pelajaran = {
   petikan?: { tajuk: string; isi: string };
   soalan: Soalan[]; kemajuan: Kemajuan;
 };
-export type Profil = { id: string; nama: string; tahun: number; wau: number };
+export type Masa = { tarikh: string; saat: number; sasaran: number; cukup: boolean };
+export type ProfilAsas = { id: string; nama: string; tahun: number; wau: number };
+export type Profil = ProfilAsas & { masa: Masa };
 export type Balasan = { teks: string; sumber: 'ai' | 'contoh' };
 export type IdPenyedia = 'openai' | 'claude';
 export type Tetapan = {
   aktif: boolean; susunan: IdPenyedia[]; hadHarian: number; gunaHariIni: number; ralatAkhir: string | null;
   penyedia: Record<IdPenyedia, { aktif: boolean; model: string; adaKey: boolean }>;
-  profil: (Profil & { kemajuan: (Ringkasan & { id: string; unit: number; tajuk: string })[] })[];
+  profil: (ProfilAsas & { jadual: number[]; khas: Record<string, number>; minggu: Masa[]; kemajuan: (Ringkasan & { id: string; unit: number; tajuk: string })[] })[];
 };
 
 export async function api<T>(laluan: string, badan?: unknown): Promise<T> {

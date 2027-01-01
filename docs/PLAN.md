@@ -32,7 +32,8 @@
   - [x] Skema Supabase, Worker dan login Google; diuji tempatan dengan Postgres sebenar dan login palsu
   - [x] Akaun didaftarkan dan app dipasang di Cloudflare (`docs/AWAN.md`)
   - [ ] Uji login Google sebenar pada telefon dan laptop kedua
-  - [ ] Rekod jam belajar
+  - [x] Rekod masa belajar dan minit wajib bagi setiap anak: jadual mingguan dan tarikh khas
+  - [x] CI/CD: PR diuji, `main` dipasang automatik
 - [ ] 4. Agent PC: lock/unlock
 - [ ] 5. Auto-update, offline, notifikasi
 
@@ -45,7 +46,9 @@
 - Tutor beri petunjuk dahulu, bukan terus jawapan.
 - Sengaja salah tidak memberi kelebihan: jawapan tidak pernah ditunjukkan, soalan berehat 5 minit
   selepas 3 kali salah, dan markah cubaan pertama kekal walaupun latihan diulang.
-- Fasa 3: jam belajar dikira daripada kemajuan sebenar; masa meneka atau berehat tidak dikira.
+- Masa belajar dikira oleh server hanya apabila jawapan betul: masa sejak jawapan betul sebelumnya, paling banyak
+  2 minit. Meneka, berehat, terbiar atau dua peranti serentak tidak menambah masa. Masa membaca nota dan menulis
+  karangan belum dikira sepenuhnya kerana server tidak dapat mengesahkannya.
 - Unit 18-27 dalam buku banyak mengulang kemahiran Unit 1-17, jadi beberapa pelajaran bertajuk "Ulang kaji".
 - Latihan sebenar ikut topik buku teks sekolah anak, dengan ayat dan soalan asli. Disimpan di `content/`.
 - Jawapan objektif disemak oleh kod server, bukan AI. AI beri komen untuk karangan.
@@ -74,4 +77,4 @@
 - Update agent mesti bertandatangan dan boleh rollback.
 
 ## Belum diputuskan
-- Jam wajib sehari dan cara kesan anak aktif belajar
+- Sama ada masa lebih boleh dibawa ke hari lain
