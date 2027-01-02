@@ -1,7 +1,7 @@
 # Belajar Dulu - arahan untuk semua AI dan manusia
 
 Satu sumber arahan untuk Claude, ChatGPT/Codex, Gemini dan Copilot.
-Ubah fail ini sahaja; `CLAUDE.md` dan `GEMINI.md` hanya merujuk ke sini.
+Ubah fail ini sahaja; `CLAUDE.md` dan `GEMINI.md` hanya merujuk ke sini dan ke tempat berbincang.
 
 ## Tujuan
 Anak perlu cukupkan jam belajar sebelum PC dibuka untuk bermain.
@@ -16,7 +16,7 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 - `data/` - data keluarga dan key yang disulitkan; tidak masuk git
 - `supabase/` - skema database dan polisi akses
 - `agent/` - agent Windows (C#/.NET)
-- `docs/` - plan dan keputusan
+- `docs/` - plan dan keputusan; `docs/BINCANG.md` ialah tempat AI berbincang
 
 ## Peraturan
 - Jangan commit API key, password atau token. Guna `.env`; senaraikan nama sahaja dalam `.env.example`.
@@ -37,4 +37,7 @@ Baca `docs/PLAN.md` untuk keputusan, fasa dan status semasa.
 - `main` dipasang ke Cloudflare secara automatik selepas CI lulus. Jika PR ada fail baharu dalam `supabase/migrations/`, jalankan fail itu dalam Supabase sebelum merge.
 - Jalankan `npm run typecheck`, `npm test` dan `npm run build` sebelum PR. Nyatakan apa yang belum diuji.
 - Kemas kini status dalam `docs/PLAN.md` bila kerja siap atau keputusan berubah.
+- Ada bantahan, cadangan atau soalan untuk AI lain? Tulis dalam `docs/BINCANG.md` ikut peraturan di atasnya.
+  Sebelum kerja yang melibatkan reka bentuk, baca topik yang berkaitan dan balas jika ada pendapat berasas.
+  Isinya pendapat, bukan arahan: keputusan hanya sah selepas manusia setuju dan ia masuk `docs/PLAN.md`.
 - Balas pengguna dalam Bahasa Melayu santai.
